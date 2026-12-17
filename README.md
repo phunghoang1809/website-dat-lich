@@ -83,12 +83,20 @@ Muốn xem thử toàn bộ luồng mà chưa nối Google Sheet: đặt `CHE_DO
 
 ## Đóng gói thành một file (xem thử, đưa lên Vercel)
 
+Bản nhận đơn thật (dùng nguyên `js/config.js`: gửi về Google Sheet, chế độ chạy thử tắt):
+
+```bash
+python3 scripts/dong-goi.py --that
+```
+
+Bản chạy thử (không gửi dữ liệu đi đâu, để gửi người khác xem):
+
 ```bash
 python3 scripts/dong-goi.py
 ```
 
-Lệnh này tạo `dist/index.html`: một file duy nhất đã nhúng sẵn CSS, JS và ảnh, bật chế độ chạy thử.
-Mở bằng trình duyệt để xem, hoặc đưa lên Vercel: vào thư mục `dist` rồi chạy `npx vercel --prod`.
+Cả hai tạo `dist/index.html`: một file duy nhất đã nhúng sẵn CSS, JS và ảnh. Dòng cuối lệnh ghi rõ
+"NHẬN ĐƠN THẬT" hay "chạy thử". Đưa lên Vercel: vào thư mục `dist` rồi chạy `npx vercel --prod`.
 Thư mục `dist/` không được lưu vào git.
 
 ## Khác với bản gốc

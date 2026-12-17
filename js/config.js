@@ -9,7 +9,7 @@
  *   Cứu hộ:   { kind: "cuuho",   code, hp, suco, vitri, sdt }
  * Máy chủ trả về { "ok": true } khi đã nhận.  ("hp" là ô chống spam, người thật luôn để trống.)
  */
-const SHEET_URL = "";
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbzbwUCvXEnJmkCrlPjZc3hRv0OFAKpjYj-GYRot9MU5CMKwGFivjUhR_b1nalCvtmkZLw/exec";
 
 /*
  * CHẾ ĐỘ CHẠY THỬ: đặt true để xem toàn bộ luồng (hiện màn "Đã gửi")
