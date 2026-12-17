@@ -13,6 +13,7 @@ js/data.js      Dữ liệu: danh sách xưởng, dịch vụ, triệu chứng, 
 js/goi.js       Gói dịch vụ gia tăng: combo, gói rửa xe, gói lẻ và giá
 js/config.js    Địa chỉ nhận yêu cầu (Google Apps Script) và chế độ chạy thử
 js/app.js       Logic: chuyển trang, tìm xưởng, giỏ gói, đặt lịch 4 bước, chọn giờ, gửi yêu cầu
+apps-script/    Mã Google Apps Script nhận yêu cầu, ghi vào Google Sheet
 img/            Logo, icon dịch vụ, ảnh kỹ thuật viên, favicon
 ```
 
@@ -46,10 +47,28 @@ thêm `"ten-trang"` vào `CAC_TRANG` trong `js/app.js`, rồi thêm link `<a hre
 
 Chủ nhật luôn nghỉ. Với ngày hôm nay, chỉ hiện các giờ còn cách hiện tại hơn 60 phút.
 
-## Nhận yêu cầu đặt lịch
+## Nối Google Sheet (nhận yêu cầu đặt lịch, cứu hộ)
 
-Dán địa chỉ Google Apps Script (kết thúc bằng `/exec`) vào `SHEET_URL` trong `js/config.js`.
-Dữ liệu gửi đi giống hệt bản gốc, nên script đang dùng cho bản cũ dùng tiếp được:
+Mã nhận yêu cầu có sẵn ở `apps-script/Code.gs`. Làm một lần:
+
+1. Tạo Google Sheet mới (gõ `sheets.new` trên trình duyệt), đặt tên, ví dụ "Đặt lịch web Carpla".
+2. Trong Sheet: **Tiện ích mở rộng → Apps Script**.
+3. Xóa hết mã có sẵn, dán toàn bộ nội dung `apps-script/Code.gs`, bấm **Lưu**.
+4. **Triển khai → Tùy chọn triển khai mới**. Bấm bánh răng, chọn **Ứng dụng web**:
+   - Thực thi dưới dạng: **Tôi**
+   - Người có quyền truy cập: **Bất kỳ ai**
+5. Bấm **Triển khai**, cho phép quyền truy cập bằng tài khoản Google của bạn
+   (nếu Google cảnh báo "ứng dụng chưa được xác minh": Nâng cao → Đi tới ... → Cho phép).
+6. Chép **URL ứng dụng web** (kết thúc bằng `/exec`), dán vào `SHEET_URL` trong `js/config.js`.
+7. Đặt thử một lịch trên web. Sheet sẽ tự có trang tính "Đặt lịch" (và "Cứu hộ" khi có yêu cầu cứu hộ).
+
+Sửa `Code.gs` về sau: **Triển khai → Quản lý các lần triển khai → Chỉnh sửa → Phiên bản mới**
+để giữ nguyên URL. Tạo "triển khai mới" sẽ ra URL khác, phải dán lại vào `js/config.js`.
+
+Script đã có sẵn: bỏ qua yêu cầu spam (ô bẫy `hp`), không ghi trùng khi khách bấm gửi lại,
+giữ số 0 đầu của số điện thoại.
+
+Dữ liệu website gửi đi:
 
 - Đặt lịch: `{ kind: "datlich", code, hp, ngay, gio, xuong, chinhanh, dichvu, goi, tamtinh, ten, sdt, xe, bien, ghi }`
   - `goi`: các gói khách chọn, dạng `Tên gói (loại xe) [mã DMS] giá`, cách nhau bởi `; `. Trống nếu không chọn gói.
