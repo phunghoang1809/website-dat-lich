@@ -44,20 +44,25 @@
       <img src="img/hero-c.svg" alt="" class="hero__nen" aria-hidden="true">
       <div class="wrap hero__hang">
         <div class="hero__chu">
-          <p class="hero__nhan">Carpla Service · Thành viên Tasco Auto</p>
-          <h1>Hệ thống xưởng dịch vụ ô tô toàn quốc</h1>
-          <p>Bảo dưỡng, sửa chữa, đồng sơn và chăm sóc xe tại hệ thống xưởng trên cả nước. Cứu hộ giao thông trực 24/7.</p>
-          <div class="hang-nut">
-            <a href="#dat-lich" class="btn btn--xanh" data-hanh-dong="dat-lich">
-              Đặt lịch làm xe
-              <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M3 10 H17 M11 4 L17 10 L11 16"/></svg>
-            </a>
-            <a href="#dich-vu" class="btn btn--vien">Xem dịch vụ</a>
+          <h1>Đặt lịch làm xe ở xưởng gần bạn</h1>
+          <p>Chọn dịch vụ, chọn xưởng Carpla Service gần bạn và giờ bạn rảnh. Cố vấn dịch vụ sẽ gọi lại để xác nhận.</p>
+        </div>
+        <form class="dat-nhanh" id="form-dat-nhanh">
+          <h2>Đặt lịch nhanh</h2>
+          <div class="o-nhap">
+            <label for="nhanh-dich-vu">Dịch vụ</label>
+            <select id="nhanh-dich-vu" class="input"></select>
           </div>
-        </div>
-        <div class="hero__anh">
-          <img src="img/ky-thuat-vien.jpg" alt="Kỹ thuật viên Carpla Service kiểm tra áp suất lốp khi xe đang trên cầu nâng">
-        </div>
+          <div class="o-nhap">
+            <label for="nhanh-xuong">Xưởng</label>
+            <select id="nhanh-xuong" class="input"></select>
+          </div>
+          <button type="submit" class="btn btn--vang">
+            Chọn ngày giờ
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M3 10 H17 M11 4 L17 10 L11 16"/></svg>
+          </button>
+          <p class="dat-nhanh__goi-y">Chưa biết xưởng nào gần bạn? <a href="#he-thong-xuong">Tìm theo địa chỉ</a></p>
+        </form>
       </div>
     </section>
 

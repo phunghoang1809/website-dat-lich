@@ -191,6 +191,27 @@
       $("tc-tim").value = "";
     });
 
+    // Khung "Đặt lịch nhanh": ô chọn dịch vụ
+    $("nhanh-dich-vu").innerHTML = DICH_VU.map(
+      (d) => `<option value="${d.ma}">${anToan(d.ten)}</option>`
+    ).join("");
+
+    // Khung "Đặt lịch nhanh": ô chọn xưởng, nhóm theo khu vực
+    $("nhanh-xuong").innerHTML =
+      `<option value="">Chọn xưởng</option>` +
+      CHI_NHANH.map(
+        (cn) =>
+          `<optgroup label="${anToan(cn)}">` +
+          XUONG.map((x, i) => (x.chiNhanh === cn ? `<option value="${i}">${anToan(x.ten)}</option>` : "")).join("") +
+          `</optgroup>`
+      ).join("");
+
+    $("form-dat-nhanh").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const xuong = $("nhanh-xuong").value;
+      moDatLich([$("nhanh-dich-vu").value], xuong === "" ? null : Number(xuong));
+    });
+
     // Các ô "Khu vực"
     document.querySelectorAll("[data-chon-chi-nhanh]").forEach((sel) => {
       sel.innerHTML =

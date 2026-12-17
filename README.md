@@ -21,7 +21,7 @@ Mỗi trang mở từ thanh menu (ghim ở đầu trang) và có địa chỉ ri
 
 | Trang | Địa chỉ | Nội dung |
 |---|---|---|
-| Trang chủ | `index.html` | Giới thiệu Carpla Service: con số nổi bật, dịch vụ, lý do chọn, quy trình, mạng lưới khu vực |
+| Trang chủ | `index.html` | Khung đặt lịch nhanh và giới thiệu Carpla Service: con số nổi bật, dịch vụ, lý do chọn, quy trình, mạng lưới khu vực |
 | Dịch vụ | `#dich-vu` | 6 nhóm dịch vụ và cứu hộ, gợi ý dịch vụ theo tình trạng xe |
 | Hệ thống xưởng | `#he-thong-xuong` | Tìm xưởng theo địa chỉ, lọc theo khu vực |
 | Đặt lịch | `#dat-lich` | Đặt lịch 4 bước |
@@ -73,5 +73,5 @@ Thư mục `dist/` không được lưu vào git.
 - Chọn giờ xong, con trỏ tự nhảy vào ô "Họ tên".
 - Thanh menu được ghim ở đầu trang khi cuộn, và thu gọn lại trên điện thoại.
 - Trang chủ chỉ để giới thiệu. Dịch vụ, hệ thống xưởng, đặt lịch, cứu hộ là các trang riêng mở từ menu,
-  thay cho việc cuộn xuống các mục trên một trang dài. Bỏ khung "Đặt lịch nhanh" ở trang chủ.
+  thay cho việc cuộn xuống các mục trên một trang dài. Phần đầu trang chủ giữ khung "Đặt lịch nhanh".
 - Không còn dùng thư viện Preact: chỉ HTML, CSS và JavaScript thuần.
