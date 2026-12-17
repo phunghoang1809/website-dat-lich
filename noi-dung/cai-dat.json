@@ -3,7 +3,12 @@
   "email": "hotro@carpla.vn",
   "tieuDeTab": "Đặt lịch dịch vụ ô tô | Carpla Service",
   "moTaTab": "Đặt lịch bảo dưỡng, sửa chữa, đồng sơn tại hệ thống xưởng Carpla Service trên cả nước. Cứu hộ 24/7, gọi 1900 99 88 65.",
-  "soNgayDatTruoc": 8,
+  "soNgayDatTruoc": 20,
   "phutMoiLuot": 60,
-  "lienKetChanTrang": []
+  "lienKetChanTrang": [
+    {
+      "ten": "Facebook",
+      "url": "https://www.facebook.com/carpla.service"
+    }
+  ]
 }
