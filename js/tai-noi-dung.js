@@ -119,8 +119,8 @@
     if (luuY.length)
       document.getElementById("nd-luu-y").innerHTML = luuY.map((m) => `<li>${anToan(m)}</li>`).join("");
 
-    // Chỉ nhận liên kết http(s), mailto, tel hoặc # để tránh mã độc trong đường dẫn
-    const lienKet = (cd.lienKetChanTrang || []).filter((l) => l.ten && /^(https?:|mailto:|tel:|#)/i.test(l.url || ""));
+    // Chỉ nhận liên kết http(s), mailto, tel, # hoặc trang trong web (/dich-vu) để tránh mã độc trong đường dẫn
+    const lienKet = (cd.lienKetChanTrang || []).filter((l) => l.ten && /^(https?:|mailto:|tel:|#|\/(?!\/))/i.test(l.url || ""));
     const dsLienKet = document.getElementById("nd-lien-ket");
     dsLienKet.hidden = !lienKet.length;
     dsLienKet.innerHTML = lienKet

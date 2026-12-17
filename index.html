@@ -17,19 +17,19 @@
 <!-- ============ ĐẦU TRANG (ghim khi cuộn) ============ -->
 <header class="dau-trang band">
   <div class="wrap dau-trang__hang">
-    <a href="#" class="dau-trang__logo" aria-label="Carpla Service, về trang chủ">
+    <a href="/" class="dau-trang__logo" aria-label="Carpla Service, về trang chủ">
       <img src="img/logo.svg" alt="Carpla Service, a member of Tasco Auto" width="252" height="58">
     </a>
     <!-- Mỗi mục menu mở một trang riêng. data-trang khớp với id màn hình "man-<data-trang>" -->
     <nav class="dau-trang__menu" aria-label="Chính">
-      <a href="#" data-trang="trang-chu" data-nd="menu.trangChu">Trang chủ</a>
-      <a href="#dich-vu" data-trang="dich-vu" data-nd="menu.dichVu">Dịch vụ</a>
-      <a href="#goi-dich-vu" data-trang="goi-dich-vu" data-nd="menu.goiDichVu">Gói dịch vụ</a>
-      <a href="#he-thong-xuong" data-trang="he-thong-xuong" data-nd="menu.heThongXuong">Hệ thống xưởng</a>
+      <a href="/" data-trang="trang-chu" data-nd="menu.trangChu">Trang chủ</a>
+      <a href="/dich-vu" data-trang="dich-vu" data-nd="menu.dichVu">Dịch vụ</a>
+      <a href="/goi-dich-vu" data-trang="goi-dich-vu" data-nd="menu.goiDichVu">Gói dịch vụ</a>
+      <a href="/he-thong-xuong" data-trang="he-thong-xuong" data-nd="menu.heThongXuong">Hệ thống xưởng</a>
     </nav>
     <div class="dau-trang__nut">
-      <a href="#cuu-ho" class="btn btn--vien btn--nho" data-trang="cuu-ho" data-nd="menu.cuuHo">Cứu hộ 24/7</a>
-      <a href="#dat-lich" class="btn btn--xanh btn--nho" data-trang="dat-lich" data-hanh-dong="dat-lich" data-nd="menu.datLich">Đặt lịch</a>
+      <a href="/cuu-ho" class="btn btn--vien btn--nho" data-trang="cuu-ho" data-nd="menu.cuuHo">Cứu hộ 24/7</a>
+      <a href="/dat-lich" class="btn btn--xanh btn--nho" data-trang="dat-lich" data-hanh-dong="dat-lich" data-nd="menu.datLich">Đặt lịch</a>
     </div>
   </div>
 </header>
@@ -63,7 +63,7 @@
             <span data-nd="trangChu.datNhanh.nut">Chọn ngày giờ</span>
             <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M3 10 H17 M11 4 L17 10 L11 16"/></svg>
           </button>
-          <p class="dat-nhanh__goi-y"><span data-nd="trangChu.datNhanh.goiY">Chưa biết xưởng nào gần bạn?</span> <a href="#he-thong-xuong" data-nd="trangChu.datNhanh.goiYLink">Tìm theo địa chỉ</a></p>
+          <p class="dat-nhanh__goi-y"><span data-nd="trangChu.datNhanh.goiY">Chưa biết xưởng nào gần bạn?</span> <a href="/he-thong-xuong" data-nd="trangChu.datNhanh.goiYLink">Tìm theo địa chỉ</a></p>
         </form>
       </div>
     </section>
@@ -77,7 +77,7 @@
             <h2 class="tieu-de-lon" data-nd="trangChu.dichVu.tieuDe">Chăm sóc chiếc xe của bạn từ A đến Z</h2>
             <p class="chu-18" data-nd="trangChu.dichVu.moTa">Từ bảo dưỡng định kỳ đến phục hồi xe tai nạn, làm đẹp và lắp phụ kiện.</p>
           </div>
-          <a href="#dich-vu" class="nut-chu" data-nd="trangChu.dichVu.link">Tất cả dịch vụ</a>
+          <a href="/dich-vu" class="nut-chu" data-nd="trangChu.dichVu.link">Tất cả dịch vụ</a>
         </div>
         <div class="luoi-gioi-thieu" id="gt-dich-vu"></div>
       </div>
@@ -139,7 +139,7 @@
         <div class="cot cot--20 mang-luoi__chu">
           <h2 class="tieu-de-lon" data-nd="trangChu.khuVuc.tieuDe">Có mặt trên khắp cả nước</h2>
           <p class="chu-18" data-nd="trangChu.khuVuc.moTa">Hệ thống xưởng chia thành 7 khu vực, từ miền núi phía Bắc đến đồng bằng sông Cửu Long.</p>
-          <div><a href="#he-thong-xuong" class="btn btn--xanh" data-nd="trangChu.khuVuc.nut">Tìm xưởng gần bạn</a></div>
+          <div><a href="/he-thong-xuong" class="btn btn--xanh" data-nd="trangChu.khuVuc.nut">Tìm xưởng gần bạn</a></div>
         </div>
         <ul class="ds-khu-vuc" id="gt-khu-vuc"></ul>
       </div>
@@ -153,7 +153,7 @@
             <h2 class="tieu-de-lon" data-nd="trangChu.goi.tieuDe">Gói dịch vụ gia tăng</h2>
             <p class="chu-18" data-nd="trangChu.goi.moTa">Chọn gói, xem giá ngay trên web và đặt lịch làm tại xưởng.</p>
           </div>
-          <a href="#goi-dich-vu" class="nut-chu" data-nd="trangChu.goi.link">Xem tất cả gói</a>
+          <a href="/goi-dich-vu" class="nut-chu" data-nd="trangChu.goi.link">Xem tất cả gói</a>
         </div>
         <div class="luoi-gioi-thieu" id="gt-goi"></div>
       </div>
@@ -167,8 +167,8 @@
           <p><span data-nd="trangChu.keuGoi.moTa">Cố vấn dịch vụ sẽ gọi lại để xác nhận. Xe hỏng giữa đường? Gọi cứu hộ</span> <a href="tel:1900998865" data-tong-dai>1900 99 88 65</a>.</p>
         </div>
         <div class="hang-nut">
-          <a href="#dat-lich" class="btn btn--xanh" data-hanh-dong="dat-lich" data-nd="trangChu.keuGoi.nutDatLich">Đặt lịch ngay</a>
-          <a href="#cuu-ho" class="btn btn--vien" data-nd="trangChu.keuGoi.nutCuuHo">Cứu hộ 24/7</a>
+          <a href="/dat-lich" class="btn btn--xanh" data-hanh-dong="dat-lich" data-nd="trangChu.keuGoi.nutDatLich">Đặt lịch ngay</a>
+          <a href="/cuu-ho" class="btn btn--vien" data-nd="trangChu.keuGoi.nutCuuHo">Cứu hộ 24/7</a>
         </div>
       </div>
     </section>
@@ -193,7 +193,7 @@
           <div class="dich-vu__chu">
             <h3 data-nd="dichVu.cuuHo.tieuDe">Cứu hộ giao thông</h3>
             <p data-nd="dichVu.cuuHo.moTa">Kéo xe, kích bình, thay lốp, sửa tại chỗ hoặc chở xe về xưởng gần nhất. Trực 24/7.</p>
-            <a href="#cuu-ho" class="nut-chu" data-nd="dichVu.cuuHo.link">Gọi cứu hộ</a>
+            <a href="/cuu-ho" class="nut-chu" data-nd="dichVu.cuuHo.link">Gọi cứu hộ</a>
           </div>
         </article>
       </div>
@@ -306,7 +306,7 @@
                   <div class="goi-da-chon" id="dat-goi-da-chon" hidden>
                     <h3>Gói đã chọn</h3>
                     <ul id="dat-ds-goi"></ul>
-                    <a href="#goi-dich-vu" class="nut-chu">Thêm gói khác</a>
+                    <a href="/goi-dich-vu" class="nut-chu">Thêm gói khác</a>
                   </div>
                   <p class="chu-16" id="dat-goi-y-dv">Có thể chọn nhiều dịch vụ.</p>
                   <div class="nhom-pill" role="group" aria-label="Dịch vụ" id="dat-ds-dich-vu"></div>

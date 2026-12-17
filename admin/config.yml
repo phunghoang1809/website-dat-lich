@@ -59,7 +59,7 @@ singletons:
           - { name: ten, label: Chữ hiển thị }
           - name: url
             label: Đường dẫn
-            pattern: ["^(https?://|mailto:|tel:|#)", "Đường dẫn phải bắt đầu bằng https://, mailto:, tel: hoặc #"]
+            pattern: ["^(https?://|mailto:|tel:|#|/[^/])", "Đường dẫn phải bắt đầu bằng https://, mailto:, tel:, # hoặc / (trang trong web, ví dụ /dat-lich)"]
 
   # ------------------------------------------------------------------
   - name: trang

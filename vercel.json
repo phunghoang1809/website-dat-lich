@@ -1,0 +1,6 @@
+{
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/:trang(dich-vu|goi-dich-vu|he-thong-xuong|dat-lich|cuu-ho)", "destination": "/index.html" }
+  ]
+}

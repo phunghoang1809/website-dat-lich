@@ -26,19 +26,22 @@ img/            Logo, icon dịch vụ, ảnh kỹ thuật viên, favicon
 
 ## Các trang
 
-Mỗi trang mở từ thanh menu (ghim ở đầu trang) và có địa chỉ riêng:
+Mỗi trang mở từ thanh menu (ghim ở đầu trang) và có địa chỉ riêng, không có dấu #.
+File `vercel.json` báo Vercel trả `index.html` cho các địa chỉ này. Thiếu file đó thì tải lại trang `/dat-lich` sẽ báo lỗi 404.
+Mở thẳng file `index.html` trên máy (không qua máy chủ) thì web tự dùng `#dat-lich` thay thế.
 
 | Trang | Địa chỉ | Nội dung |
 |---|---|---|
-| Trang chủ | `index.html` | Khung đặt lịch nhanh và giới thiệu Carpla Service: dịch vụ, lý do chọn, quy trình, mạng lưới khu vực |
-| Dịch vụ | `#dich-vu` | 6 nhóm dịch vụ và cứu hộ, gợi ý dịch vụ theo tình trạng xe |
-| Gói dịch vụ | `#goi-dich-vu` | Combo, gói rửa xe và gói DVGT lẻ có giá. Khách thêm vào giỏ rồi bấm "Đặt lịch làm gói" để sang trang Đặt lịch |
-| Hệ thống xưởng | `#he-thong-xuong` | Tìm xưởng theo địa chỉ, lọc theo khu vực |
-| Đặt lịch | `#dat-lich` | Đặt lịch 4 bước |
-| Cứu hộ 24/7 | `#cuu-ho` | Gọi tổng đài, gọi thẳng xưởng, để lại vị trí |
+| Trang chủ | `/` | Khung đặt lịch nhanh và giới thiệu Carpla Service: dịch vụ, lý do chọn, quy trình, mạng lưới khu vực |
+| Dịch vụ | `/dich-vu` | 6 nhóm dịch vụ và cứu hộ, gợi ý dịch vụ theo tình trạng xe |
+| Gói dịch vụ | `/goi-dich-vu` | Combo, gói rửa xe và gói DVGT lẻ có giá. Khách thêm vào giỏ rồi bấm "Đặt lịch làm gói" để sang trang Đặt lịch |
+| Hệ thống xưởng | `/he-thong-xuong` | Tìm xưởng theo địa chỉ, lọc theo khu vực |
+| Đặt lịch | `/dat-lich` | Đặt lịch 4 bước |
+| Cứu hộ 24/7 | `/cuu-ho` | Gọi tổng đài, gọi thẳng xưởng, để lại vị trí |
 
 Muốn thêm một trang: thêm khối `<div id="man-ten-trang" class="man-hinh" hidden>` vào `index.html`,
-thêm `"ten-trang"` vào `CAC_TRANG` trong `js/app.js`, rồi thêm link `<a href="#ten-trang" data-trang="ten-trang">` vào menu.
+thêm `"ten-trang"` vào `CAC_TRANG` trong `js/app.js` và vào dòng `rewrites` của `vercel.json`,
+rồi thêm link `<a href="/ten-trang" data-trang="ten-trang">` vào menu.
 
 ## Sửa thường gặp
 
@@ -114,15 +117,16 @@ Bản chạy thử (không gửi dữ liệu đi đâu, để gửi người kh�
 python3 scripts/dong-goi.py
 ```
 
-Cả hai tạo `dist/index.html`: một file duy nhất đã nhúng sẵn CSS, JS và ảnh. Dòng cuối lệnh ghi rõ
+Cả hai tạo `dist/index.html` (kèm `dist/vercel.json`): một file duy nhất đã nhúng sẵn CSS, JS và ảnh. Dòng cuối lệnh ghi rõ
 "NHẬN ĐƠN THẬT" hay "chạy thử". Đưa lên Vercel: vào thư mục `dist` rồi chạy `npx vercel --prod`.
-Sau mỗi lần đưa lên Vercel, chép `dist/index.html` vào `ban-trien-khai/index.html` rồi commit,
+Sau mỗi lần đưa lên Vercel, chép `dist/index.html` và `dist/vercel.json` vào `ban-trien-khai/` rồi commit,
 để repo luôn lưu đúng bản đang chạy. Không sửa tay file trong `ban-trien-khai/`: sửa mã nguồn rồi đóng gói lại.
 Thư mục `dist/` không được lưu vào git.
 
 ## Khác với bản gốc
 
-- Có địa chỉ riêng cho từng màn hình (`#dat-lich`, `#cuu-ho`): nút Quay lại của trình duyệt dùng được, gửi link được.
+- Có địa chỉ riêng cho từng màn hình (`/dat-lich`, `/cuu-ho`), không có dấu #: nút Quay lại của trình duyệt dùng được, gửi link được.
+  Link cũ dạng `/#dat-lich` vẫn mở đúng và tự đổi thành `/dat-lich`.
 - Ô tìm xưởng ở trang chủ, ở bước chọn xưởng và ở trang cứu hộ hoạt động độc lập với nhau.
 - Chọn giờ xong, con trỏ tự nhảy vào ô "Họ tên".
 - Thanh menu được ghim ở đầu trang khi cuộn, và thu gọn lại trên điện thoại.

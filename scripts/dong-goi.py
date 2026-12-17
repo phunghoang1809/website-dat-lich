@@ -53,5 +53,7 @@ assert "window.NOI_DUNG_NHUNG = " in html and 'src="js/' not in html, "Chưa nh�
 
 RA.parent.mkdir(exist_ok=True)
 RA.write_text(html, encoding="utf-8")
+# Kèm vercel.json để địa chỉ /dich-vu, /dat-lich... mở được khi tải lại trang
+(RA.parent / "vercel.json").write_text(doc("vercel.json"), encoding="utf-8")
 che_do = "NHẬN ĐƠN THẬT" if BAN_THAT else "chạy thử"
 print(f"Đã tạo {RA.relative_to(GOC)} ({len(html) // 1024} KB), {che_do}")

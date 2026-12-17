@@ -128,10 +128,38 @@ function khoiDongApp() {
      ========================================================= */
   const CAC_TRANG = ["trang-chu", "dich-vu", "goi-dich-vu", "he-thong-xuong", "dat-lich", "cuu-ho"];
   let trangDangMo = null;
+  // Mở thẳng file trên máy (file://) thì không có máy chủ: dùng "#ten-trang" thay cho "/ten-trang"
+  const CHAY_TU_FILE = location.protocol === "file:";
+
+  /** Mã trang theo đường dẫn: "/dat-lich" là "dat-lich", "/" là "trang-chu". */
+  function trangHienTai() {
+    const ma = CHAY_TU_FILE
+      ? location.hash.slice(1)
+      : location.pathname.replace(/^\/+|\/+$/g, "").replace(/\.html$/, "");
+    return CAC_TRANG.includes(ma) ? ma : "trang-chu";
+  }
+
+  /** Chuyển sang trang khác mà không tải lại web. */
+  function diDen(trang) {
+    if (trang === trangHienTai()) {
+      hienManHinh();
+      cuonLenDau();
+    } else if (CHAY_TU_FILE) {
+      location.hash = trang === "trang-chu" ? "" : trang;
+    } else {
+      history.pushState(null, "", trang === "trang-chu" ? "/" : "/" + trang);
+      hienManHinh();
+    }
+  }
+
+  /** Link cũ dạng "/#dat-lich" (đã gửi cho khách trước đây) đổi thành "/dat-lich". */
+  function doiLinkCu() {
+    const ma = location.hash.slice(1);
+    if (!CHAY_TU_FILE && CAC_TRANG.includes(ma)) history.replaceState(null, "", "/" + ma);
+  }
 
   function hienManHinh() {
-    const ma = location.hash.slice(1);
-    const trang = CAC_TRANG.includes(ma) ? ma : "trang-chu";
+    const trang = trangHienTai();
     document.querySelectorAll(".man-hinh").forEach((m) => (m.hidden = m.id !== "man-" + trang));
 
     // Đánh dấu mục menu của trang đang mở
@@ -163,11 +191,11 @@ function khoiDongApp() {
     $("dat-dang-dien").hidden = false;
     $("dat-da-gui").hidden = true;
     anLoi($("form-dat-lich"));
-    if (location.hash === "#dat-lich") {
+    if (trangHienTai() === "dat-lich") {
       veDatLich();
       cuonLenDau();
     } else {
-      location.hash = "dat-lich";
+      diDen("dat-lich");
     }
   }
 
@@ -178,7 +206,7 @@ function khoiDongApp() {
     // Trang chủ: thẻ giới thiệu từng dịch vụ, bấm vào mở trang Dịch vụ
     $("gt-dich-vu").innerHTML = DICH_VU.map(
       (d) => `
-      <a class="the-gioi-thieu" href="#dich-vu">
+      <a class="the-gioi-thieu" href="/dich-vu">
         <img src="${d.icon}" alt="" width="64" height="64">
         <h3>${anToan(d.ten)}</h3>
         <p>${anToan(d.moTa)}</p>
@@ -188,7 +216,7 @@ function khoiDongApp() {
 
     // Trang chủ: danh sách khu vực, bấm vào mở trang Hệ thống xưởng đã lọc sẵn
     $("gt-khu-vuc").innerHTML = CHI_NHANH.map((cn) => {
-      return `<li><a href="#he-thong-xuong" data-khu-vuc="${anToan(cn)}">${anToan(cn)}<span aria-hidden="true">→</span></a></li>`;
+      return `<li><a href="/he-thong-xuong" data-khu-vuc="${anToan(cn)}">${anToan(cn)}<span aria-hidden="true">→</span></a></li>`;
     }).join("");
     $("gt-khu-vuc").addEventListener("click", (e) => {
       const a = e.target.closest("[data-khu-vuc]");
@@ -249,7 +277,7 @@ function khoiDongApp() {
 
     $("goi-y-nut").addEventListener("click", () => {
       const tc = TRIEU_CHUNG[trangThai.trieuChung];
-      if (tc.dichVu === "cuuho") location.hash = "cuu-ho";
+      if (tc.dichVu === "cuuho") diDen("cuu-ho");
       else moDatLich([tc.dichVu]);
     });
 
@@ -342,7 +370,7 @@ function khoiDongApp() {
     $("gt-goi").innerHTML = NHOM_GOI.map((n) => {
       const ds = GOI_DVGT.filter((g) => g.nhom === n.ma);
       const giaThap = Math.min(...ds.flatMap((g) => g.loai.map((l) => l.gia)));
-      return `<a class="the-gioi-thieu" href="#goi-dich-vu" data-mo-nhom-goi="${n.ma}">
+      return `<a class="the-gioi-thieu" href="/goi-dich-vu" data-mo-nhom-goi="${n.ma}">
           <h3>${anToan(n.ten)}</h3>
           <p>${anToan(n.moTa)}</p>
           <p class="the-gioi-thieu__gia">Từ ${tien(giaThap)}</p>
@@ -800,13 +828,16 @@ function khoiDongApp() {
     })
   );
 
-  // Bấm vào link của chính trang đang mở thì cuộn lên đầu trang
+  // Bấm link trang trong web ("/dich-vu"...): chuyển trang ngay, không tải lại.
+  // Bấm vào link của chính trang đang mở thì cuộn lên đầu trang.
   document.addEventListener("click", (e) => {
-    const a = e.target.closest('a[href^="#"]');
-    if (a && a.getAttribute("href") === (location.hash || "#")) {
-      e.preventDefault();
-      cuonLenDau();
-    }
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a[href^="/"]');
+    if (!a || a.target) return;
+    const ma = a.getAttribute("href").replace(/^\/+|\/+$/g, "");
+    if (ma !== "" && !CAC_TRANG.includes(ma)) return;
+    e.preventDefault();
+    diDen(ma || "trang-chu");
   });
 
   const dauTrang = document.querySelector(".dau-trang");
@@ -819,6 +850,11 @@ function khoiDongApp() {
   khoiTaoGoi();
   khoiTaoDatLich();
   khoiTaoCuuHo();
-  window.addEventListener("hashchange", hienManHinh);
+  window.addEventListener("popstate", hienManHinh);
+  window.addEventListener("hashchange", () => {
+    doiLinkCu();
+    hienManHinh();
+  });
+  doiLinkCu();
   hienManHinh();
 }
