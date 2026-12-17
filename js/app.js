@@ -2,9 +2,10 @@
  * LOGIC CỦA WEBSITE
  * Dữ liệu (xưởng, dịch vụ...) nằm ở js/data.js, nơi nhận yêu cầu ở js/config.js.
  *
- * Website có 5 trang, mở từ thanh menu, chuyển qua lại bằng địa chỉ sau dấu #:
+ * Website có 6 trang, mở từ thanh menu, chuyển qua lại bằng địa chỉ sau dấu #:
  *   (trống)          -> trang chủ: giới thiệu Carpla Service
  *   #dich-vu         -> dịch vụ tại xưởng + gợi ý theo tình trạng xe
+ *   #goi-dich-vu     -> gói dịch vụ gia tăng (js/goi.js): thêm vào giỏ rồi đặt lịch
  *   #he-thong-xuong  -> tìm xưởng
  *   #dat-lich        -> đặt lịch 4 bước
  *   #cuu-ho          -> cứu hộ 24/7
@@ -31,6 +32,12 @@
     buoc: 1,                // bước đang mở (1-4)
     datTim: "",
     datChiNhanh: "all",
+
+    // Gói dịch vụ gia tăng
+    goiNhom: "combo",       // nhóm đang xem, "all" = tất cả
+    goiTim: "",
+    goiLoai: {},            // gói số i đang chọn loại nào (5 chỗ, 7 chỗ...)
+    gioGoi: [],             // giỏ: [{ g: vị trí trong GOI_DVGT, l: vị trí loại }]
 
     // Cứu hộ
     suCo: 0,
@@ -117,7 +124,7 @@
   /* =========================================================
      3. CHUYỂN MÀN HÌNH
      ========================================================= */
-  const CAC_TRANG = ["trang-chu", "dich-vu", "he-thong-xuong", "dat-lich", "cuu-ho"];
+  const CAC_TRANG = ["trang-chu", "dich-vu", "goi-dich-vu", "he-thong-xuong", "dat-lich", "cuu-ho"];
   let trangDangMo = null;
 
   function hienManHinh() {
@@ -135,6 +142,7 @@
     if (trang === "dat-lich") veDatLich();
     if (trang === "cuu-ho") veCuuHo();
     if (trang === "he-thong-xuong") veHeThongXuong();
+    if (trang === "goi-dich-vu") veGoi();
 
     if (trangDangMo !== trang) cuonLenDau();
     trangDangMo = trang;
@@ -148,7 +156,7 @@
       xuong,
       ngay: null,
       gio: null,
-      buoc: dichVu.length ? (xuong === null ? 2 : 3) : 1,
+      buoc: dichVu.length || trangThai.gioGoi.length ? (xuong === null ? 2 : 3) : 1,
     });
     $("dat-dang-dien").hidden = false;
     $("dat-da-gui").hidden = true;
@@ -304,6 +312,166 @@
   }
 
   /* =========================================================
+     4b. GÓI DỊCH VỤ GIA TĂNG
+     ========================================================= */
+  const tien = (so) => Math.round(so).toLocaleString("vi-VN") + " đ";
+  const tenNhomGoi = (ma) => NHOM_GOI.find((n) => n.ma === ma).ten;
+  const chuoiTimGoi = GOI_DVGT.map((g) => boDau(g.ten + " " + tenNhomGoi(g.nhom) + " " + (g.gom || []).join(" ")));
+
+  /** "Khoảng 45 phút", "Khoảng 1,5 giờ"; "" nếu không có giờ công. */
+  function chuThoiLuong(gio) {
+    if (!gio) return "";
+    if (gio < 1) return "Làm khoảng " + Math.max(15, Math.round((gio * 60) / 5) * 5) + " phút";
+    return "Làm khoảng " + (Math.round(gio * 2) / 2).toLocaleString("vi-VN") + " giờ";
+  }
+
+  /** Tên gói kèm loại, ví dụ "Tẩy ố kính (5 chỗ)". */
+  function tenGoi({ g, l }) {
+    const goi = GOI_DVGT[g];
+    const loai = goi.loai[l].ten;
+    return goi.ten + (loai ? " (" + loai + ")" : "");
+  }
+  const giaGoi = ({ g, l }) => GOI_DVGT[g].loai[l].gia;
+  const tongGio = () => trangThai.gioGoi.reduce((t, m) => t + giaGoi(m), 0);
+  const viTriTrongGio = (g) => trangThai.gioGoi.findIndex((m) => m.g === g);
+
+  function khoiTaoGoi() {
+    // Trang chủ: 4 thẻ nhóm gói
+    $("gt-goi").innerHTML = NHOM_GOI.map((n) => {
+      const ds = GOI_DVGT.filter((g) => g.nhom === n.ma);
+      const giaThap = Math.min(...ds.flatMap((g) => g.loai.map((l) => l.gia)));
+      return `<a class="the-gioi-thieu" href="#goi-dich-vu" data-mo-nhom-goi="${n.ma}">
+          <h3>${anToan(n.ten)}</h3>
+          <p>${anToan(n.moTa)}</p>
+          <p class="the-gioi-thieu__gia">Từ ${tien(giaThap)}</p>
+          <span>Xem gói →</span>
+        </a>`;
+    }).join("");
+    $("gt-goi").addEventListener("click", (e) => {
+      const a = e.target.closest("[data-mo-nhom-goi]");
+      if (a) Object.assign(trangThai, { goiNhom: a.dataset.moNhomGoi, goiTim: "" });
+      $("goi-tim").value = "";
+    });
+
+    $("goi-nhom").addEventListener("click", (e) => {
+      const nut = e.target.closest("[data-nhom-goi]");
+      if (!nut) return;
+      trangThai.goiNhom = nut.dataset.nhomGoi;
+      veGoi();
+    });
+    $("goi-tim").addEventListener("input", (e) => {
+      trangThai.goiTim = e.target.value;
+      veGoi();
+    });
+
+    $("goi-ds").addEventListener("click", (e) => {
+      const nutLoai = e.target.closest("[data-chon-loai]");
+      if (nutLoai) {
+        const [g, l] = nutLoai.dataset.chonLoai.split(":").map(Number);
+        trangThai.goiLoai[g] = l;
+        // Đã có trong giỏ thì đổi luôn loại trong giỏ
+        const o = viTriTrongGio(g);
+        if (o >= 0) trangThai.gioGoi[o].l = l;
+        veGoi();
+        return;
+      }
+      const nutThem = e.target.closest("[data-them-goi]");
+      if (!nutThem) return;
+      const g = Number(nutThem.dataset.themGoi);
+      const o = viTriTrongGio(g);
+      if (o >= 0) trangThai.gioGoi.splice(o, 1);
+      else trangThai.gioGoi.push({ g, l: trangThai.goiLoai[g] || 0 });
+      veGoi();
+    });
+
+    $("gio-dat-lich").addEventListener("click", () => moDatLich(trangThai.dichVu));
+
+    // Bỏ gói ở bước 1 của trang đặt lịch
+    $("dat-ds-goi").addEventListener("click", (e) => {
+      const nut = e.target.closest("[data-bo-goi]");
+      if (!nut) return;
+      trangThai.gioGoi.splice(Number(nut.dataset.boGoi), 1);
+      veDatLich();
+    });
+  }
+
+  function veGoi() {
+    const t = trangThai;
+    const tuKhoa = boDau(t.goiTim.trim());
+    const dangTim = tuKhoa !== "";
+
+    $("goi-nhom").innerHTML = [{ ma: "all", ten: "Tất cả" }, ...NHOM_GOI]
+      .map((n) => nutPill(n.ten, !dangTim && t.goiNhom === n.ma, `data-nhom-goi="${n.ma}"`))
+      .join("");
+
+    // Đang gõ tìm thì tìm trong mọi nhóm
+    const ds = GOI_DVGT.map((goi, g) => ({ goi, g })).filter(({ goi, g }) =>
+      dangTim ? chuoiTimGoi[g].includes(tuKhoa) : t.goiNhom === "all" || goi.nhom === t.goiNhom
+    );
+    $("goi-ket-qua").textContent = ds.length ? "Có " + ds.length + " gói." : "Chưa thấy gói nào khớp. Bạn thử từ khóa khác.";
+
+    // Giữ mục "Xem lợi ích" đang mở sau khi vẽ lại
+    const dangMo = [...document.querySelectorAll("#goi-ds details[open]")].map((d) => d.dataset.goi);
+    $("goi-ds").innerHTML = ds.map(({ goi, g }) => {
+      const o = viTriTrongGio(g);
+      const l = o >= 0 ? t.gioGoi[o].l : t.goiLoai[g] || 0;
+      const loai = goi.loai[l];
+      const chonLoai =
+        goi.loai.length > 1
+          ? `<div class="nhom-pill nhom-pill--loai" role="group" aria-label="Loại xe">${goi.loai
+              .map((x, j) => nutPill(x.ten, j === l, `data-chon-loai="${g}:${j}"`))
+              .join("")}</div>`
+          : "";
+      const nut = goi.het
+        ? `<button type="button" class="btn btn--vua btn--het" disabled>Tạm hết hàng</button>`
+        : o >= 0
+          ? `<button type="button" class="btn btn--vien btn--vua" data-them-goi="${g}" aria-pressed="true">✓ Đã thêm</button>`
+          : `<button type="button" class="btn btn--xanh btn--vua" data-them-goi="${g}">Thêm vào giỏ</button>`;
+      // Combo và gói rửa xe: liệt kê các món bên trong và lợi ích
+      const gom = goi.gom
+        ? `<ul class="the-goi__gom">${goi.gom.map((m) => `<li>${anToan(m)}</li>`).join("")}</ul>`
+        : "";
+      const loiIch = goi.chiTiet
+        ? goi.chiTiet.filter((m) => m.loiIch.length).map((m) =>
+            `<h4>${anToan(m.ten)}</h4><ul>${m.loiIch.map((x) => `<li>${anToan(x)}</li>`).join("")}</ul>`).join("")
+        : goi.loiIch
+          ? `<ul>${goi.loiIch.map((x) => `<li>${anToan(x)}</li>`).join("")}</ul>`
+          : "";
+      const xemLoiIch = loiIch
+        ? `<details class="the-goi__loi-ich" data-goi="${g}"><summary>Xem lợi ích</summary>${loiIch}</details>`
+        : "";
+      const tietKiem =
+        loai.giaLe > loai.gia
+          ? `<p class="the-goi__tiet-kiem"><s>${tien(loai.giaLe)}</s> Tiết kiệm ${Math.round((1 - loai.gia / loai.giaLe) * 100)}%</p>`
+          : "";
+      return `<li class="the-goi${o >= 0 ? " the-goi--da-chon" : ""}${goi.gom ? " the-goi--combo" : ""}">
+          <span class="the-goi__nhom">${anToan(tenNhomGoi(goi.nhom))}</span>
+          <h3>${anToan(goi.ten)}</h3>
+          ${chonLoai}
+          ${gom}
+          ${xemLoiIch}
+          <p class="the-goi__gio">${anToan(chuThoiLuong(loai.gio))}</p>
+          ${tietKiem}
+          <div class="the-goi__chan">
+            <strong class="the-goi__gia">${tien(loai.gia)}<small>/${anToan(goi.dvt.toLowerCase())}</small></strong>
+            ${nut}
+          </div>
+        </li>`;
+    }).join("");
+
+    dangMo.forEach((g) => {
+      const d = document.querySelector(`#goi-ds details[data-goi="${g}"]`);
+      if (d) d.open = true;
+    });
+
+    // Thanh giỏ ở cuối màn hình
+    const so = t.gioGoi.length;
+    $("gio-goi").hidden = !so;
+    $("gio-so").textContent = so + " gói trong giỏ";
+    $("gio-tong").textContent = "Tạm tính " + tien(tongGio()) + " (chưa VAT)";
+  }
+
+  /* =========================================================
      5. ĐẶT LỊCH 4 BƯỚC
      ========================================================= */
   function khoiTaoDatLich() {
@@ -361,7 +529,7 @@
     $("form-dat-lich").addEventListener("submit", guiDatLich);
 
     $("dg-dat-khac").addEventListener("click", () => {
-      Object.assign(trangThai, { dichVu: [], xuong: null, ngay: null, gio: null, buoc: 1 });
+      Object.assign(trangThai, { dichVu: [], gioGoi: [], xuong: null, ngay: null, gio: null, buoc: 1 });
       $("dat-ghi").value = "";
       $("dat-dang-dien").hidden = false;
       $("dat-da-gui").hidden = true;
@@ -383,10 +551,12 @@
     const t = trangThai;
     const xuong = t.xuong === null ? null : XUONG[t.xuong];
     const chuDichVu = t.dichVu.map(tenDichVu).join(", ");
+    const soGoi = t.gioGoi.length;
+    const chuBuoc1 = [chuDichVu, soGoi ? soGoi + " gói dịch vụ" : ""].filter(Boolean).join(" + ");
     const thoiGian = chuThoiGian();
 
     // Phần đầu của từng bước: mở/đóng và dòng "đã chọn"
-    const daChon = { 1: chuDichVu, 2: xuong ? tenDayDu(xuong) : "", 3: thoiGian, 4: "" };
+    const daChon = { 1: chuBuoc1, 2: xuong ? tenDayDu(xuong) : "", 3: thoiGian, 4: "" };
     document.querySelectorAll("#man-dat-lich .the-buoc").forEach((the) => {
       const so = Number(the.dataset.buoc);
       the.classList.toggle("dang-mo", so === t.buoc);
@@ -399,7 +569,14 @@
     $("dat-ds-dich-vu").innerHTML = DICH_VU.map((d) =>
       nutPill(d.ten, t.dichVu.includes(d.ma), `data-dich-vu="${d.ma}"`)
     ).join("");
-    $("dat-tiep-tuc").disabled = !t.dichVu.length;
+    $("dat-tiep-tuc").disabled = !t.dichVu.length && !soGoi;
+
+    // Gói đã chọn từ trang Gói dịch vụ
+    $("dat-goi-da-chon").hidden = !soGoi;
+    $("dat-goi-y-dv").textContent = soGoi ? "Cần làm thêm dịch vụ khác thì chọn bên dưới (không bắt buộc)." : "Có thể chọn nhiều dịch vụ.";
+    $("dat-ds-goi").innerHTML = t.gioGoi.map((m, i) => `
+      <li><span>${anToan(tenGoi(m))}</span><strong>${tien(giaGoi(m))}</strong>
+        <button type="button" class="nut-chu" data-bo-goi="${i}" aria-label="Bỏ ${anToan(tenGoi(m))}">Bỏ</button></li>`).join("");
 
     // Bước 2: xưởng
     const ds = locXuong(t.datTim, t.datChiNhanh);
@@ -434,6 +611,10 @@
 
     // Khung tóm tắt
     $("tt-dich-vu").textContent = chuDichVu || "Chưa chọn";
+    $("tt-dich-vu").parentElement.hidden = !chuDichVu && soGoi > 0;
+    $("tt-goi-dong").hidden = $("tt-tong-dong").hidden = !soGoi;
+    $("tt-goi").innerHTML = t.gioGoi.map((m) => anToan(tenGoi(m))).join("<br>");
+    $("tt-tong").textContent = tien(tongGio());
     $("tt-xuong").textContent = xuong ? tenDayDu(xuong) : "Chưa chọn";
     $("tt-thoi-gian").textContent = thoiGian || "Chưa chọn";
   }
@@ -442,8 +623,9 @@
     e.preventDefault();
     const t = trangThai;
     const thoiGian = chuThoiGian();
-    if (!t.dichVu.length || t.xuong === null || !thoiGian) {
-      t.buoc = t.dichVu.length ? (t.xuong === null ? 2 : 3) : 1;
+    const coChon = t.dichVu.length || t.gioGoi.length;
+    if (!coChon || t.xuong === null || !thoiGian) {
+      t.buoc = coChon ? (t.xuong === null ? 2 : 3) : 1;
       veDatLich();
       return;
     }
@@ -456,6 +638,9 @@
       xuong: tenDayDu(xuong),
       chinhanh: xuong.chiNhanh,
       dichvu: t.dichVu.map(tenDichVu).join(", "),
+      // Gói DVGT: tên, mã DMS và giá (chưa VAT), cách nhau bởi dấu ;
+      goi: t.gioGoi.map((m) => tenGoi(m) + " [" + GOI_DVGT[m.g].loai[m.l].ma + "] " + tien(giaGoi(m))).join("; "),
+      tamtinh: tongGio(),
       ten: form.ten.value.trim(),
       sdt: form.sdt.value.trim(),
       xe: form.xe.value.trim(),
@@ -468,6 +653,10 @@
       $("dg-sdt").textContent = duLieu.sdt;
       $("dg-ma").textContent = ma;
       $("dg-dich-vu").textContent = duLieu.dichvu;
+      $("dg-dich-vu").parentElement.hidden = !duLieu.dichvu;
+      $("dg-goi-dong").hidden = $("dg-tong-dong").hidden = !t.gioGoi.length;
+      $("dg-goi").innerHTML = t.gioGoi.map((m) => anToan(tenGoi(m))).join("<br>");
+      $("dg-tong").textContent = tien(duLieu.tamtinh);
       $("dg-dia-chi").textContent = tenDayDu(xuong) + ", " + xuong.diaChi;
       $("dg-thoi-gian").textContent = thoiGian;
       $("dg-xe").textContent = duLieu.xe + (duLieu.bien ? ", " + duLieu.bien : "");
@@ -625,6 +814,7 @@
   capNhatBong();
 
   khoiTaoTrangChu();
+  khoiTaoGoi();
   khoiTaoDatLich();
   khoiTaoCuuHo();
   window.addEventListener("hashchange", hienManHinh);

@@ -7,11 +7,12 @@ Không cần cài đặt hay build: mở `index.html` bằng trình duyệt là 
 ## Cấu trúc
 
 ```
-index.html      Toàn bộ chữ cố định của 5 trang (xem bảng bên dưới)
+index.html      Toàn bộ chữ cố định của 6 trang (xem bảng bên dưới)
 css/style.css   Giao diện. Màu và kích thước chung nằm ở phần :root đầu file
 js/data.js      Dữ liệu: danh sách xưởng, dịch vụ, triệu chứng, loại sự cố, tổng đài
+js/goi.js       Gói dịch vụ gia tăng: combo, gói rửa xe, gói lẻ và giá
 js/config.js    Địa chỉ nhận yêu cầu (Google Apps Script) và chế độ chạy thử
-js/app.js       Logic: chuyển trang, tìm xưởng, đặt lịch 4 bước, chọn giờ, gửi yêu cầu
+js/app.js       Logic: chuyển trang, tìm xưởng, giỏ gói, đặt lịch 4 bước, chọn giờ, gửi yêu cầu
 img/            Logo, icon dịch vụ, ảnh kỹ thuật viên, favicon
 ```
 
@@ -23,6 +24,7 @@ Mỗi trang mở từ thanh menu (ghim ở đầu trang) và có địa chỉ ri
 |---|---|---|
 | Trang chủ | `index.html` | Khung đặt lịch nhanh và giới thiệu Carpla Service: dịch vụ, lý do chọn, quy trình, mạng lưới khu vực |
 | Dịch vụ | `#dich-vu` | 6 nhóm dịch vụ và cứu hộ, gợi ý dịch vụ theo tình trạng xe |
+| Gói dịch vụ | `#goi-dich-vu` | Combo, gói rửa xe và gói DVGT lẻ có giá. Khách thêm vào giỏ rồi bấm "Đặt lịch làm gói" để sang trang Đặt lịch |
 | Hệ thống xưởng | `#he-thong-xuong` | Tìm xưởng theo địa chỉ, lọc theo khu vực |
 | Đặt lịch | `#dat-lich` | Đặt lịch 4 bước |
 | Cứu hộ 24/7 | `#cuu-ho` | Gọi tổng đài, gọi thẳng xưởng, để lại vị trí |
@@ -38,6 +40,7 @@ thêm `"ten-trang"` vào `CAC_TRANG` trong `js/app.js`, rồi thêm link `<a hre
 | Giờ làm việc của một xưởng | `js/data.js`: `gioLamViec` (chữ hiển thị) và `khungGioThuong` / `khungGioThuBay` (giờ cho khách chọn) |
 | Mô tả dịch vụ, lời khuyên theo triệu chứng | `js/data.js`, `DICH_VU` và `TRIEU_CHUNG` |
 | Số ngày được đặt trước, độ dài mỗi khung giờ | `js/data.js`, `SO_NGAY_DAT_TRUOC`, `PHUT_MOI_LUOT` |
+| Giá, tên gói DVGT, combo, gói tạm hết hàng | `js/goi.js` (sửa tay), hoặc sửa file Excel rồi chạy `scripts/tao-goi-dvgt.py` |
 | Tiêu đề, câu chữ trên trang | `index.html` |
 | Màu thương hiệu | `css/style.css`, `--xanh` và `--vang` |
 
@@ -48,7 +51,10 @@ Chủ nhật luôn nghỉ. Với ngày hôm nay, chỉ hiện các giờ còn c�
 Dán địa chỉ Google Apps Script (kết thúc bằng `/exec`) vào `SHEET_URL` trong `js/config.js`.
 Dữ liệu gửi đi giống hệt bản gốc, nên script đang dùng cho bản cũ dùng tiếp được:
 
-- Đặt lịch: `{ kind: "datlich", code, hp, ngay, gio, xuong, chinhanh, dichvu, ten, sdt, xe, bien, ghi }`
+- Đặt lịch: `{ kind: "datlich", code, hp, ngay, gio, xuong, chinhanh, dichvu, goi, tamtinh, ten, sdt, xe, bien, ghi }`
+  - `goi`: các gói khách chọn, dạng `Tên gói (loại xe) [mã DMS] giá`, cách nhau bởi `; `. Trống nếu không chọn gói.
+  - `tamtinh`: tổng tiền các gói (số, chưa VAT). Khách thanh toán tại xưởng.
+  - Apps Script cần thêm 2 cột này mới lưu được thông tin gói.
 - Cứu hộ: `{ kind: "cuuho", code, hp, suco, vitri, sdt }`
 
 Máy chủ cần trả về `{ "ok": true }`. `hp` là ô bẫy chống spam: khác rỗng thì nên bỏ qua.
@@ -75,3 +81,18 @@ Thư mục `dist/` không được lưu vào git.
 - Trang chủ chỉ để giới thiệu. Dịch vụ, hệ thống xưởng, đặt lịch, cứu hộ là các trang riêng mở từ menu,
   thay cho việc cuộn xuống các mục trên một trang dài. Phần đầu trang chủ giữ khung "Đặt lịch nhanh".
 - Không còn dùng thư viện Preact: chỉ HTML, CSS và JavaScript thuần.
+
+## Gói dịch vụ gia tăng (DVGT)
+
+- Dữ liệu ở `js/goi.js`, tạo từ file Excel "Thông tin các gói dịch vụ gia tăng":
+  sheet "Tổng hợp DM" (gói lẻ) và sheet "DVGT_Nhóm Combo" (combo, gói rửa xe).
+- Giá trên web là cột "Giá bán tối thiểu", chưa gồm VAT.
+- Không đưa lên web: lãi gộp, thưởng, link Google Drive. **Không lưu file Excel vào repo** vì repo công khai.
+- Cập nhật giá hàng loạt:
+
+```bash
+pip install openpyxl
+python3 scripts/tao-goi-dvgt.py "duong-dan/file.xlsx"
+```
+
+  Script in ra các dòng CẢNH BÁO khi file lệch số liệu (sai mã, tổng giá lẻ không khớp).

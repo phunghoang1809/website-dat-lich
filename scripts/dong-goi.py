@@ -30,6 +30,7 @@ du_lieu = re.sub(r'"(img/[\w.-]+)"', lambda m: '"' + nhung_anh(m.group(1)) + '"'
 html = html.replace('<link rel="stylesheet" href="css/style.css">', "<style>\n" + doc("css/style.css") + "\n</style>")
 html = html.replace('<script src="js/config.js"></script>', "<script>" + cau_hinh + "</script>")
 html = html.replace('<script src="js/data.js"></script>', "<script>" + du_lieu + "</script>")
+html = html.replace('<script src="js/goi.js"></script>', "<script>" + doc("js/goi.js") + "</script>")
 html = html.replace('<script src="js/app.js"></script>', "<script>" + doc("js/app.js") + "</script>")
 html = re.sub(r'(src|href)="(img/[\w.-]+)"', lambda m: f'{m.group(1)}="{nhung_anh(m.group(2))}"', html)
 assert not re.search(r'(src|href)="(img|css|js)/', html), "Còn đường dẫn chưa được nhúng"

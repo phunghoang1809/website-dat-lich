@@ -23,6 +23,7 @@
     <nav class="dau-trang__menu" aria-label="Chính">
       <a href="#" data-trang="trang-chu">Trang chủ</a>
       <a href="#dich-vu" data-trang="dich-vu">Dịch vụ</a>
+      <a href="#goi-dich-vu" data-trang="goi-dich-vu">Gói dịch vụ</a>
       <a href="#he-thong-xuong" data-trang="he-thong-xuong">Hệ thống xưởng</a>
     </nav>
     <div class="dau-trang__nut">
@@ -143,6 +144,20 @@
       </div>
     </section>
 
+    <!-- Gói dịch vụ gia tăng -->
+    <section class="khoi khoi--xam band">
+      <div class="wrap cot cot--36">
+        <div class="dau-khoi">
+          <div class="cot cot--14">
+            <h2 class="tieu-de-lon">Gói dịch vụ gia tăng</h2>
+            <p class="chu-18">Chọn gói, xem giá ngay trên web và đặt lịch làm tại xưởng.</p>
+          </div>
+          <a href="#goi-dich-vu" class="nut-chu">Xem tất cả gói</a>
+        </div>
+        <div class="luoi-gioi-thieu" id="gt-goi"></div>
+      </div>
+    </section>
+
     <!-- Kêu gọi hành động -->
     <section class="keu-goi band">
       <div class="wrap keu-goi__hang">
@@ -233,6 +248,41 @@
   </div>
 
   <!-- ================================================================
+       TRANG GÓI DỊCH VỤ GIA TĂNG (#goi-dich-vu)
+       Danh sách gói ở js/goi.js. Khách thêm gói vào giỏ rồi đặt lịch.
+       ================================================================ -->
+  <div id="man-goi-dich-vu" class="man-hinh" hidden>
+    <section class="dau-muc band">
+      <div class="wrap cot cot--14">
+        <h1 class="tieu-de-trang">Gói dịch vụ gia tăng</h1>
+        <p class="chu-18">Chọn gói cho xe của bạn, thêm vào giỏ rồi đặt lịch làm tại xưởng. Bạn thanh toán tại xưởng sau khi làm xong.</p>
+      </div>
+    </section>
+
+    <section class="khoi band khoi--sat-tren">
+      <div class="wrap cot cot--28">
+        <div class="goi-loc">
+          <div class="nhom-pill nhom-pill--nho" role="group" aria-label="Nhóm gói" id="goi-nhom"></div>
+          <div class="o-nhap goi-loc__tim">
+            <label for="goi-tim">Tìm gói</label>
+            <input id="goi-tim" type="search" class="input" placeholder="Ví dụ: phim cách nhiệt, camera">
+          </div>
+        </div>
+        <p class="chu-16" id="goi-ket-qua" aria-live="polite"></p>
+        <ul class="luoi-goi" id="goi-ds"></ul>
+        <p class="chu-16 goi-ghi-chu">Giá chưa gồm VAT. Giá cuối cùng do cố vấn dịch vụ xác nhận khi gọi lại.</p>
+      </div>
+    </section>
+
+    <div class="gio-goi band" id="gio-goi" hidden>
+      <div class="wrap gio-goi__trong">
+        <div><strong id="gio-so"></strong><span id="gio-tong"></span></div>
+        <button type="button" class="btn btn--vang" id="gio-dat-lich">Đặt lịch làm gói</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
        MÀN HÌNH 2: ĐẶT LỊCH (4 bước)
        ================================================================ -->
   <div id="man-dat-lich" class="man-hinh" hidden>
@@ -252,7 +302,12 @@
                   <button type="button" class="nut-chu" data-sua-buoc="1">Đổi</button>
                 </div>
                 <div class="the-buoc__than">
-                  <p class="chu-16">Có thể chọn nhiều dịch vụ.</p>
+                  <div class="goi-da-chon" id="dat-goi-da-chon" hidden>
+                    <h3>Gói đã chọn</h3>
+                    <ul id="dat-ds-goi"></ul>
+                    <a href="#goi-dich-vu" class="nut-chu">Thêm gói khác</a>
+                  </div>
+                  <p class="chu-16" id="dat-goi-y-dv">Có thể chọn nhiều dịch vụ.</p>
                   <div class="nhom-pill" role="group" aria-label="Dịch vụ" id="dat-ds-dich-vu"></div>
                   <div><button type="button" class="btn btn--vang" id="dat-tiep-tuc">
                     Tiếp tục
@@ -348,6 +403,8 @@
               <h2>Lịch hẹn của bạn</h2>
               <dl class="ds-thong-tin">
                 <div><dt>Dịch vụ</dt><dd id="tt-dich-vu"></dd></div>
+                <div id="tt-goi-dong" hidden><dt>Gói dịch vụ</dt><dd id="tt-goi"></dd></div>
+                <div id="tt-tong-dong" hidden><dt>Tạm tính (chưa VAT)</dt><dd id="tt-tong"></dd><dd class="tom-tat__ghi">Thanh toán tại xưởng sau khi làm xong</dd></div>
                 <div><dt>Xưởng</dt><dd id="tt-xuong"></dd></div>
                 <div><dt>Thời gian</dt><dd id="tt-thoi-gian"></dd></div>
               </dl>
@@ -363,6 +420,8 @@
           <dl class="ds-thong-tin ds-thong-tin--the">
             <div><dt>Mã lịch hẹn</dt><dd id="dg-ma"></dd></div>
             <div><dt>Dịch vụ</dt><dd id="dg-dich-vu"></dd></div>
+            <div id="dg-goi-dong" hidden><dt>Gói dịch vụ</dt><dd id="dg-goi"></dd></div>
+            <div id="dg-tong-dong" hidden><dt>Tạm tính (chưa VAT), thanh toán tại xưởng</dt><dd id="dg-tong"></dd></div>
             <div><dt>Xưởng</dt><dd id="dg-dia-chi"></dd></div>
             <div><dt>Thời gian</dt><dd id="dg-thoi-gian"></dd></div>
             <div><dt>Xe</dt><dd id="dg-xe"></dd></div>
@@ -471,6 +530,7 @@
 
 <script src="js/config.js"></script>
 <script src="js/data.js"></script>
+<script src="js/goi.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
