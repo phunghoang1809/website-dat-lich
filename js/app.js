@@ -176,11 +176,10 @@
       </a>`
     ).join("");
 
-    // Trang chủ: số xưởng theo khu vực, bấm vào mở trang Hệ thống xưởng đã lọc sẵn
+    // Trang chủ: danh sách khu vực, bấm vào mở trang Hệ thống xưởng đã lọc sẵn
     $("gt-so-khu-vuc").textContent = CHI_NHANH.length;
     $("gt-khu-vuc").innerHTML = CHI_NHANH.map((cn) => {
-      const so = XUONG.filter((x) => x.chiNhanh === cn).length;
-      return `<li><a href="#he-thong-xuong" data-khu-vuc="${anToan(cn)}">${anToan(cn)}<span>${so} xưởng</span></a></li>`;
+      return `<li><a href="#he-thong-xuong" data-khu-vuc="${anToan(cn)}">${anToan(cn)}<span aria-hidden="true">→</span></a></li>`;
     }).join("");
     $("gt-khu-vuc").addEventListener("click", (e) => {
       const a = e.target.closest("[data-khu-vuc]");
