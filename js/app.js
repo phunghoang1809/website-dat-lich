@@ -16,6 +16,10 @@
 function khoiDongApp() {
   "use strict";
 
+  // Điện thoại (màn hẹp): danh sách dài chỉ hiện vài mục đầu
+  const LA_DIEN_THOAI = window.matchMedia("(max-width: 720px)");
+  const SO_XUONG_DAU = () => (LA_DIEN_THOAI.matches ? 4 : 9);
+
   /* =========================================================
      1. TRẠNG THÁI
      ========================================================= */
@@ -24,7 +28,7 @@ function khoiDongApp() {
     trieuChung: 0,          // vị trí trong TRIEU_CHUNG đang chọn
     tcTim: "",              // ô tìm xưởng
     tcChiNhanh: "all",
-    tcSoHien: 9,            // số thẻ xưởng đang hiện
+    tcSoHien: SO_XUONG_DAU(),            // số thẻ xưởng đang hiện
 
     // Đặt lịch
     dichVu: [],             // mã dịch vụ đã chọn, ví dụ ["bd", "sc"]
@@ -123,6 +127,39 @@ function khoiDongApp() {
 
   const cuonLenDau = () => window.scrollTo(0, 0);
 
+
+  /**
+   * Thu gọn một danh sách trên điện thoại: chỉ hiện soHien mục đầu, thêm nút "Xem thêm" ngay sau.
+   * Gọi lại sau mỗi lần vẽ lại danh sách. Trên màn rộng CSS bỏ qua, hiện đủ.
+   */
+  function coLai(khung, soHien) {
+    if (!khung) return;
+    const muc = [...khung.children];
+    muc.forEach((m, i) => m.classList.toggle("an-tren-dt", i >= soHien));
+    khung.classList.add("co-lai");
+    let nut = khung.nextElementSibling;
+    if (!nut || !nut.classList.contains("nut-xem-them")) {
+      nut = document.createElement("button");
+      nut.type = "button";
+      nut.className = "nut-xem-them";
+      khung.after(nut);
+      nut.addEventListener("click", () => {
+        const mo = khung.classList.toggle("da-mo");
+        capNhatNut(khung, nut);
+        if (!mo) khung.scrollIntoView({ block: "start" });
+      });
+    }
+    capNhatNut(khung, nut);
+  }
+  function capNhatNut(khung, nut) {
+    const an = khung.querySelectorAll(":scope > .an-tren-dt").length;
+    nut.hidden = an === 0;
+    nut.setAttribute("aria-expanded", khung.classList.contains("da-mo"));
+    nut.textContent = khung.classList.contains("da-mo") ? "Thu gọn" : "Xem thêm (" + an + ")";
+  }
+  /** Đóng lại danh sách đã mở (khi đổi bộ lọc). */
+  const dongLai = (khung) => khung && khung.classList.remove("da-mo");
+
   /* =========================================================
      3. CHUYỂN MÀN HÌNH
      ========================================================= */
@@ -163,7 +200,7 @@ function khoiDongApp() {
     document.querySelectorAll(".man-hinh").forEach((m) => (m.hidden = m.id !== "man-" + trang));
 
     // Đánh dấu mục menu của trang đang mở
-    document.querySelectorAll(".dau-trang [data-trang]").forEach((a) => {
+    document.querySelectorAll(".dau-trang [data-trang], .thanh-duoi [data-trang]").forEach((a) => {
       if (a.dataset.trang === trang) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
@@ -223,7 +260,7 @@ function khoiDongApp() {
       if (!a) return;
       trangThai.tcChiNhanh = a.dataset.khuVuc;
       trangThai.tcTim = "";
-      trangThai.tcSoHien = 9;
+      trangThai.tcSoHien = SO_XUONG_DAU();
       $("tc-chi-nhanh").value = a.dataset.khuVuc;
       $("tc-tim").value = "";
     });
@@ -288,16 +325,16 @@ function khoiDongApp() {
 
     $("tc-tim").addEventListener("input", (e) => {
       trangThai.tcTim = e.target.value;
-      trangThai.tcSoHien = 9;
+      trangThai.tcSoHien = SO_XUONG_DAU();
       veHeThongXuong();
     });
     $("tc-chi-nhanh").addEventListener("change", (e) => {
       trangThai.tcChiNhanh = e.target.value;
-      trangThai.tcSoHien = 9;
+      trangThai.tcSoHien = SO_XUONG_DAU();
       veHeThongXuong();
     });
     $("tc-xem-them").addEventListener("click", () => {
-      trangThai.tcSoHien += 12;
+      trangThai.tcSoHien += LA_DIEN_THOAI.matches ? 8 : 12;
       veHeThongXuong();
     });
     $("tc-ds-xuong").addEventListener("click", (e) => {
@@ -387,10 +424,12 @@ function khoiDongApp() {
       const nut = e.target.closest("[data-nhom-goi]");
       if (!nut) return;
       trangThai.goiNhom = nut.dataset.nhomGoi;
+      dongLai($("goi-ds"));
       veGoi();
     });
     $("goi-tim").addEventListener("input", (e) => {
       trangThai.goiTim = e.target.value;
+      dongLai($("goi-ds"));
       veGoi();
     });
 
@@ -499,6 +538,9 @@ function khoiDongApp() {
     $("gio-goi").hidden = !so;
     $("gio-so").textContent = so + " gói trong giỏ";
     $("gio-tong").textContent = "Tạm tính " + tien(tongGio()) + " (chưa VAT)";
+
+    // Điện thoại: hiện 4 gói đầu, bấm "Xem thêm" để mở hết
+    coLai($("goi-ds"), 4);
   }
 
   /* =========================================================
@@ -848,6 +890,13 @@ function khoiDongApp() {
 
   khoiTaoTrangChu();
   khoiTaoGoi();
+  // Điện thoại: các mục trên trang chủ và trang Dịch vụ thu gọn, bấm "Xem thêm" để mở
+  coLai($("gt-dich-vu"), 4);
+  coLai($("nd-ly-do"), 2);
+  coLai($("nd-quy-trinh"), 2);
+  coLai($("gt-khu-vuc"), 4);
+  coLai($("gt-goi"), 4);
+  coLai($("ds-dich-vu"), 3);
   khoiTaoDatLich();
   khoiTaoCuuHo();
   window.addEventListener("popstate", hienManHinh);

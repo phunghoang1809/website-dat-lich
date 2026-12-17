@@ -640,3 +640,89 @@ select:focus-visible, textarea:focus-visible {
 .chan-trang__cai-app { flex-basis: 100%; }
 .chan-trang__cai-app[hidden], .chan-trang__cai-app [hidden] { display: none; }
 .chan-trang__cai-app p { margin: 0; }
+
+/* =====================================================================
+   ĐIỆN THOẠI (màn hẹp ≤ 720px): giao diện gọn kiểu app
+   - Thanh điều hướng dưới cùng thay cho dòng menu trên đầu
+   - Danh sách dài thu gọn, bấm "Xem thêm" (app.js: coLai) để mở hết
+   ===================================================================== */
+.thanh-duoi { display: none; }
+.nut-xem-them { display: none; }
+
+@media (max-width: 720px) {
+  /* Đầu trang: chỉ còn logo và nút Cứu hộ (Đặt lịch đã có ở thanh dưới) */
+  .dau-trang { padding-top: env(safe-area-inset-top); }
+  .dau-trang__menu { display: none; }
+  .dau-trang__nut .btn--xanh { display: none; }
+  .dau-trang__hang { padding-block: 10px; }
+  .dau-trang__logo img { width: 132px; }
+
+  /* Thanh dưới cùng */
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .thanh-duoi {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 110;
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    background: #fff; border-top: 1px solid var(--vien);
+    box-shadow: 0 -4px 16px rgba(27, 44, 93, 0.08);
+  }
+  .thanh-duoi a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    min-height: 52px; border-radius: 12px;
+    font-size: 12px; font-weight: 700; line-height: 1.2; color: var(--chu-tat); text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .thanh-duoi a[aria-current="page"] { color: var(--xanh); }
+  .thanh-duoi a[aria-current="page"] svg { background: var(--vang); border-radius: 999px; padding: 2px 10px; box-sizing: content-box; }
+  .thanh-duoi__chinh { color: var(--xanh) !important; }
+
+  /* Thanh giỏ gói nằm ngay trên thanh dưới */
+  .gio-goi { bottom: calc(64px + env(safe-area-inset-bottom)); padding-block: 10px; }
+  .gio-goi__trong { gap: 8px; }
+
+  /* Thu gọn danh sách */
+  .co-lai:not(.da-mo) > .an-tren-dt { display: none !important; }
+  .nut-xem-them {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; min-height: 48px; margin-top: 12px;
+    border: 1.5px solid var(--xanh); border-radius: 999px; background: #fff;
+    font: 700 16px var(--font); color: var(--xanh); cursor: pointer;
+  }
+  .nut-xem-them::after { content: "↓"; }
+  .nut-xem-them[aria-expanded="true"]::after { content: "↑"; }
+  .nut-xem-them[hidden] { display: none; }
+
+  /* Khoảng cách các khối nhỏ lại */
+  :root { --khoi-doc: 40px; }
+
+  /* Thẻ dịch vụ, thẻ nhóm gói ở trang chủ: 2 cột, gọn */
+  #gt-dich-vu, #gt-goi { grid-template-columns: 1fr 1fr; gap: 12px; }
+  #gt-dich-vu .the-gioi-thieu, #gt-goi .the-gioi-thieu { padding: 16px; gap: 6px; border-radius: 18px; }
+  #gt-dich-vu .the-gioi-thieu img { width: 44px; height: 44px; margin: 0; }
+  #gt-dich-vu .the-gioi-thieu h3, #gt-goi .the-gioi-thieu h3 { font-size: 17px; }
+  #gt-dich-vu .the-gioi-thieu p, #gt-goi .the-gioi-thieu p { font-size: 14px; line-height: 1.45; }
+  #gt-dich-vu .the-gioi-thieu p {
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  #gt-dich-vu .the-gioi-thieu span, #gt-goi .the-gioi-thieu span { font-size: 14px; }
+
+  /* Lý do chọn, quy trình: gọn hơn */
+  .luoi-ly-do { gap: 12px; }
+  .ly-do { padding: 18px 20px; gap: 4px; }
+  .ly-do h3 { font-size: 18px; }
+  .ly-do p { font-size: 15px; }
+  .quy-trinh { gap: 18px; }
+  .quy-trinh li { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; row-gap: 2px; }
+  .quy-trinh li::before { grid-row: span 2; width: 40px; height: 40px; margin: 0; font-size: 18px; }
+  .quy-trinh h3 { font-size: 18px; }
+  .quy-trinh p { font-size: 15px; }
+  .ds-khu-vuc a { padding: 14px 18px; }
+
+  /* Bộ lọc nhóm gói: một dòng, vuốt ngang */
+  #goi-nhom {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    margin-inline: calc(var(--le) * -1); padding-inline: var(--le);
+  }
+  #goi-nhom::-webkit-scrollbar { display: none; }
+  #goi-nhom .pill { flex: none; white-space: nowrap; min-height: 42px; }
+}

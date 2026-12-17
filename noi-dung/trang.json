@@ -7,6 +7,13 @@
     "cuuHo": "Cứu hộ 24/7",
     "datLich": "Đặt lịch"
   },
+  "menuDuoi": {
+    "trangChu": "Trang chủ",
+    "dichVu": "Dịch vụ",
+    "goiDichVu": "Gói",
+    "heThongXuong": "Xưởng",
+    "datLich": "Đặt lịch"
+  },
   "trangChu": {
     "hero": {
       "tieuDe": "Đặt lịch làm xe ở xưởng gần bạn",

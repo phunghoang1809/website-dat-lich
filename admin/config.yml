@@ -79,6 +79,17 @@ singletons:
           - { name: cuuHo, label: Nút Cứu hộ }
           - { name: datLich, label: Nút Đặt lịch }
 
+      - name: menuDuoi
+        label: Thanh dưới cùng (điện thoại)
+        hint: Chữ ngắn dưới các biểu tượng, nên 1-2 từ
+        widget: object
+        fields:
+          - { name: trangChu, label: Trang chủ }
+          - { name: dichVu, label: Dịch vụ }
+          - { name: goiDichVu, label: Gói dịch vụ }
+          - { name: heThongXuong, label: Hệ thống xưởng }
+          - { name: datLich, label: Đặt lịch }
+
       - name: trangChu
         label: Trang chủ
         widget: object
