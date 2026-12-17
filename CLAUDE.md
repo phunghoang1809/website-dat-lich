@@ -14,6 +14,7 @@
   ADMIN_TAI_KHOAN trên Vercel.
 - Cài được thành app (PWA): manifest.webmanifest, sw.js (lấy mạng trước, mất mạng mới dùng bản lưu), js/cai-app.js.
   Chưa đưa lên CH Play / App Store.
+- Điện thoại (≤720px): thanh điều hướng dưới cùng, danh sách thu gọn "Xem thêm" (coLai trong app.js).
 - Đường dẫn không có dấu #: `/dich-vu`, `/dat-lich`... nhờ `vercel.json` (rewrites).
 - Đơn đặt lịch / cứu hộ gửi về Google Sheet qua Apps Script (`apps-script/Code.gs`, link /exec ở `js/config.js`).
 - Đưa lên web: Vercel nối với repo này, tự deploy khi có commit trên `main` (Root Directory để trống).

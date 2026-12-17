@@ -88,6 +88,14 @@ Lịch sử sửa ghi tên người sửa trong commit, ví dụ "Quản trị (
 Mã máy chủ ở thư mục `api/`: `dang-nhap.js`, `dang-xuat.js`, `phien.js`, và `gh.js` chuyển yêu cầu
 của trang quản trị tới GitHub (chỉ tới repo này) sau khi kiểm tra đăng nhập.
 
+## Giao diện điện thoại
+
+Màn hẹp (≤ 720px) có giao diện riêng, máy tính giữ nguyên:
+
+- Thanh điều hướng 5 mục dưới cùng (chữ sửa ở /admin → "Thanh dưới cùng"); đầu trang chỉ còn logo và Cứu hộ.
+- Danh sách dài chỉ hiện vài mục đầu, bấm "Xem thêm" để mở. Số mục hiện sẵn đặt ở cuối `khoiDongApp`
+  trong `js/app.js` (các dòng `coLai(...)`), CSS ở cuối `css/style.css`.
+
 ## Cài thành app (PWA)
 
 Khách cài web như một app, không cần CH Play hay App Store:
