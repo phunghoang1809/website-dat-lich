@@ -19,26 +19,50 @@
       "goiYLink": "Tìm theo địa chỉ"
     },
     "dichVu": {
-      "tieuDe": "Chăm sóc chiếc xe của bạn từ A đến Z",
+      "tieuDe": "Chăm sóc an tâm",
       "moTa": "Từ bảo dưỡng định kỳ đến phục hồi xe tai nạn, làm đẹp và lắp phụ kiện.",
       "link": "Tất cả dịch vụ"
     },
     "lyDo": {
       "tieuDe": "Vì sao chọn Carpla Service",
       "muc": [
-        { "tieuDe": "Xưởng trên khắp cả nước", "moTa": "Từ Cao Bằng đến Cà Mau, dễ tìm một xưởng gần nơi bạn ở và làm việc." },
-        { "tieuDe": "Thành viên Tasco Auto", "moTa": "Carpla Service là thành viên của Tasco Auto." },
-        { "tieuDe": "Báo giá trước khi làm", "moTa": "Xe được kiểm tra khi đến xưởng. Bạn đồng ý giá thì xưởng mới bắt đầu làm." },
-        { "tieuDe": "Cứu hộ trực 24/7", "moTa": "Kéo xe, kích bình, thay lốp, sửa tại chỗ hoặc chở xe về xưởng gần nhất." }
+        {
+          "tieuDe": "Xưởng trên khắp cả nước",
+          "moTa": "Từ Cao Bằng đến Cà Mau, dễ tìm một xưởng gần nơi bạn ở và làm việc."
+        },
+        {
+          "tieuDe": "Thành viên Tasco Auto",
+          "moTa": "Carpla Service là thành viên của Tasco Auto."
+        },
+        {
+          "tieuDe": "Báo giá trước khi làm",
+          "moTa": "Xe được kiểm tra khi đến xưởng. Bạn đồng ý giá thì xưởng mới bắt đầu làm."
+        },
+        {
+          "tieuDe": "Cứu hộ trực 24/7",
+          "moTa": "Kéo xe, kích bình, thay lốp, sửa tại chỗ hoặc chở xe về xưởng gần nhất."
+        }
       ]
     },
     "quyTrinh": {
       "tieuDe": "Làm xe ở Carpla Service như thế nào?",
       "buoc": [
-        { "tieuDe": "Đặt lịch", "moTa": "Chọn dịch vụ, xưởng và giờ bạn rảnh ngay trên website." },
-        { "tieuDe": "Xưởng gọi xác nhận", "moTa": "Cố vấn dịch vụ hỏi thêm tình trạng xe và chốt giờ với bạn." },
-        { "tieuDe": "Kiểm tra rồi báo giá", "moTa": "Xe được kiểm tra khi đến xưởng. Bạn đồng ý giá thì xưởng mới bắt đầu làm." },
-        { "tieuDe": "Nhận xe", "moTa": "Xưởng gọi khi xe xong và giải thích những việc đã làm." }
+        {
+          "tieuDe": "Đặt lịch",
+          "moTa": "Chọn dịch vụ, xưởng và giờ bạn rảnh ngay trên website."
+        },
+        {
+          "tieuDe": "Xưởng gọi xác nhận",
+          "moTa": "Cố vấn dịch vụ hỏi thêm tình trạng xe và chốt giờ với bạn."
+        },
+        {
+          "tieuDe": "Kiểm tra rồi báo giá",
+          "moTa": "Xe được kiểm tra khi đến xưởng. Bạn đồng ý giá thì xưởng mới bắt đầu làm."
+        },
+        {
+          "tieuDe": "Nhận xe",
+          "moTa": "Xưởng gọi khi xe xong và giải thích những việc đã làm."
+        }
       ]
     },
     "khuVuc": {
