@@ -14,6 +14,7 @@ js/goi.js       Gói dịch vụ gia tăng: combo, gói rửa xe, gói lẻ và 
 js/config.js    Địa chỉ nhận yêu cầu (Google Apps Script) và chế độ chạy thử
 js/app.js       Logic: chuyển trang, tìm xưởng, giỏ gói, đặt lịch 4 bước, chọn giờ, gửi yêu cầu
 apps-script/    Mã Google Apps Script nhận yêu cầu, ghi vào Google Sheet
+ban-trien-khai/ Bản một file index.html đang chạy trên Vercel (nhận đơn thật), lưu để đối chiếu
 img/            Logo, icon dịch vụ, ảnh kỹ thuật viên, favicon
 ```
 
@@ -97,6 +98,8 @@ python3 scripts/dong-goi.py
 
 Cả hai tạo `dist/index.html`: một file duy nhất đã nhúng sẵn CSS, JS và ảnh. Dòng cuối lệnh ghi rõ
 "NHẬN ĐƠN THẬT" hay "chạy thử". Đưa lên Vercel: vào thư mục `dist` rồi chạy `npx vercel --prod`.
+Sau mỗi lần đưa lên Vercel, chép `dist/index.html` vào `ban-trien-khai/index.html` rồi commit,
+để repo luôn lưu đúng bản đang chạy. Không sửa tay file trong `ban-trien-khai/`: sửa mã nguồn rồi đóng gói lại.
 Thư mục `dist/` không được lưu vào git.
 
 ## Khác với bản gốc
