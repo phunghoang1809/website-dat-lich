@@ -93,8 +93,7 @@ của trang quản trị tới GitHub (chỉ tới repo này) sau khi kiểm tra
 Màn hẹp (≤ 720px) có giao diện riêng, máy tính giữ nguyên:
 
 - Thanh điều hướng 5 mục dưới cùng (chữ sửa ở /admin → "Thanh dưới cùng"); đầu trang chỉ còn logo và Cứu hộ.
-- Trang chủ và trang Dịch vụ hiện đủ mọi mục. Chỉ danh sách gói (4 gói đầu) và danh sách xưởng (4 xưởng đầu)
-  có nút "Xem thêm". Muốn thu gọn thêm danh sách khác: gọi `coLai(khung, soHien)` trong `js/app.js`.
+- Mọi danh sách hiện đủ (dịch vụ, gói, xưởng), không thu gọn.
 
 ## Cài thành app (PWA)
 

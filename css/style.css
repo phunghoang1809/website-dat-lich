@@ -644,10 +644,8 @@ select:focus-visible, textarea:focus-visible {
 /* =====================================================================
    ĐIỆN THOẠI (màn hẹp ≤ 720px): giao diện gọn kiểu app
    - Thanh điều hướng dưới cùng thay cho dòng menu trên đầu
-   - Danh sách dài thu gọn, bấm "Xem thêm" (app.js: coLai) để mở hết
    ===================================================================== */
 .thanh-duoi { display: none; }
-.nut-xem-them { display: none; }
 
 @media (max-width: 720px) {
   /* Đầu trang: chỉ còn logo và nút Cứu hộ (Đặt lịch đã có ở thanh dưới) */
@@ -679,18 +677,6 @@ select:focus-visible, textarea:focus-visible {
   /* Thanh giỏ gói nằm ngay trên thanh dưới */
   .gio-goi { bottom: calc(64px + env(safe-area-inset-bottom)); padding-block: 10px; }
   .gio-goi__trong { gap: 8px; }
-
-  /* Thu gọn danh sách */
-  .co-lai:not(.da-mo) > .an-tren-dt { display: none !important; }
-  .nut-xem-them {
-    display: flex; align-items: center; justify-content: center; gap: 6px;
-    width: 100%; min-height: 48px; margin-top: 12px;
-    border: 1.5px solid var(--xanh); border-radius: 999px; background: #fff;
-    font: 700 16px var(--font); color: var(--xanh); cursor: pointer;
-  }
-  .nut-xem-them::after { content: "↓"; }
-  .nut-xem-them[aria-expanded="true"]::after { content: "↑"; }
-  .nut-xem-them[hidden] { display: none; }
 
   /* Khoảng cách các khối nhỏ lại */
   :root { --khoi-doc: 40px; }
