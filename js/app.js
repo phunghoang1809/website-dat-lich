@@ -2,10 +2,13 @@
  * LOGIC CỦA WEBSITE
  * Dữ liệu (xưởng, dịch vụ...) nằm ở js/data.js, nơi nhận yêu cầu ở js/config.js.
  *
- * Website có 3 màn hình, chuyển qua lại bằng địa chỉ sau dấu #:
- *   (trống) hoặc #dich-vu, #tim-xuong...  -> trang chủ
- *   #dat-lich                              -> đặt lịch 4 bước
- *   #cuu-ho                                -> cứu hộ 24/7
+ * Website có 5 trang, mở từ thanh menu, chuyển qua lại bằng địa chỉ sau dấu #:
+ *   (trống)          -> trang chủ: giới thiệu Carpla Service
+ *   #dich-vu         -> dịch vụ tại xưởng + gợi ý theo tình trạng xe
+ *   #he-thong-xuong  -> tìm xưởng
+ *   #dat-lich        -> đặt lịch 4 bước
+ *   #cuu-ho          -> cứu hộ 24/7
+ * Mỗi trang là một khối <div id="man-..."> trong index.html.
  */
 (function () {
   "use strict";
@@ -68,9 +71,10 @@
     );
   }
 
-  function chuKetQua(tong, dangHien) {
+  function chuKetQua(tong, dangHien, coKhuVuc = true) {
     if (!tong) return "Chưa thấy xưởng nào khớp. Thử nhập tên tỉnh, hoặc gọi " + TONG_DAI + ".";
-    if (tong > dangHien) return "Có " + tong + " xưởng, đang hiện " + dangHien + ". Nhập địa chỉ để thu hẹp.";
+    // Khi danh sách bị cắt bớt thì không ghi tổng số xưởng, chỉ ghi số đang hiện
+    if (tong > dangHien) return "Đang hiện " + dangHien + " xưởng. Nhập địa chỉ" + (coKhuVuc ? " hoặc chọn khu vực" : "") + " để thu hẹp.";
     return "Có " + tong + " xưởng.";
   }
 
@@ -113,24 +117,27 @@
   /* =========================================================
      3. CHUYỂN MÀN HÌNH
      ========================================================= */
-  const MAN_HINH = { "dat-lich": "man-dat-lich", "cuu-ho": "man-cuu-ho" };
-  let manDangMo = null;
+  const CAC_TRANG = ["trang-chu", "dich-vu", "he-thong-xuong", "dat-lich", "cuu-ho"];
+  let trangDangMo = null;
 
   function hienManHinh() {
     const ma = location.hash.slice(1);
-    const id = MAN_HINH[ma] || "man-trang-chu";
-    document.querySelectorAll(".man-hinh").forEach((m) => (m.hidden = m.id !== id));
-    document.querySelectorAll("[data-chi-trang-chu]").forEach((m) => (m.hidden = id !== "man-trang-chu"));
+    const trang = CAC_TRANG.includes(ma) ? ma : "trang-chu";
+    document.querySelectorAll(".man-hinh").forEach((m) => (m.hidden = m.id !== "man-" + trang));
 
-    if (id === "man-cuu-ho" && manDangMo !== id) moLaiFormCuuHo();
-    if (id === "man-dat-lich") veDatLich();
-    if (id === "man-cuu-ho") veCuuHo();
+    // Đánh dấu mục menu của trang đang mở
+    document.querySelectorAll(".dau-trang [data-trang]").forEach((a) => {
+      if (a.dataset.trang === trang) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
 
-    // Neo trong trang chủ (#dich-vu...) để trình duyệt tự cuộn; còn lại thì lên đầu trang.
-    const neo = !MAN_HINH[ma] && ma && document.getElementById(ma);
-    if (manDangMo !== id && !neo) cuonLenDau();
-    if (neo) neo.scrollIntoView();
-    manDangMo = id;
+    if (trang === "cuu-ho" && trangDangMo !== trang) moLaiFormCuuHo();
+    if (trang === "dat-lich") veDatLich();
+    if (trang === "cuu-ho") veCuuHo();
+    if (trang === "he-thong-xuong") veHeThongXuong();
+
+    if (trangDangMo !== trang) cuonLenDau();
+    trangDangMo = trang;
   }
 
   /** Mở màn đặt lịch với dịch vụ (và xưởng) chọn sẵn. */
@@ -155,25 +162,37 @@
   }
 
   /* =========================================================
-     4. TRANG CHỦ
+     4. TRANG CHỦ (giới thiệu), TRANG DỊCH VỤ, TRANG HỆ THỐNG XƯỞNG
      ========================================================= */
   function khoiTaoTrangChu() {
-    // Ô chọn dịch vụ của "Đặt lịch nhanh"
-    $("nhanh-dich-vu").innerHTML = DICH_VU.map(
-      (d) => `<option value="${d.ma}">${anToan(d.ten)}</option>`
+    // Trang chủ: thẻ giới thiệu từng dịch vụ, bấm vào mở trang Dịch vụ
+    $("gt-dich-vu").innerHTML = DICH_VU.map(
+      (d) => `
+      <a class="the-gioi-thieu" href="#dich-vu">
+        <img src="${d.icon}" alt="" width="64" height="64">
+        <h3>${anToan(d.ten)}</h3>
+        <p>${anToan(d.moTa)}</p>
+        <span>Xem chi tiết →</span>
+      </a>`
     ).join("");
 
-    // Ô chọn xưởng, nhóm theo chi nhánh
-    $("nhanh-xuong").innerHTML =
-      `<option value="">Chọn xưởng</option>` +
-      CHI_NHANH.map(
-        (cn) =>
-          `<optgroup label="${anToan(cn)}">` +
-          XUONG.map((x, i) => (x.chiNhanh === cn ? `<option value="${i}">${anToan(x.ten)}</option>` : "")).join("") +
-          `</optgroup>`
-      ).join("");
+    // Trang chủ: số xưởng theo khu vực, bấm vào mở trang Hệ thống xưởng đã lọc sẵn
+    $("gt-so-khu-vuc").textContent = CHI_NHANH.length;
+    $("gt-khu-vuc").innerHTML = CHI_NHANH.map((cn) => {
+      const so = XUONG.filter((x) => x.chiNhanh === cn).length;
+      return `<li><a href="#he-thong-xuong" data-khu-vuc="${anToan(cn)}">${anToan(cn)}<span>${so} xưởng</span></a></li>`;
+    }).join("");
+    $("gt-khu-vuc").addEventListener("click", (e) => {
+      const a = e.target.closest("[data-khu-vuc]");
+      if (!a) return;
+      trangThai.tcChiNhanh = a.dataset.khuVuc;
+      trangThai.tcTim = "";
+      trangThai.tcSoHien = 9;
+      $("tc-chi-nhanh").value = a.dataset.khuVuc;
+      $("tc-tim").value = "";
+    });
 
-    // Các ô "Chi nhánh"
+    // Các ô "Khu vực"
     document.querySelectorAll("[data-chon-chi-nhanh]").forEach((sel) => {
       sel.innerHTML =
         `<option value="all">Cả nước</option>` + CHI_NHANH.map((cn) => `<option>${anToan(cn)}</option>`).join("");
@@ -191,12 +210,6 @@
         </div>
       </article>`
     ).join("");
-
-    $("form-dat-nhanh").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const xuong = $("nhanh-xuong").value;
-      moDatLich([$("nhanh-dich-vu").value], xuong === "" ? null : Number(xuong));
-    });
 
     $("ds-trieu-chung").addEventListener("click", (e) => {
       const nut = e.target.closest("[data-trieu-chung]");
@@ -219,16 +232,16 @@
     $("tc-tim").addEventListener("input", (e) => {
       trangThai.tcTim = e.target.value;
       trangThai.tcSoHien = 9;
-      veXuongTrangChu();
+      veHeThongXuong();
     });
     $("tc-chi-nhanh").addEventListener("change", (e) => {
       trangThai.tcChiNhanh = e.target.value;
       trangThai.tcSoHien = 9;
-      veXuongTrangChu();
+      veHeThongXuong();
     });
     $("tc-xem-them").addEventListener("click", () => {
       trangThai.tcSoHien += 12;
-      veXuongTrangChu();
+      veHeThongXuong();
     });
     $("tc-ds-xuong").addEventListener("click", (e) => {
       const nut = e.target.closest("[data-dat-xuong]");
@@ -236,7 +249,7 @@
     });
 
     veTrieuChung();
-    veXuongTrangChu();
+    veHeThongXuong();
   }
 
   function veTrieuChung() {
@@ -251,7 +264,7 @@
     $("goi-y-nut").textContent = laCuuHo ? "Gọi cứu hộ" : "Đặt lịch " + tenDichVu(tc.dichVu).toLowerCase();
   }
 
-  function veXuongTrangChu() {
+  function veHeThongXuong() {
     const ds = locXuong(trangThai.tcTim, trangThai.tcChiNhanh);
     const hien = ds.slice(0, trangThai.tcSoHien);
     $("tc-ket-qua").textContent = chuKetQua(ds.length, hien.length);
@@ -490,7 +503,7 @@
     // Màn cứu hộ tìm trên cả nước, không lọc chi nhánh
     const ds = locXuong(trangThai.chTim, "all");
     const hien = ds.slice(0, trangThai.chTim.trim() ? 20 : 6);
-    $("ch-ket-qua").textContent = chuKetQua(ds.length, hien.length);
+    $("ch-ket-qua").textContent = chuKetQua(ds.length, hien.length, false);
     $("ch-ds-xuong").innerHTML = hien.map(
       ({ x }) => `
       <li>
@@ -569,18 +582,24 @@
   /* =========================================================
      8. KHỞI ĐỘNG
      ========================================================= */
-  // Nút "Đặt lịch" ở đầu trang: giữ dịch vụ đã chọn, chọn lại ngày giờ
-  document.querySelector('[data-hanh-dong="dat-lich"]').addEventListener("click", (e) => {
-    e.preventDefault();
-    moDatLich(trangThai.dichVu);
+  // Các nút "Đặt lịch": giữ dịch vụ đã chọn, chọn lại ngày giờ
+  document.querySelectorAll('[data-hanh-dong="dat-lich"]').forEach((nut) =>
+    nut.addEventListener("click", (e) => {
+      e.preventDefault();
+      moDatLich(trangThai.dichVu);
+    })
+  );
+
+  // Bấm vào link của chính trang đang mở thì cuộn lên đầu trang
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (a && a.getAttribute("href") === (location.hash || "#")) {
+      e.preventDefault();
+      cuonLenDau();
+    }
   });
 
-  // Thanh menu được ghim: chừa chỗ để khi nhảy tới #dich-vu, #tim-xuong... tiêu đề không bị che
   const dauTrang = document.querySelector(".dau-trang");
-  const capNhatChieuCao = () =>
-    (document.documentElement.style.scrollPaddingTop = dauTrang.offsetHeight + "px");
-  new ResizeObserver(capNhatChieuCao).observe(dauTrang);
-  capNhatChieuCao();
   // Hiện bóng mờ dưới thanh menu khi đã cuộn
   const capNhatBong = () => dauTrang.classList.toggle("da-cuon", window.scrollY > 0);
   window.addEventListener("scroll", capNhatBong, { passive: true });

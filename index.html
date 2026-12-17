@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Đặt lịch dịch vụ ô tô | Carpla Service</title>
-  <meta name="description" content="Đặt lịch bảo dưỡng, sửa chữa, đồng sơn tại 66 xưởng Carpla Service. Cứu hộ 24/7, gọi 1900 99 88 65.">
+  <meta name="description" content="Đặt lịch bảo dưỡng, sửa chữa, đồng sơn tại hệ thống xưởng Carpla Service trên cả nước. Cứu hộ 24/7, gọi 1900 99 88 65.">
   <meta name="theme-color" content="#FFDD00">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,21 +13,21 @@
 </head>
 <body>
 
-<!-- ============ ĐẦU TRANG ============ -->
+<!-- ============ ĐẦU TRANG (ghim khi cuộn) ============ -->
 <header class="dau-trang band">
   <div class="wrap dau-trang__hang">
     <a href="#" class="dau-trang__logo" aria-label="Carpla Service, về trang chủ">
       <img src="img/logo.svg" alt="Carpla Service, a member of Tasco Auto" width="252" height="58">
     </a>
-    <!-- Menu chỉ hiện ở trang chủ -->
-    <nav class="dau-trang__menu" aria-label="Chính" data-chi-trang-chu>
-      <a href="#dich-vu">Dịch vụ</a>
-      <a href="#tim-xuong">Tìm xưởng</a>
-      <a href="#sau-khi-dat">Sau khi đặt lịch</a>
+    <!-- Mỗi mục menu mở một trang riêng. data-trang khớp với id màn hình "man-<data-trang>" -->
+    <nav class="dau-trang__menu" aria-label="Chính">
+      <a href="#" data-trang="trang-chu">Trang chủ</a>
+      <a href="#dich-vu" data-trang="dich-vu">Dịch vụ</a>
+      <a href="#he-thong-xuong" data-trang="he-thong-xuong">Hệ thống xưởng</a>
     </nav>
     <div class="dau-trang__nut">
-      <a href="#cuu-ho" class="btn btn--vien btn--nho">Cứu hộ 24/7</a>
-      <a href="#dat-lich" class="btn btn--xanh btn--nho" data-hanh-dong="dat-lich">Đặt lịch</a>
+      <a href="#cuu-ho" class="btn btn--vien btn--nho" data-trang="cuu-ho">Cứu hộ 24/7</a>
+      <a href="#dat-lich" class="btn btn--xanh btn--nho" data-trang="dat-lich" data-hanh-dong="dat-lich">Đặt lịch</a>
     </div>
   </div>
 </header>
@@ -35,70 +35,145 @@
 <main>
 
   <!-- ================================================================
-       MÀN HÌNH 1: TRANG CHỦ
+       TRANG CHỦ: chỉ giới thiệu Carpla Service
        ================================================================ -->
   <div id="man-trang-chu" class="man-hinh">
 
-    <!-- Hero + đặt lịch nhanh -->
+    <!-- Giới thiệu chính -->
     <section class="hero band">
       <img src="img/hero-c.svg" alt="" class="hero__nen" aria-hidden="true">
       <div class="wrap hero__hang">
         <div class="hero__chu">
-          <h1>Đặt lịch làm xe ở xưởng gần bạn</h1>
-          <p>Chọn dịch vụ, chọn một trong 66 xưởng Carpla Service và giờ bạn rảnh. Cố vấn dịch vụ sẽ gọi lại để xác nhận.</p>
+          <p class="hero__nhan">Carpla Service · Thành viên Tasco Auto</p>
+          <h1>Hệ thống xưởng dịch vụ ô tô toàn quốc</h1>
+          <p>Bảo dưỡng, sửa chữa, đồng sơn và chăm sóc xe tại hệ thống xưởng trên cả nước. Cứu hộ giao thông trực 24/7.</p>
+          <div class="hang-nut">
+            <a href="#dat-lich" class="btn btn--xanh" data-hanh-dong="dat-lich">
+              Đặt lịch làm xe
+              <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M3 10 H17 M11 4 L17 10 L11 16"/></svg>
+            </a>
+            <a href="#dich-vu" class="btn btn--vien">Xem dịch vụ</a>
+          </div>
         </div>
-        <form class="dat-nhanh" id="form-dat-nhanh">
-          <h2>Đặt lịch nhanh</h2>
-          <div class="o-nhap">
-            <label for="nhanh-dich-vu">Dịch vụ</label>
-            <select id="nhanh-dich-vu" class="input"></select>
-          </div>
-          <div class="o-nhap">
-            <label for="nhanh-xuong">Xưởng</label>
-            <select id="nhanh-xuong" class="input"></select>
-          </div>
-          <button type="submit" class="btn btn--vang">
-            Chọn ngày giờ
-            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M3 10 H17 M11 4 L17 10 L11 16"/></svg>
-          </button>
-          <p class="dat-nhanh__goi-y">Chưa biết xưởng nào gần bạn? <a href="#tim-xuong">Tìm theo địa chỉ</a></p>
-        </form>
+        <div class="hero__anh">
+          <img src="img/ky-thuat-vien.jpg" alt="Kỹ thuật viên Carpla Service kiểm tra áp suất lốp khi xe đang trên cầu nâng">
+        </div>
       </div>
     </section>
 
-    <!-- Dải cứu hộ -->
-    <section class="dai-cuu-ho band">
-      <div class="wrap dai-cuu-ho__hang">
-        <div class="dai-cuu-ho__chu">
-          <img src="img/cuu-ho.svg" alt="" width="72" height="72">
-          <p><strong>Xe hỏng giữa đường?</strong> Cứu hộ trực 24/7, gọi <a href="tel:1900998865">1900 99 88 65</a></p>
+    <!-- Con số nổi bật -->
+    <section class="so-lieu band" aria-label="Carpla Service trong con số">
+      <ul class="wrap so-lieu__luoi">
+        <li><strong id="gt-so-khu-vuc">7</strong><span>khu vực trên cả nước</span></li>
+        <li><strong>6</strong><span>nhóm dịch vụ tại xưởng</span></li>
+        <li><strong>24/7</strong><span>cứu hộ giao thông</span></li>
+      </ul>
+    </section>
+
+    <!-- Giới thiệu sản phẩm: các dịch vụ -->
+    <section class="khoi band">
+      <div class="wrap cot cot--36">
+        <div class="dau-khoi">
+          <div class="cot cot--14">
+            <h2 class="tieu-de-lon">Chăm sóc chiếc xe của bạn từ A đến Z</h2>
+            <p class="chu-18">Từ bảo dưỡng định kỳ đến phục hồi xe tai nạn, làm đẹp và lắp phụ kiện.</p>
+          </div>
+          <a href="#dich-vu" class="nut-chu">Tất cả dịch vụ</a>
         </div>
-        <a href="#cuu-ho" class="btn btn--vang">Tìm số cứu hộ gần tôi</a>
+        <div class="luoi-gioi-thieu" id="gt-dich-vu"></div>
       </div>
     </section>
 
-    <!-- Xe đang gặp chuyện gì? -->
+    <!-- Vì sao chọn Carpla Service -->
     <section class="khoi khoi--xam band">
       <div class="wrap cot cot--36">
-        <div class="cot cot--14">
-          <h2 class="tieu-de-lon">Xe đang gặp chuyện gì?</h2>
-          <p class="chu-18">Không rõ cần dịch vụ nào thì chọn điều bạn đang thấy.</p>
-        </div>
-        <div class="nhom-pill" role="group" aria-label="Tình trạng xe" id="ds-trieu-chung"></div>
-        <div class="goi-y" aria-live="polite">
-          <div class="goi-y__chu">
-            <strong id="goi-y-tieu-de"></strong>
-            <span id="goi-y-mo-ta"></span>
-          </div>
-          <button type="button" class="btn btn--vang" id="goi-y-nut"></button>
+        <h2 class="tieu-de-lon">Vì sao chọn Carpla Service</h2>
+        <div class="luoi-ly-do">
+          <article class="ly-do">
+            <h3>Xưởng trên khắp cả nước</h3>
+            <p>Từ Cao Bằng đến Cà Mau, dễ tìm một xưởng gần nơi bạn ở và làm việc.</p>
+          </article>
+          <article class="ly-do">
+            <h3>Thành viên Tasco Auto</h3>
+            <p>Carpla Service là thành viên của Tasco Auto.</p>
+          </article>
+          <article class="ly-do">
+            <h3>Báo giá trước khi làm</h3>
+            <p>Xe được kiểm tra khi đến xưởng. Bạn đồng ý giá thì xưởng mới bắt đầu làm.</p>
+          </article>
+          <article class="ly-do">
+            <h3>Cứu hộ trực 24/7</h3>
+            <p>Kéo xe, kích bình, thay lốp, sửa tại chỗ hoặc chở xe về xưởng gần nhất.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Dịch vụ tại xưởng -->
-    <section id="dich-vu" class="khoi band">
+    <!-- Quy trình -->
+    <section class="khoi band">
+      <div class="wrap cot cot--36">
+        <h2 class="tieu-de-lon">Làm xe ở Carpla Service như thế nào?</h2>
+        <ol class="quy-trinh">
+          <li>
+            <h3>Đặt lịch</h3>
+            <p>Chọn dịch vụ, xưởng và giờ bạn rảnh ngay trên website.</p>
+          </li>
+          <li>
+            <h3>Xưởng gọi xác nhận</h3>
+            <p>Cố vấn dịch vụ hỏi thêm tình trạng xe và chốt giờ với bạn.</p>
+          </li>
+          <li>
+            <h3>Kiểm tra rồi báo giá</h3>
+            <p>Xe được kiểm tra khi đến xưởng. Bạn đồng ý giá thì xưởng mới bắt đầu làm.</p>
+          </li>
+          <li>
+            <h3>Nhận xe</h3>
+            <p>Xưởng gọi khi xe xong và giải thích những việc đã làm.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Có mặt trên cả nước -->
+    <section class="khoi khoi--xam band">
+      <div class="wrap mang-luoi">
+        <div class="cot cot--20 mang-luoi__chu">
+          <h2 class="tieu-de-lon">Có mặt trên khắp cả nước</h2>
+          <p class="chu-18">Hệ thống xưởng chia thành 7 khu vực, từ miền núi phía Bắc đến đồng bằng sông Cửu Long.</p>
+          <div><a href="#he-thong-xuong" class="btn btn--xanh">Tìm xưởng gần bạn</a></div>
+        </div>
+        <ul class="ds-khu-vuc" id="gt-khu-vuc"></ul>
+      </div>
+    </section>
+
+    <!-- Kêu gọi hành động -->
+    <section class="keu-goi band">
+      <div class="wrap keu-goi__hang">
+        <div class="cot cot--10">
+          <h2>Đặt lịch làm xe ở xưởng gần bạn</h2>
+          <p>Cố vấn dịch vụ sẽ gọi lại để xác nhận. Xe hỏng giữa đường? Gọi cứu hộ <a href="tel:1900998865">1900 99 88 65</a>.</p>
+        </div>
+        <div class="hang-nut">
+          <a href="#dat-lich" class="btn btn--xanh" data-hanh-dong="dat-lich">Đặt lịch ngay</a>
+          <a href="#cuu-ho" class="btn btn--vien">Cứu hộ 24/7</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================================================================
+       TRANG DỊCH VỤ
+       ================================================================ -->
+  <div id="man-dich-vu" class="man-hinh" hidden>
+    <section class="dau-muc band">
+      <div class="wrap cot cot--14">
+        <h1 class="tieu-de-trang">Dịch vụ tại xưởng</h1>
+        <p class="chu-18">6 nhóm dịch vụ tại hệ thống xưởng Carpla Service, cùng cứu hộ giao thông trực 24/7.</p>
+      </div>
+    </section>
+
+    <section class="khoi band khoi--sat-tren">
       <div class="wrap cot cot--44">
-        <h2 class="tieu-de-lon">Dịch vụ tại xưởng</h2>
         <div class="luoi-dich-vu" id="ds-dich-vu"></div>
         <article class="dich-vu">
           <img src="img/cuu-ho.svg" alt="" width="76" height="76">
@@ -111,49 +186,51 @@
       </div>
     </section>
 
-    <!-- Tìm xưởng -->
-    <section id="tim-xuong" class="khoi khoi--xam band">
+    <!-- Chưa biết chọn dịch vụ nào -->
+    <section class="khoi khoi--xam band">
       <div class="wrap cot cot--36">
-        <h2 class="tieu-de-lon">Tìm xưởng gần bạn</h2>
+        <div class="cot cot--14">
+          <h2 class="tieu-de-lon">Chưa biết xe cần làm gì?</h2>
+          <p class="chu-18">Chọn điều bạn đang thấy ở xe, chúng tôi gợi ý dịch vụ phù hợp.</p>
+        </div>
+        <div class="nhom-pill" role="group" aria-label="Tình trạng xe" id="ds-trieu-chung"></div>
+        <div class="goi-y" aria-live="polite">
+          <div class="goi-y__chu">
+            <strong id="goi-y-tieu-de"></strong>
+            <span id="goi-y-mo-ta"></span>
+          </div>
+          <button type="button" class="btn btn--vang" id="goi-y-nut"></button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================================================================
+       TRANG HỆ THỐNG XƯỞNG
+       ================================================================ -->
+  <div id="man-he-thong-xuong" class="man-hinh" hidden>
+    <section class="dau-muc band">
+      <div class="wrap cot cot--14">
+        <h1 class="tieu-de-trang">Hệ thống xưởng</h1>
+        <p class="chu-18">Tìm xưởng gần bạn theo tỉnh, phường hoặc tên đường. Giờ làm việc và hotline của từng xưởng ghi ngay trên thẻ.</p>
+      </div>
+    </section>
+
+    <section class="khoi khoi--xam band khoi--sat-tren">
+      <div class="wrap cot cot--36">
         <div class="bo-loc">
           <div class="o-nhap bo-loc__tim">
             <label for="tc-tim">Tỉnh, phường hoặc tên đường</label>
             <input id="tc-tim" type="search" class="input">
           </div>
           <div class="o-nhap bo-loc__chi-nhanh">
-            <label for="tc-chi-nhanh">Chi nhánh</label>
+            <label for="tc-chi-nhanh">Khu vực</label>
             <select id="tc-chi-nhanh" class="input" data-chon-chi-nhanh></select>
           </div>
         </div>
         <p class="chu-16" aria-live="polite" id="tc-ket-qua"></p>
         <div class="luoi-xuong" id="tc-ds-xuong"></div>
         <div><button type="button" class="btn btn--vien" id="tc-xem-them">Xem thêm xưởng</button></div>
-      </div>
-    </section>
-
-    <!-- Sau khi đặt lịch -->
-    <section id="sau-khi-dat" class="khoi band">
-      <div class="wrap sau-khi-dat">
-        <div class="sau-khi-dat__anh">
-          <img src="img/ky-thuat-vien.jpg" alt="Kỹ thuật viên Carpla Service kiểm tra áp suất lốp khi xe đang trên cầu nâng" loading="lazy">
-        </div>
-        <div class="cot cot--24 sau-khi-dat__chu">
-          <h2 class="tieu-de-lon">Sau khi đặt lịch</h2>
-          <ol class="cac-buoc">
-            <li>
-              <h3>Xưởng gọi xác nhận</h3>
-              <p>Cố vấn dịch vụ hỏi thêm tình trạng xe và chốt giờ với bạn.</p>
-            </li>
-            <li>
-              <h3>Kiểm tra rồi báo giá</h3>
-              <p>Xe được kiểm tra khi đến xưởng. Bạn đồng ý giá thì xưởng mới bắt đầu làm.</p>
-            </li>
-            <li>
-              <h3>Nhận xe</h3>
-              <p>Xưởng gọi khi xe xong và giải thích những việc đã làm.</p>
-            </li>
-          </ol>
-        </div>
       </div>
     </section>
   </div>

@@ -7,13 +7,28 @@ Không cần cài đặt hay build: mở `index.html` bằng trình duyệt là 
 ## Cấu trúc
 
 ```
-index.html      Toàn bộ chữ cố định của 3 màn hình: trang chủ, đặt lịch, cứu hộ
+index.html      Toàn bộ chữ cố định của 5 trang (xem bảng bên dưới)
 css/style.css   Giao diện. Màu và kích thước chung nằm ở phần :root đầu file
-js/data.js      Dữ liệu: 66 xưởng, dịch vụ, triệu chứng, loại sự cố, tổng đài
+js/data.js      Dữ liệu: danh sách xưởng, dịch vụ, triệu chứng, loại sự cố, tổng đài
 js/config.js    Địa chỉ nhận yêu cầu (Google Apps Script) và chế độ chạy thử
-js/app.js       Logic: tìm xưởng, đặt lịch 4 bước, chọn giờ, gửi yêu cầu
+js/app.js       Logic: chuyển trang, tìm xưởng, đặt lịch 4 bước, chọn giờ, gửi yêu cầu
 img/            Logo, icon dịch vụ, ảnh kỹ thuật viên, favicon
 ```
+
+## Các trang
+
+Mỗi trang mở từ thanh menu (ghim ở đầu trang) và có địa chỉ riêng:
+
+| Trang | Địa chỉ | Nội dung |
+|---|---|---|
+| Trang chủ | `index.html` | Giới thiệu Carpla Service: con số nổi bật, dịch vụ, lý do chọn, quy trình, mạng lưới khu vực |
+| Dịch vụ | `#dich-vu` | 6 nhóm dịch vụ và cứu hộ, gợi ý dịch vụ theo tình trạng xe |
+| Hệ thống xưởng | `#he-thong-xuong` | Tìm xưởng theo địa chỉ, lọc theo khu vực |
+| Đặt lịch | `#dat-lich` | Đặt lịch 4 bước |
+| Cứu hộ 24/7 | `#cuu-ho` | Gọi tổng đài, gọi thẳng xưởng, để lại vị trí |
+
+Muốn thêm một trang: thêm khối `<div id="man-ten-trang" class="man-hinh" hidden>` vào `index.html`,
+thêm `"ten-trang"` vào `CAC_TRANG` trong `js/app.js`, rồi thêm link `<a href="#ten-trang" data-trang="ten-trang">` vào menu.
 
 ## Sửa thường gặp
 
@@ -57,4 +72,6 @@ Thư mục `dist/` không được lưu vào git.
 - Ô tìm xưởng ở trang chủ, ở bước chọn xưởng và ở trang cứu hộ hoạt động độc lập với nhau.
 - Chọn giờ xong, con trỏ tự nhảy vào ô "Họ tên".
 - Thanh menu được ghim ở đầu trang khi cuộn, và thu gọn lại trên điện thoại.
+- Trang chủ chỉ để giới thiệu. Dịch vụ, hệ thống xưởng, đặt lịch, cứu hộ là các trang riêng mở từ menu,
+  thay cho việc cuộn xuống các mục trên một trang dài. Bỏ khung "Đặt lịch nhanh" ở trang chủ.
 - Không còn dùng thư viện Preact: chỉ HTML, CSS và JavaScript thuần.
