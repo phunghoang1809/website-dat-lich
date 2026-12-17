@@ -1,17 +1,19 @@
 /*
  * LOGIC CỦA WEBSITE
- * Dữ liệu (xưởng, dịch vụ...) nằm ở js/data.js, nơi nhận yêu cầu ở js/config.js.
+ * Dữ liệu (chữ, xưởng, dịch vụ, gói) nằm ở thư mục noi-dung/, do js/tai-noi-dung.js tải về
+ * rồi gọi khoiDongApp(). Nơi nhận yêu cầu ở js/config.js.
  *
  * Website có 6 trang, mở từ thanh menu, chuyển qua lại bằng địa chỉ sau dấu #:
  *   (trống)          -> trang chủ: giới thiệu Carpla Service
  *   #dich-vu         -> dịch vụ tại xưởng + gợi ý theo tình trạng xe
- *   #goi-dich-vu     -> gói dịch vụ gia tăng (js/goi.js): thêm vào giỏ rồi đặt lịch
+ *   #goi-dich-vu     -> gói dịch vụ gia tăng (noi-dung/goi.json): thêm vào giỏ rồi đặt lịch
  *   #he-thong-xuong  -> tìm xưởng
  *   #dat-lich        -> đặt lịch 4 bước
  *   #cuu-ho          -> cứu hộ 24/7
  * Mỗi trang là một khối <div id="man-..."> trong index.html.
  */
-(function () {
+// eslint-disable-next-line no-unused-vars
+function khoiDongApp() {
   "use strict";
 
   /* =========================================================
@@ -819,4 +821,4 @@
   khoiTaoCuuHo();
   window.addEventListener("hashchange", hienManHinh);
   hienManHinh();
-})();
+}

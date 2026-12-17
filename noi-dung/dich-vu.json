@@ -1,0 +1,104 @@
+{
+  "dichVu": [
+    {
+      "ma": "bd",
+      "ten": "Bảo dưỡng định kỳ",
+      "icon": "img/dv-bd.svg",
+      "moTa": "Thay dầu động cơ, dầu hộp số, lọc nhớt, lọc nhiên liệu, lọc gió điều hòa, dây curoa."
+    },
+    {
+      "ma": "sc",
+      "ten": "Sửa chữa",
+      "icon": "img/dv-sc.svg",
+      "moTa": "Khung gầm, hệ thống điện, điều hòa, hộp số tự động, động cơ, phục hồi xe tai nạn."
+    },
+    {
+      "ma": "ds",
+      "ten": "Đồng sơn",
+      "icon": "img/dv-ds.svg",
+      "moTa": "Sơn dặm, sơn vá, sơn đổi màu, sơn la-zăng và cùm phanh."
+    },
+    {
+      "ma": "cs",
+      "ten": "Chăm sóc và làm đẹp",
+      "icon": "img/dv-cs.svg",
+      "moTa": "Phủ ceramic, dán PPF, phim cách nhiệt, vệ sinh nội thất, ghế da, sơn phủ gầm."
+    },
+    {
+      "ma": "pk",
+      "ten": "Phụ kiện",
+      "icon": "img/dv-pk.svg",
+      "moTa": "Màn hình, loa, đèn, camera hành trình, Android box."
+    },
+    {
+      "ma": "bh",
+      "ten": "Bảo hiểm",
+      "icon": "img/dv-bh.svg",
+      "moTa": "Tư vấn bảo hiểm ô tô tại xưởng."
+    }
+  ],
+  "trieuChung": [
+    {
+      "ten": "Đến hạn bảo dưỡng",
+      "dichVu": "bd",
+      "loiKhuyen": "Thay dầu, thay lọc và kiểm tra tổng quát theo số km đã chạy."
+    },
+    {
+      "ten": "Đèn cảnh báo sáng",
+      "dichVu": "sc",
+      "loiKhuyen": "Xưởng đọc lỗi bằng máy chẩn đoán rồi mới nói cần làm gì. Đèn màu đỏ thì nên dừng xe và gọi cứu hộ."
+    },
+    {
+      "ten": "Phanh kêu hoặc đạp sâu",
+      "dichVu": "sc",
+      "loiKhuyen": "Nên kiểm tra trong ngày. Nếu phanh gần như không ăn, đừng lái tiếp, hãy gọi cứu hộ."
+    },
+    {
+      "ten": "Điều hòa không mát",
+      "dichVu": "sc",
+      "loiKhuyen": "Kiểm tra gas, lọc gió và dàn lạnh."
+    },
+    {
+      "ten": "Xe rung hoặc lệch lái",
+      "dichVu": "sc",
+      "loiKhuyen": "Kiểm tra lốp, độ chụm bánh xe và hệ thống treo."
+    },
+    {
+      "ten": "Khó nổ máy",
+      "dichVu": "sc",
+      "loiKhuyen": "Thường do ắc quy hoặc hệ thống đề. Nếu không nổ được, cứu hộ có thể đến kích bình."
+    },
+    {
+      "ten": "Va quệt, trầy sơn",
+      "dichVu": "ds",
+      "loiKhuyen": "Nắn lại chỗ móp, sơn dặm hoặc sơn lại cả mảng tùy mức độ."
+    },
+    {
+      "ten": "Nội thất bẩn, có mùi",
+      "dichVu": "cs",
+      "loiKhuyen": "Vệ sinh nội thất, ghế và khoang điều hòa."
+    },
+    {
+      "ten": "Muốn lắp thêm đồ",
+      "dichVu": "pk",
+      "loiKhuyen": "Màn hình, camera hành trình, loa, đèn."
+    },
+    {
+      "ten": "Cần tư vấn bảo hiểm",
+      "dichVu": "bh",
+      "loiKhuyen": "Cố vấn tại xưởng giải thích và hỗ trợ bạn."
+    },
+    {
+      "ten": "Xe không chạy được",
+      "dichVu": "cuuho",
+      "loiKhuyen": "Đừng cố nổ máy nhiều lần. Cứu hộ sẽ đến sửa tại chỗ hoặc chở xe về xưởng gần nhất."
+    }
+  ],
+  "suCo": [
+    "Không nổ máy",
+    "Thủng lốp",
+    "Hết ắc quy",
+    "Va chạm",
+    "Khác"
+  ]
+}

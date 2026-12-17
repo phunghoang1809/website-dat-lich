@@ -7,10 +7,16 @@ Không cần cài đặt hay build: mở `index.html` bằng trình duyệt là 
 ## Cấu trúc
 
 ```
-index.html      Toàn bộ chữ cố định của 6 trang (xem bảng bên dưới)
+index.html      Khung 6 trang. Chữ trên trang lấy từ noi-dung/trang.json (thuộc tính data-nd)
 css/style.css   Giao diện. Màu và kích thước chung nằm ở phần :root đầu file
-js/data.js      Dữ liệu: danh sách xưởng, dịch vụ, triệu chứng, loại sự cố, tổng đài
-js/goi.js       Gói dịch vụ gia tăng: combo, gói rửa xe, gói lẻ và giá
+noi-dung/       Nội dung sửa được ở trang quản trị /admin:
+  cai-dat.json  Tổng đài, email, tiêu đề tab, số ngày đặt trước, link chân trang
+  trang.json    Chữ trên các trang: menu, tiêu đề, mô tả, nút, lưu ý
+  dich-vu.json  Dịch vụ, triệu chứng, loại sự cố
+  xuong.json    Khu vực và danh sách xưởng
+  goi.json      Gói dịch vụ gia tăng: combo, gói rửa xe, gói lẻ và giá
+admin/          Trang quản trị (Sveltia CMS): index.html và config.yml
+js/tai-noi-dung.js  Đọc noi-dung/*.json, điền chữ vào trang rồi khởi động app
 js/config.js    Địa chỉ nhận yêu cầu (Google Apps Script) và chế độ chạy thử
 js/app.js       Logic: chuyển trang, tìm xưởng, giỏ gói, đặt lịch 4 bước, chọn giờ, gửi yêu cầu
 apps-script/    Mã Google Apps Script nhận yêu cầu, ghi vào Google Sheet
@@ -38,15 +44,27 @@ thêm `"ten-trang"` vào `CAC_TRANG` trong `js/app.js`, rồi thêm link `<a hre
 
 | Muốn sửa | Sửa ở đâu |
 |---|---|
-| Thêm/bớt xưởng, đổi hotline, địa chỉ, link bản đồ | `js/data.js`, mảng `XUONG` |
-| Giờ làm việc của một xưởng | `js/data.js`: `gioLamViec` (chữ hiển thị) và `khungGioThuong` / `khungGioThuBay` (giờ cho khách chọn) |
-| Mô tả dịch vụ, lời khuyên theo triệu chứng | `js/data.js`, `DICH_VU` và `TRIEU_CHUNG` |
-| Số ngày được đặt trước, độ dài mỗi khung giờ | `js/data.js`, `SO_NGAY_DAT_TRUOC`, `PHUT_MOI_LUOT` |
-| Giá, tên gói DVGT, combo, gói tạm hết hàng | `js/goi.js` (sửa tay), hoặc sửa file Excel rồi chạy `scripts/tao-goi-dvgt.py` |
-| Tiêu đề, câu chữ trên trang | `index.html` |
+| Thêm/bớt xưởng, đổi hotline, địa chỉ, link bản đồ, giờ làm việc | /admin → "Hệ thống xưởng" (`noi-dung/xuong.json`) |
+| Mô tả dịch vụ, lời khuyên theo triệu chứng | /admin → "Dịch vụ" (`noi-dung/dich-vu.json`) |
+| Tổng đài, email, số ngày được đặt trước, độ dài mỗi khung giờ | /admin → "Cài đặt chung" (`noi-dung/cai-dat.json`) |
+| Giá, tên gói DVGT, combo, gói tạm hết hàng | /admin → "Gói dịch vụ (giá)" (`noi-dung/goi.json`), hoặc sửa file Excel rồi chạy `scripts/tao-goi-dvgt.py` |
+| Tiêu đề, câu chữ trên trang | /admin → "Chữ trên các trang" (`noi-dung/trang.json`) |
 | Màu thương hiệu | `css/style.css`, `--xanh` và `--vang` |
 
 Chủ nhật luôn nghỉ. Với ngày hôm nay, chỉ hiện các giờ còn cách hiện tại hơn 60 phút.
+
+## Trang quản trị (/admin)
+
+Sửa chữ, link, xưởng, dịch vụ, gói ngay trên trình duyệt, không cần sửa mã.
+
+1. Vercel phải nối với repo GitHub này (Add New → Project → chọn repo, Framework "Other", không cần lệnh build).
+   Mỗi lần lưu ở trang quản trị là một commit lên nhánh `main`, Vercel tự đưa lên web sau khoảng 1 phút.
+2. Người quản trị cần tài khoản GitHub có quyền ghi repo (Settings → Collaborators) và một
+   fine-grained token: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained,
+   chọn đúng repo này, quyền "Contents: Read and write".
+3. Mở `<địa chỉ web>/admin`, chọn "Đăng nhập bằng mã truy cập", dán token, sửa rồi bấm Lưu.
+
+Token là mật khẩu: không gửi qua chat, không lưu vào repo. Hết hạn thì tạo token mới.
 
 ## Nối Google Sheet (nhận yêu cầu đặt lịch, cứu hộ)
 
@@ -114,7 +132,7 @@ Thư mục `dist/` không được lưu vào git.
 
 ## Gói dịch vụ gia tăng (DVGT)
 
-- Dữ liệu ở `js/goi.js`, tạo từ file Excel "Thông tin các gói dịch vụ gia tăng":
+- Dữ liệu ở `noi-dung/goi.json`, tạo từ file Excel "Thông tin các gói dịch vụ gia tăng":
   sheet "Tổng hợp DM" (gói lẻ) và sheet "DVGT_Nhóm Combo" (combo, gói rửa xe).
 - Giá trên web là cột "Giá bán tối thiểu", chưa gồm VAT.
 - Không đưa lên web: lãi gộp, thưởng, link Google Drive. **Không lưu file Excel vào repo** vì repo công khai.

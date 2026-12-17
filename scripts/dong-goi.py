@@ -9,6 +9,7 @@ Chạy từ thư mục gốc của repo:
 Kết quả: dist/index.html (thư mục dist/ không được lưu vào git).
 """
 import base64
+import json
 import pathlib
 import re
 import sys
@@ -35,15 +36,20 @@ if BAN_THAT:
     assert "const CHE_DO_THU = false;" in cau_hinh, "Bản thật cần CHE_DO_THU = false trong js/config.js"
 else:
     cau_hinh = 'const SHEET_URL = "";\nconst CHE_DO_THU = true; // bản đóng gói: không gửi dữ liệu đi đâu\n'
-du_lieu = re.sub(r'"(img/[\w.-]+)"', lambda m: '"' + nhung_anh(m.group(1)) + '"', doc("js/data.js"))
+# Nhúng nội dung noi-dung/*.json (ảnh dịch vụ "img/..." hoặc "/img/..." đổi thành dữ liệu nhúng)
+noi_dung = {ten: json.loads(doc(f"noi-dung/{ten}.json")) for ten in ["cai-dat", "trang", "dich-vu", "xuong", "goi"]}
+for dv in noi_dung["dich-vu"]["dichVu"]:
+    if re.fullmatch(r"/?img/[\w.-]+", dv.get("icon") or ""):
+        dv["icon"] = nhung_anh(dv["icon"].lstrip("/"))
+nhung = "window.NOI_DUNG_NHUNG = " + json.dumps(noi_dung, ensure_ascii=False).replace("</", "<\\/") + ";"
 
 html = html.replace('<link rel="stylesheet" href="css/style.css">', "<style>\n" + doc("css/style.css") + "\n</style>")
 html = html.replace('<script src="js/config.js"></script>', "<script>" + cau_hinh + "</script>")
-html = html.replace('<script src="js/data.js"></script>', "<script>" + du_lieu + "</script>")
-html = html.replace('<script src="js/goi.js"></script>', "<script>" + doc("js/goi.js") + "</script>")
-html = html.replace('<script src="js/app.js"></script>', "<script>" + doc("js/app.js") + "</script>")
+html = html.replace('<script src="js/app.js"></script>', "<script>" + nhung + "\n" + doc("js/app.js") + "</script>")
+html = html.replace('<script src="js/tai-noi-dung.js"></script>', "<script>" + doc("js/tai-noi-dung.js") + "</script>")
 html = re.sub(r'(src|href)="(img/[\w.-]+)"', lambda m: f'{m.group(1)}="{nhung_anh(m.group(2))}"', html)
-assert not re.search(r'(src|href)="(img|css|js)/', html), "Còn đường dẫn chưa được nhúng"
+assert not re.search(r'(src|href)="/?(img|css|js)/', html), "Còn đường dẫn chưa được nhúng"
+assert "window.NOI_DUNG_NHUNG = " in html and 'src="js/' not in html, "Chưa nhúng đủ nội dung và mã"
 
 RA.parent.mkdir(exist_ok=True)
 RA.write_text(html, encoding="utf-8")

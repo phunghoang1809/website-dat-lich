@@ -1,0 +1,107 @@
+{
+  "menu": {
+    "trangChu": "Trang chủ",
+    "dichVu": "Dịch vụ",
+    "goiDichVu": "Gói dịch vụ",
+    "heThongXuong": "Hệ thống xưởng",
+    "cuuHo": "Cứu hộ 24/7",
+    "datLich": "Đặt lịch"
+  },
+  "trangChu": {
+    "hero": {
+      "tieuDe": "Đặt lịch làm xe ở xưởng gần bạn",
+      "moTa": "Chọn dịch vụ, chọn xưởng Carpla Service gần bạn và giờ bạn rảnh. Cố vấn dịch vụ sẽ gọi lại để xác nhận."
+    },
+    "datNhanh": {
+      "tieuDe": "Đặt lịch nhanh",
+      "nut": "Chọn ngày giờ",
+      "goiY": "Chưa biết xưởng nào gần bạn?",
+      "goiYLink": "Tìm theo địa chỉ"
+    },
+    "dichVu": {
+      "tieuDe": "Chăm sóc chiếc xe của bạn từ A đến Z",
+      "moTa": "Từ bảo dưỡng định kỳ đến phục hồi xe tai nạn, làm đẹp và lắp phụ kiện.",
+      "link": "Tất cả dịch vụ"
+    },
+    "lyDo": {
+      "tieuDe": "Vì sao chọn Carpla Service",
+      "muc": [
+        { "tieuDe": "Xưởng trên khắp cả nước", "moTa": "Từ Cao Bằng đến Cà Mau, dễ tìm một xưởng gần nơi bạn ở và làm việc." },
+        { "tieuDe": "Thành viên Tasco Auto", "moTa": "Carpla Service là thành viên của Tasco Auto." },
+        { "tieuDe": "Báo giá trước khi làm", "moTa": "Xe được kiểm tra khi đến xưởng. Bạn đồng ý giá thì xưởng mới bắt đầu làm." },
+        { "tieuDe": "Cứu hộ trực 24/7", "moTa": "Kéo xe, kích bình, thay lốp, sửa tại chỗ hoặc chở xe về xưởng gần nhất." }
+      ]
+    },
+    "quyTrinh": {
+      "tieuDe": "Làm xe ở Carpla Service như thế nào?",
+      "buoc": [
+        { "tieuDe": "Đặt lịch", "moTa": "Chọn dịch vụ, xưởng và giờ bạn rảnh ngay trên website." },
+        { "tieuDe": "Xưởng gọi xác nhận", "moTa": "Cố vấn dịch vụ hỏi thêm tình trạng xe và chốt giờ với bạn." },
+        { "tieuDe": "Kiểm tra rồi báo giá", "moTa": "Xe được kiểm tra khi đến xưởng. Bạn đồng ý giá thì xưởng mới bắt đầu làm." },
+        { "tieuDe": "Nhận xe", "moTa": "Xưởng gọi khi xe xong và giải thích những việc đã làm." }
+      ]
+    },
+    "khuVuc": {
+      "tieuDe": "Có mặt trên khắp cả nước",
+      "moTa": "Hệ thống xưởng chia thành 7 khu vực, từ miền núi phía Bắc đến đồng bằng sông Cửu Long.",
+      "nut": "Tìm xưởng gần bạn"
+    },
+    "goi": {
+      "tieuDe": "Gói dịch vụ gia tăng",
+      "moTa": "Chọn gói, xem giá ngay trên web và đặt lịch làm tại xưởng.",
+      "link": "Xem tất cả gói"
+    },
+    "keuGoi": {
+      "tieuDe": "Sẵn sàng đưa xe đến xưởng?",
+      "moTa": "Cố vấn dịch vụ sẽ gọi lại để xác nhận. Xe hỏng giữa đường? Gọi cứu hộ",
+      "nutDatLich": "Đặt lịch ngay",
+      "nutCuuHo": "Cứu hộ 24/7"
+    }
+  },
+  "dichVu": {
+    "tieuDe": "Dịch vụ tại xưởng",
+    "moTa": "6 nhóm dịch vụ tại hệ thống xưởng Carpla Service, cùng cứu hộ giao thông trực 24/7.",
+    "cuuHo": {
+      "tieuDe": "Cứu hộ giao thông",
+      "moTa": "Kéo xe, kích bình, thay lốp, sửa tại chỗ hoặc chở xe về xưởng gần nhất. Trực 24/7.",
+      "link": "Gọi cứu hộ"
+    },
+    "trieuChung": {
+      "tieuDe": "Chưa biết xe cần làm gì?",
+      "moTa": "Chọn điều bạn đang thấy ở xe, chúng tôi gợi ý dịch vụ phù hợp."
+    }
+  },
+  "heThongXuong": {
+    "tieuDe": "Hệ thống xưởng",
+    "moTa": "Tìm xưởng gần bạn theo tỉnh, phường hoặc tên đường. Giờ làm việc và hotline của từng xưởng ghi ngay trên thẻ."
+  },
+  "goiDichVu": {
+    "tieuDe": "Gói dịch vụ gia tăng",
+    "moTa": "Chọn gói cho xe của bạn, thêm vào giỏ rồi đặt lịch làm tại xưởng. Bạn thanh toán tại xưởng sau khi làm xong.",
+    "ghiChu": "Giá chưa gồm VAT. Giá cuối cùng do cố vấn dịch vụ xác nhận khi gọi lại.",
+    "nutDatLich": "Đặt lịch làm gói"
+  },
+  "datLich": {
+    "tieuDe": "Đặt lịch dịch vụ",
+    "nutGui": "Gửi yêu cầu đặt lịch",
+    "daGuiTieuDe": "Đã gửi yêu cầu đặt lịch"
+  },
+  "cuuHo": {
+    "tieuDe": "Cứu hộ 24/7",
+    "moTa": "Kéo xe, kích bình, thay lốp, sửa tại chỗ hoặc chở xe về xưởng gần nhất.",
+    "nutTongDai": "Gọi tổng đài cứu hộ",
+    "goiXuongTieuDe": "Gọi thẳng xưởng gần bạn",
+    "formTieuDe": "Không tiện gọi? Để lại vị trí",
+    "nutGui": "Yêu cầu gọi lại",
+    "luuYTieuDe": "Trong lúc chờ",
+    "luuY": [
+      "Bật đèn khẩn cấp, đưa xe sát lề nếu còn lăn bánh được.",
+      "Đặt tam giác cảnh báo phía sau xe, cách xa đủ để xe khác kịp thấy.",
+      "Mọi người ra khỏi xe, đứng bên ngoài hộ lan hoặc xa làn đường."
+    ]
+  },
+  "chanTrang": {
+    "khauHieu": "HỆ THỐNG XƯỞNG DỊCH VỤ Ô TÔ TOÀN QUỐC",
+    "nhanTongDai": "Tổng đài và cứu hộ 24/7"
+  }
+}

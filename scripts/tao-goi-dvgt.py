@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-TẠO LẠI js/goi.js TỪ FILE EXCEL "THÔNG TIN CÁC GÓI DỊCH VỤ GIA TĂNG"
+TẠO LẠI noi-dung/goi.json TỪ FILE EXCEL "THÔNG TIN CÁC GÓI DỊCH VỤ GIA TĂNG"
 
 Cách dùng (cần: pip install openpyxl):
     python3 scripts/tao-goi-dvgt.py "duong-dan/file.xlsx"
@@ -111,24 +111,10 @@ def goi_combo(wb):
     return out + rua
 
 
-DAU_FILE = """/*
- * GÓI DỊCH VỤ GIA TĂNG (DVGT)
- * File này được tạo bằng scripts/tao-goi-dvgt.py từ file Excel các gói DVGT.
- * Muốn đổi giá hàng loạt thì sửa Excel rồi chạy lại script; sửa nhỏ thì sửa thẳng ở đây.
- * Chỉ có tên, mã DMS, đơn vị, giá bán tối thiểu (chưa VAT) và giờ công.
- * Gói có nhiều loại xe (5 chỗ, 7 chỗ...) gộp thành một gói, mỗi loại một giá trong "loai".
- * Combo: "gom" là các món trong combo, "giaLe" là tổng giá mua lẻ từng món,
- * "gia" là giá combo.
- * "het": true = tạm hết hàng, vẫn hiện nhưng không thêm vào giỏ được.
- */
-"""
-
 if __name__ == "__main__":
     wb = openpyxl.load_workbook(sys.argv[1], data_only=True)
     nhom = [dict(ma=m, ten=t, moTa=d) for m, t, d in NHOM_DAU + list(NHOM.values())]
     ds = goi_combo(wb) + goi_le(wb)
-    dong = [DAU_FILE + "const NHOM_GOI = " + json.dumps(nhom, ensure_ascii=False) + ";", "const GOI_DVGT = ["]
-    dong += ["  " + json.dumps(g, ensure_ascii=False) + "," for g in ds]
-    dong += ["];", ""]
-    (GOC / "js" / "goi.js").write_text("\n".join(dong), encoding="utf-8")
-    print(f"Đã tạo js/goi.js: {len(ds)} gói")
+    duong = GOC / "noi-dung" / "goi.json"
+    duong.write_text(json.dumps({"nhom": nhom, "goi": ds}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Đã tạo noi-dung/goi.json: {len(ds)} gói. Mở trang /admin hoặc web để kiểm tra lại.")
