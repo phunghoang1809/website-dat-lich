@@ -12,14 +12,15 @@ backend:
   name: github
   repo: phunghoang1809/website-dat-lich
   branch: main
-  # Đăng nhập bằng mã truy cập GitHub (xem README, mục "Trang quản trị")
+  # Đăng nhập bằng tên + mật khẩu ở admin/index.html; mọi yêu cầu tới GitHub đi qua /api/gh
+  # (máy chủ Vercel gắn GITHUB_TOKEN). Xem README, mục "Trang quản trị".
   auth_methods: [token]
   commit_messages:
-    create: "Quản trị: thêm {{slug}}"
-    update: "Quản trị: sửa {{slug}}"
-    delete: "Quản trị: xóa {{slug}}"
-    uploadMedia: "Quản trị: tải ảnh {{path}}"
-    deleteMedia: "Quản trị: xóa ảnh {{path}}"
+    create: "Quản trị ({{author-login}}): thêm {{slug}}"
+    update: "Quản trị ({{author-login}}): sửa {{slug}}"
+    delete: "Quản trị ({{author-login}}): xóa {{slug}}"
+    uploadMedia: "Quản trị ({{author-login}}): tải ảnh {{path}}"
+    deleteMedia: "Quản trị ({{author-login}}): xóa ảnh {{path}}"
 
 media_folder: img
 public_folder: /img

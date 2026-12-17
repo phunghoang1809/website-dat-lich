@@ -15,7 +15,8 @@ noi-dung/       Nội dung sửa được ở trang quản trị /admin:
   dich-vu.json  Dịch vụ, triệu chứng, loại sự cố
   xuong.json    Khu vực và danh sách xưởng
   goi.json      Gói dịch vụ gia tăng: combo, gói rửa xe, gói lẻ và giá
-admin/          Trang quản trị (Sveltia CMS): index.html và config.yml
+admin/          Trang quản trị (Sveltia CMS): index.html (màn đăng nhập) và config.yml
+api/            Mã chạy trên máy chủ Vercel: đăng nhập trang quản trị, chuyển yêu cầu tới GitHub
 js/tai-noi-dung.js  Đọc noi-dung/*.json, điền chữ vào trang rồi khởi động app
 js/config.js    Địa chỉ nhận yêu cầu (Google Apps Script) và chế độ chạy thử
 js/app.js       Logic: chuyển trang, tìm xưởng, giỏ gói, đặt lịch 4 bước, chọn giờ, gửi yêu cầu
@@ -60,14 +61,31 @@ Chủ nhật luôn nghỉ. Với ngày hôm nay, chỉ hiện các giờ còn c�
 
 Sửa chữ, link, xưởng, dịch vụ, gói ngay trên trình duyệt, không cần sửa mã.
 
-1. Vercel phải nối với repo GitHub này (Add New → Project → chọn repo, Framework "Other", không cần lệnh build).
-   Mỗi lần lưu ở trang quản trị là một commit lên nhánh `main`, Vercel tự đưa lên web sau khoảng 1 phút.
-2. Người quản trị cần tài khoản GitHub có quyền ghi repo (Settings → Collaborators) và một
-   fine-grained token: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained,
-   chọn đúng repo này, quyền "Contents: Read and write".
-3. Mở `<địa chỉ web>/admin`, chọn "Đăng nhập bằng mã truy cập", dán token, sửa rồi bấm Lưu.
+Đăng nhập bằng **tên + mật khẩu**. Mã GitHub nằm trên máy chủ Vercel, người quản trị không cần tài khoản GitHub.
 
-Token là mật khẩu: không gửi qua chat, không lưu vào repo. Hết hạn thì tạo token mới.
+Cài một lần:
+
+1. Vercel phải nối với repo GitHub này (Add New → Project → chọn repo, Framework "Other", Root Directory để trống,
+   không cần lệnh build). Mỗi lần lưu ở trang quản trị là một commit lên nhánh `main`, Vercel tự đưa lên web sau khoảng 1 phút.
+2. Tạo mã GitHub cho máy chủ: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens
+   → Generate new token. Repository access: chỉ chọn repo này. Permissions: "Contents: Read and write".
+3. Vercel → project → Settings → Environment Variables, thêm 2 biến (chọn cả Production và Preview), rồi Redeploy:
+
+| Biến | Giá trị |
+|---|---|
+| `GITHUB_TOKEN` | Mã vừa tạo ở bước 2 |
+| `ADMIN_TAI_KHOAN` | Tài khoản dạng `ten:matkhau`. Nhiều người thì cách nhau bằng dấu `;`, ví dụ `hoang:MatKhauDai123;lan:MatKhauKhac456` |
+
+Dùng: mở `<địa chỉ web>/admin`, nhập tên và mật khẩu, sửa rồi bấm Lưu. Phiên đăng nhập giữ 12 giờ.
+Lịch sử sửa ghi tên người sửa trong commit, ví dụ "Quản trị (hoang): sửa trang".
+
+- Thêm, xóa người hoặc đổi mật khẩu: sửa biến `ADMIN_TAI_KHOAN` rồi Redeploy. Mọi người đang đăng nhập sẽ phải đăng nhập lại.
+- Mật khẩu nên dài từ 12 ký tự, không chứa dấu `;`. Sai mật khẩu thì máy chủ trả lời chậm lại để chống dò.
+- Mã GitHub có hạn dùng: hết hạn thì tạo mã mới, thay vào `GITHUB_TOKEN`, Redeploy.
+- Không ghi mật khẩu hay mã GitHub vào repo hoặc gửi qua chat.
+
+Mã máy chủ ở thư mục `api/`: `dang-nhap.js`, `dang-xuat.js`, `phien.js`, và `gh.js` chuyển yêu cầu
+của trang quản trị tới GitHub (chỉ tới repo này) sau khi kiểm tra đăng nhập.
 
 ## Nối Google Sheet (nhận yêu cầu đặt lịch, cứu hộ)
 

@@ -5,11 +5,124 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Quản trị Carpla Service</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <!-- Cấu hình các ô sửa: admin/config.yml -->
   <link href="/admin/config.yml" type="application/yaml" rel="cms-config-url">
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f2f5f9; color: #13213a; }
+    #dang-nhap { min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box; }
+    #dang-nhap[hidden] { display: none; }
+    .khung { width: 100%; max-width: 380px; background: #fff; border-radius: 16px; padding: 32px 28px;
+             box-shadow: 0 10px 30px rgba(19, 33, 58, .08); box-sizing: border-box; }
+    .khung img { display: block; height: 44px; margin: 0 auto 12px; }
+    h1 { font-size: 20px; text-align: center; margin: 0 0 24px; }
+    label { display: block; font-size: 14px; font-weight: 600; margin: 0 0 6px; }
+    input { width: 100%; box-sizing: border-box; font: inherit; padding: 11px 12px; margin: 0 0 16px;
+            border: 1px solid #c9d2df; border-radius: 10px; }
+    input:focus { outline: 2px solid #0b5ed7; outline-offset: 1px; border-color: #0b5ed7; }
+    button { width: 100%; font: inherit; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+             background: #0b5ed7; color: #fff; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: wait; }
+    .loi { color: #b42318; font-size: 14px; margin: 0 0 14px; min-height: 1em; }
+    .ghi-chu { color: #5b6880; font-size: 13px; text-align: center; margin: 18px 0 0; }
+  </style>
 </head>
 <body>
-  <!-- Sveltia CMS (mã nguồn mở, miễn phí): https://sveltiacms.app -->
-  <script src="https://unpkg.com/@sveltia/cms@5/dist/sveltia-cms.js"></script>
+  <!-- Màn đăng nhập bằng tên + mật khẩu. Tài khoản khai báo trên Vercel (biến ADMIN_TAI_KHOAN), xem README -->
+  <main id="dang-nhap" hidden>
+    <form class="khung" id="form-dang-nhap">
+      <img src="/img/logo.svg" alt="Carpla Service">
+      <h1>Đăng nhập trang quản trị</h1>
+      <label for="ten">Tên đăng nhập</label>
+      <input id="ten" name="ten" autocomplete="username" required>
+      <label for="mat-khau">Mật khẩu</label>
+      <input id="mat-khau" name="mat-khau" type="password" autocomplete="current-password" required>
+      <p class="loi" id="loi" role="alert"></p>
+      <button type="submit" id="nut">Đăng nhập</button>
+      <p class="ghi-chu">Quên mật khẩu? Liên hệ người quản lý web.</p>
+    </form>
+  </main>
+
+  <script>
+    // Sveltia CMS chỉ khởi động sau khi đã đăng nhập
+    window.CMS_MANUAL_INIT = true;
+    (function () {
+      "use strict";
+      var KHOA = "sveltia-cms.user";
+      var $ = function (id) { return document.getElementById(id); };
+
+      function hienDangNhap(loi) {
+        localStorage.removeItem(KHOA);
+        $("dang-nhap").hidden = false;
+        $("loi").textContent = loi || "";
+        $("ten").focus();
+      }
+
+      // Mở trình soạn nội dung. Mọi yêu cầu tới GitHub đi qua /api/gh (máy chủ tự gắn token).
+      function moTrinhSua(ten) {
+        $("dang-nhap").hidden = true;
+        localStorage.setItem(KHOA, JSON.stringify({
+          backendName: "github", token: "phien-dang-nhap", id: 1, login: ten, name: ten, avatarURL: ""
+        }));
+        var s = document.createElement("script");
+        s.src = "https://unpkg.com/@sveltia/cms@5/dist/sveltia-cms.js";
+        s.onload = function () {
+          window.CMS.init({
+            config: {
+              backend: {
+                name: "github",
+                repo: "phunghoang1809/website-dat-lich",
+                branch: "main",
+                api_root: location.origin + "/api/gh",
+                graphql_api_root: location.origin + "/api/gh/api/graphql"
+              }
+            }
+          });
+          theoDoiDangXuat();
+        };
+        s.onerror = function () { hienDangNhap("Không tải được trình soạn nội dung. Kiểm tra mạng rồi tải lại trang."); };
+        document.body.appendChild(s);
+      }
+
+      // Bấm "Đăng xuất" trong trình soạn: xóa luôn phiên trên máy chủ rồi về màn đăng nhập
+      function theoDoiDangXuat() {
+        var daCo = false;
+        setInterval(function () {
+          var co = !!localStorage.getItem(KHOA);
+          if (co) daCo = true;
+          if (daCo && !co) {
+            fetch("/api/dang-xuat", { method: "POST" }).finally(function () { location.reload(); });
+          }
+        }, 1000);
+      }
+
+      $("form-dang-nhap").addEventListener("submit", function (e) {
+        e.preventDefault();
+        $("nut").disabled = true;
+        $("loi").textContent = "";
+        fetch("/api/dang-nhap", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ten: $("ten").value, matKhau: $("mat-khau").value })
+        })
+          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+          .then(function (kq) {
+            if (kq.ok) moTrinhSua(kq.d.ten);
+            else { $("loi").textContent = kq.d.loi || "Đăng nhập không thành công"; $("mat-khau").value = ""; $("mat-khau").focus(); }
+          })
+          .catch(function () { $("loi").textContent = "Không kết nối được máy chủ. Thử lại sau."; })
+          .finally(function () { $("nut").disabled = false; });
+      });
+
+      // Đã đăng nhập từ trước (cookie còn hạn) thì vào thẳng trình soạn
+      fetch("/api/phien", { cache: "no-store" })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (kq) {
+          if (kq.ok) moTrinhSua(kq.d.ten);
+          else hienDangNhap(kq.d.daCaiDat === false ? "Máy chủ chưa cài tài khoản quản trị (xem README, mục Trang quản trị)." : "");
+        })
+        .catch(function () { hienDangNhap("Không kết nối được máy chủ. Thử lại sau."); });
+    })();
+  </script>
 </body>
 </html>
