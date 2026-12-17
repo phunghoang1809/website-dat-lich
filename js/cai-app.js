@@ -1,7 +1,7 @@
 /*
  * CÀI WEB THÀNH APP TRÊN ĐIỆN THOẠI
  * - Đăng ký sw.js (cho phép cài app, mở được khi mất mạng).
- * - Android/máy tính (Chrome, Edge): hiện nút "Cài app Carpla" ở chân trang.
+ * - Android/máy tính (Chrome, Edge): hiện nút "Cài app Carpla Đặt lịch" ở chân trang.
  * - iPhone/iPad (Safari): hiện hướng dẫn "Chia sẻ → Thêm vào MH chính".
  * - Đang mở trong app rồi thì không hiện gì.
  */

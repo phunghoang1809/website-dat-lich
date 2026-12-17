@@ -1,6 +1,6 @@
 {
-  "name": "Carpla Service - Đặt lịch dịch vụ ô tô",
-  "short_name": "Carpla",
+  "name": "Carpla Đặt lịch",
+  "short_name": "Carpla Đặt lịch",
   "description": "Đặt lịch bảo dưỡng, sửa chữa, đồng sơn tại hệ thống xưởng Carpla Service. Cứu hộ 24/7.",
   "lang": "vi",
   "start_url": "/",

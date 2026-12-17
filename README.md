@@ -92,7 +92,7 @@ của trang quản trị tới GitHub (chỉ tới repo này) sau khi kiểm tra
 
 Khách cài web như một app, không cần CH Play hay App Store:
 
-- Android (Chrome): chân trang hiện nút "Cài app Carpla", hoặc menu ⋮ của Chrome → "Cài đặt ứng dụng".
+- Android (Chrome): chân trang hiện nút "Cài app Carpla Đặt lịch", hoặc menu ⋮ của Chrome → "Cài đặt ứng dụng".
 - iPhone (Safari): nút Chia sẻ → "Thêm vào MH chính". Chân trang có dòng hướng dẫn.
 - Máy tính (Chrome, Edge): biểu tượng cài đặt ở cuối thanh địa chỉ.
 
