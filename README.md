@@ -16,6 +16,7 @@ noi-dung/       Nội dung sửa được ở trang quản trị /admin:
   xuong.json    Khu vực và danh sách xưởng
   goi.json      Gói dịch vụ gia tăng: combo, gói rửa xe, gói lẻ và giá
 admin/          Trang quản trị (Sveltia CMS): index.html (màn đăng nhập) và config.yml
+manifest.webmanifest, sw.js, js/cai-app.js  Cài web thành app trên điện thoại (xem mục "Cài thành app")
 api/            Mã chạy trên máy chủ Vercel: đăng nhập trang quản trị, chuyển yêu cầu tới GitHub
 js/tai-noi-dung.js  Đọc noi-dung/*.json, điền chữ vào trang rồi khởi động app
 js/config.js    Địa chỉ nhận yêu cầu (Google Apps Script) và chế độ chạy thử
@@ -86,6 +87,22 @@ Lịch sử sửa ghi tên người sửa trong commit, ví dụ "Quản trị (
 
 Mã máy chủ ở thư mục `api/`: `dang-nhap.js`, `dang-xuat.js`, `phien.js`, và `gh.js` chuyển yêu cầu
 của trang quản trị tới GitHub (chỉ tới repo này) sau khi kiểm tra đăng nhập.
+
+## Cài thành app (PWA)
+
+Khách cài web như một app, không cần CH Play hay App Store:
+
+- Android (Chrome): chân trang hiện nút "Cài app Carpla", hoặc menu ⋮ của Chrome → "Cài đặt ứng dụng".
+- iPhone (Safari): nút Chia sẻ → "Thêm vào MH chính". Chân trang có dòng hướng dẫn.
+- Máy tính (Chrome, Edge): biểu tượng cài đặt ở cuối thanh địa chỉ.
+
+App có biểu tượng Carpla, mở toàn màn hình, giữ nhấn biểu tượng có lối tắt "Đặt lịch" và "Cứu hộ 24/7".
+Nội dung luôn lấy bản mới nhất từ web (sửa ở /admin là app đổi theo). Mất mạng vẫn xem được trang,
+nhưng không gửi được đơn.
+
+- `manifest.webmanifest`: tên app, màu, biểu tượng (`img/app-192.png`, `img/app-512.png`, `img/app-180.png` cho iPhone).
+- `sw.js`: lưu sẵn file để mở khi mất mạng. Thêm file cần có khi mất mạng: thêm vào `LUU_SAN`, tăng `BO_NHO`.
+- `js/cai-app.js`: nút cài app và hướng dẫn cho iPhone.
 
 ## Nối Google Sheet (nhận yêu cầu đặt lịch, cứu hộ)
 

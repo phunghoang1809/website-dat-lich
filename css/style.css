@@ -635,3 +635,8 @@ select:focus-visible, textarea:focus-visible {
 /* Liên kết chân trang (sửa ở trang /admin, mục Cài đặt chung) */
 .chan-trang__lien-ket { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; padding: 0; margin: 10px 0 0; }
 .chan-trang__lien-ket[hidden] { display: none; }
+
+/* Nút / hướng dẫn cài app ở chân trang (js/cai-app.js) */
+.chan-trang__cai-app { flex-basis: 100%; }
+.chan-trang__cai-app[hidden], .chan-trang__cai-app [hidden] { display: none; }
+.chan-trang__cai-app p { margin: 0; }

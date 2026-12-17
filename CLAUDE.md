@@ -12,6 +12,8 @@
 - Nội dung sửa được ở `noi-dung/*.json`, qua trang quản trị `/admin` (Sveltia CMS).
   Đăng nhập `/admin` bằng tên + mật khẩu: `api/` (hàm Vercel) giữ GITHUB_TOKEN, tài khoản trong biến
   ADMIN_TAI_KHOAN trên Vercel.
+- Cài được thành app (PWA): manifest.webmanifest, sw.js (lấy mạng trước, mất mạng mới dùng bản lưu), js/cai-app.js.
+  Chưa đưa lên CH Play / App Store.
 - Đường dẫn không có dấu #: `/dich-vu`, `/dat-lich`... nhờ `vercel.json` (rewrites).
 - Đơn đặt lịch / cứu hộ gửi về Google Sheet qua Apps Script (`apps-script/Code.gs`, link /exec ở `js/config.js`).
 - Đưa lên web: Vercel nối với repo này, tự deploy khi có commit trên `main` (Root Directory để trống).

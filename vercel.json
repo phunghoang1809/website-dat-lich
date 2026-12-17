@@ -1,7 +1,24 @@
 {
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/:trang(dich-vu|goi-dich-vu|he-thong-xuong|dat-lich|cuu-ho)", "destination": "/index.html" },
-    { "source": "/api/gh/:duong*", "destination": "/api/gh?duong=:duong*" }
+    {
+      "source": "/:trang(dich-vu|goi-dich-vu|he-thong-xuong|dat-lich|cuu-ho)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/api/gh/:duong*",
+      "destination": "/api/gh?duong=:duong*"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
   ]
 }

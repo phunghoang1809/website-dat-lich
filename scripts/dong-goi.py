@@ -23,7 +23,7 @@ def doc(duong_dan):
 
 
 def nhung_anh(duong_dan):
-    loai = "image/svg+xml" if duong_dan.endswith(".svg") else "image/jpeg"
+    loai = {".svg": "image/svg+xml", ".png": "image/png"}.get(pathlib.Path(duong_dan).suffix, "image/jpeg")
     return f"data:{loai};base64," + base64.b64encode((GOC / duong_dan).read_bytes()).decode()
 
 
@@ -47,6 +47,9 @@ html = html.replace('<link rel="stylesheet" href="css/style.css">', "<style>\n" 
 html = html.replace('<script src="js/config.js"></script>', "<script>" + cau_hinh + "</script>")
 html = html.replace('<script src="js/app.js"></script>', "<script>" + nhung + "\n" + doc("js/app.js") + "</script>")
 html = html.replace('<script src="js/tai-noi-dung.js"></script>', "<script>" + doc("js/tai-noi-dung.js") + "</script>")
+html = html.replace('<script src="js/cai-app.js"></script>', "<script>" + doc("js/cai-app.js") + "</script>")
+# Bản một file không kèm manifest.webmanifest / sw.js: bỏ link manifest
+html = html.replace('  <link rel="manifest" href="/manifest.webmanifest">\n', "")
 html = re.sub(r'(src|href)="(img/[\w.-]+)"', lambda m: f'{m.group(1)}="{nhung_anh(m.group(2))}"', html)
 assert not re.search(r'(src|href)="/?(img|css|js)/', html), "Còn đường dẫn chưa được nhúng"
 assert "window.NOI_DUNG_NHUNG = " in html and 'src="js/' not in html, "Chưa nhúng đủ nội dung và mã"
