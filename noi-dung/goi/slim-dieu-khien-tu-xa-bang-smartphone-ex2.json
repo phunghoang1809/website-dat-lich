@@ -1,0 +1,15 @@
+{
+  "thuTu": 87,
+  "nhom": "phu-kien",
+  "ten": "Slim, điều khiển từ xa bằng Smartphone EX2",
+  "dvt": "Bộ",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGT_E20.1",
+      "gia": 3840000,
+      "gio": 0.5
+    }
+  ]
+}

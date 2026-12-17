@@ -1,0 +1,18 @@
+{
+  "thuTu": 37,
+  "ten": "Gia Lai",
+  "diaChi": "609 Lê Duẩn, P. An Phú, Gia Lai",
+  "chiNhanh": "Đà Nẵng",
+  "hotline": "0967 245 609",
+  "soCuuHo": "0967 245 609",
+  "banDo": "https://maps.app.goo.gl/uusAwh4qXxCF1GZF8",
+  "gioLamViec": "T2 đến T7: 7h30-11h30, 13h30-17h00",
+  "khungGioThuong": [
+    "07:30-11:30",
+    "13:30-17:00"
+  ],
+  "khungGioThuBay": [
+    "07:30-11:30",
+    "13:30-17:00"
+  ]
+}

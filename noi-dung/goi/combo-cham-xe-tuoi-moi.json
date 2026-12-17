@@ -1,0 +1,53 @@
+{
+  "thuTu": 1,
+  "nhom": "combo",
+  "ten": "Combo chăm xe tươi mới",
+  "gom": [
+    "Hút bụi vệ sinh nội thất cơ bản + dưỡng nội thất",
+    "Tẩy ố kính",
+    "Xông khử mùi nội thất"
+  ],
+  "dvt": "Gói",
+  "het": false,
+  "chiTiet": [
+    {
+      "ten": "Hút bụi vệ sinh nội thất cơ bản + dưỡng nội thất",
+      "loiIch": [
+        "Giúp làm giảm và hạn chế sự phát triển của nấm mốc, vi khuẩn, mùi hôi. Lấy lại môi trường trong lành cho không gian nội thất.",
+        "Tạo cảm giác dễ chịu và an toàn cho người sử dụng xe.",
+        "Duy trì tính thẩm mỹ và giá trị xe sau thời gian sử dụng."
+      ]
+    },
+    {
+      "ten": "Tẩy ố kính",
+      "loiIch": [
+        "Cải thiện tầm nhìn",
+        "Bảo vệ bề mặt kính"
+      ]
+    },
+    {
+      "ten": "Xông khử mùi nội thất",
+      "loiIch": [
+        "Cảm thiện bộ lọc không khí điều hòa",
+        "Loại bỏ mùi khó chịu trên xe."
+      ]
+    }
+  ],
+  "loai": [
+    {
+      "ten": "5 chỗ",
+      "ma": "DVGTD_COMBO_A",
+      "gia": 790000,
+      "giaLe": 960000,
+      "gio": 1.83
+    },
+    {
+      "ten": "7 chỗ",
+      "ma": "DVGTD_COMBO_A.7",
+      "gia": 950000,
+      "giaLe": 1170000,
+      "gio": 1.83
+    }
+  ],
+  "noiBat": true
+}

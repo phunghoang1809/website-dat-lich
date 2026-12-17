@@ -1,0 +1,15 @@
+{
+  "thuTu": 19,
+  "nhom": "lam-dep",
+  "ten": "Đánh bóng đèn pha-cos nhẹ",
+  "dvt": "Lần",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGTA_TBS-8",
+      "gia": 486000,
+      "gio": 1.0
+    }
+  ]
+}

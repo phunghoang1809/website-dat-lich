@@ -1,0 +1,33 @@
+{
+  "thuTu": 55,
+  "nhom": "phu-kien",
+  "ten": "Dán PPF Full xe Avery Dennison – gói Xtreme",
+  "dvt": "Bộ",
+  "het": false,
+  "loai": [
+    {
+      "ten": "Sedan",
+      "ma": "DVGT_E5.11",
+      "gia": 40500000,
+      "gio": 0
+    },
+    {
+      "ten": "SUV/CUV",
+      "ma": "DVGT_E5.12",
+      "gia": 45000000,
+      "gio": 0
+    },
+    {
+      "ten": "MPV",
+      "ma": "DVGT_E5.13",
+      "gia": 54000000,
+      "gio": 0
+    },
+    {
+      "ten": "SUPERCAR",
+      "ma": "DVGT_E5.14",
+      "gia": 63000000,
+      "gio": 0
+    }
+  ]
+}

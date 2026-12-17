@@ -1,0 +1,17 @@
+{
+  "thuTu": 17,
+  "ten": "Hà Nam",
+  "diaChi": "Tổ 4, Đường Lý Thái Tổ, P. Phù Vân, Ninh Bình",
+  "chiNhanh": "Hà Nội",
+  "hotline": "0855 116 199",
+  "soCuuHo": "0855 116 199",
+  "banDo": "https://maps.app.goo.gl/FHtmK2FjCk4FPLgH7",
+  "gioLamViec": "T2 đến T6: 8h00-12h00, 13h30-17h30\nT7: 8h00-12h00",
+  "khungGioThuong": [
+    "08:00-12:00",
+    "13:30-17:30"
+  ],
+  "khungGioThuBay": [
+    "08:00-12:00"
+  ]
+}

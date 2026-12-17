@@ -1,0 +1,18 @@
+{
+  "thuTu": 55,
+  "ten": "Đồng Nai",
+  "diaChi": "521 Xa lộ Hà Nội, Khu Phố 1, P. Long Bình, Đồng Nai",
+  "chiNhanh": "Hồ Chí Minh",
+  "hotline": "0779 959 267",
+  "soCuuHo": "0779 959 267",
+  "banDo": "https://maps.app.goo.gl/hnqHUcAWFWvm67vk8",
+  "gioLamViec": "T2 đến T7: 8h00-12h00, 13h00-17h00",
+  "khungGioThuong": [
+    "08:00-12:00",
+    "13:00-17:00"
+  ],
+  "khungGioThuBay": [
+    "08:00-12:00",
+    "13:00-17:00"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "thuTu": 57,
+  "nhom": "phu-kien",
+  "ten": "Phủ Ceramic Pro Shield",
+  "dvt": "Lần",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGT_E6.2",
+      "gia": 6750000,
+      "gio": 6.0
+    }
+  ]
+}

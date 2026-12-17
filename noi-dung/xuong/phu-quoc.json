@@ -1,0 +1,17 @@
+{
+  "thuTu": 61,
+  "ten": "Phú Quốc",
+  "diaChi": "Tỉnh lộ 47, Khu phố Suối Đá Dương Tơ, Đặc khu Phú Quốc, An Giang",
+  "chiNhanh": "Cần Thơ",
+  "hotline": "0943 500 577",
+  "soCuuHo": "0943 500 577",
+  "banDo": "https://maps.app.goo.gl/CeFGKicWm8xLQpfv7",
+  "gioLamViec": "T2 đến T6: 8h00-12h00, 13h30-17h30\nT7: 8h00-12h00",
+  "khungGioThuong": [
+    "08:00-12:00",
+    "13:30-17:30"
+  ],
+  "khungGioThuBay": [
+    "08:00-12:00"
+  ]
+}

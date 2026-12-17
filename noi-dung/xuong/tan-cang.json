@@ -1,0 +1,18 @@
+{
+  "thuTu": 50,
+  "ten": "Tân Cảng",
+  "diaChi": "220 Bis Nguyễn Hữu Cảnh, P. Thạnh Mỹ Tây, TP. Hồ Chí Minh",
+  "chiNhanh": "Hồ Chí Minh",
+  "hotline": "0934 653 145",
+  "soCuuHo": "0934 653 145",
+  "banDo": "https://maps.app.goo.gl/Pe5nAoVTULquG9Lr8",
+  "gioLamViec": "T2 đến T7: 8h00-12h00, 13h00-17h00",
+  "khungGioThuong": [
+    "08:00-12:00",
+    "13:00-17:00"
+  ],
+  "khungGioThuBay": [
+    "08:00-12:00",
+    "13:00-17:00"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "thuTu": 83,
+  "nhom": "phu-kien",
+  "ten": "Giáp gầm",
+  "dvt": "Bộ",
+  "het": true,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGT_E18",
+      "gia": 6300000,
+      "gio": 1.0
+    }
+  ]
+}

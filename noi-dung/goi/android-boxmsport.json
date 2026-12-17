@@ -1,0 +1,15 @@
+{
+  "thuTu": 64,
+  "nhom": "phu-kien",
+  "ten": "Android BoxMsport",
+  "dvt": "Bộ",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGT_E11.1",
+      "gia": 7417500,
+      "gio": 0
+    }
+  ]
+}

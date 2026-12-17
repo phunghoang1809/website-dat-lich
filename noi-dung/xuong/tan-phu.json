@@ -1,0 +1,18 @@
+{
+  "thuTu": 43,
+  "ten": "Tân Phú",
+  "diaChi": "314 Lũy Bán Bích, P. Tân Phú, TP. Hồ Chí Minh",
+  "chiNhanh": "Hồ Chí Minh",
+  "hotline": "0767 003 555",
+  "soCuuHo": "0355 892 772",
+  "banDo": "https://maps.app.goo.gl/DFBxixeNxDCNonrv7",
+  "gioLamViec": "T2 đến T7: 8h00-12h00, 13h00-17h00",
+  "khungGioThuong": [
+    "08:00-12:00",
+    "13:00-17:00"
+  ],
+  "khungGioThuBay": [
+    "08:00-12:00",
+    "13:00-17:00"
+  ]
+}

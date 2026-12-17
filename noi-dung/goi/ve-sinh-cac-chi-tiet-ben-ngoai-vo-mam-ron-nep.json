@@ -1,0 +1,15 @@
+{
+  "thuTu": 13,
+  "nhom": "lam-dep",
+  "ten": "Vệ sinh các chi tiết bên ngoài: vỏ,mâm,ron,nẹp..",
+  "dvt": "Lần",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGTA_TBS-3",
+      "gia": 405000,
+      "gio": 1.0
+    }
+  ]
+}

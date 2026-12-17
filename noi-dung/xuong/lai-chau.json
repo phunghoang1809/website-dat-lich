@@ -1,0 +1,17 @@
+{
+  "thuTu": 24,
+  "ten": "Lai Châu",
+  "diaChi": "Đường Trường Chinh, Tổ 15, P. Tân Phong, Lai Châu (Đối diện số nhà 440)",
+  "chiNhanh": "Tây Bắc Bộ",
+  "hotline": "0866 041 750",
+  "soCuuHo": "0866 041 750",
+  "banDo": "https://maps.app.goo.gl/514PAgSZJtqhKENBA",
+  "gioLamViec": "T2 đến T6: 8h00-12h00, 13h30-17h30\nT7: 8h00-12h00",
+  "khungGioThuong": [
+    "08:00-12:00",
+    "13:30-17:30"
+  ],
+  "khungGioThuBay": [
+    "08:00-12:00"
+  ]
+}

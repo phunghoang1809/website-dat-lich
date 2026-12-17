@@ -1,0 +1,17 @@
+{
+  "thuTu": 27,
+  "ten": "Yên Bái",
+  "diaChi": "Số 337 Đường Ngô Minh Loan, P. Âu Lâu, Lào Cai",
+  "chiNhanh": "Tây Bắc Bộ",
+  "hotline": "0357 369 559",
+  "soCuuHo": "0357 369 559",
+  "banDo": "https://maps.app.goo.gl/RHrbE6qHUgoyTojt8",
+  "gioLamViec": "T2 đến T6: 8h00-12h00, 13h00-17h00\nT7: 8h00-12h00",
+  "khungGioThuong": [
+    "08:00-12:00",
+    "13:00-17:00"
+  ],
+  "khungGioThuBay": [
+    "08:00-12:00"
+  ]
+}

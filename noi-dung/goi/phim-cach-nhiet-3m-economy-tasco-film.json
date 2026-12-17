@@ -1,0 +1,21 @@
+{
+  "thuTu": 85,
+  "nhom": "phu-kien",
+  "ten": "Phim cách nhiệt 3M – ECONOMY (Tasco Film)",
+  "dvt": "Bộ",
+  "het": false,
+  "loai": [
+    {
+      "ten": "5 chỗ",
+      "ma": "DVGT_E19.1",
+      "gia": 5000000,
+      "gio": 0
+    },
+    {
+      "ten": "7 chỗ",
+      "ma": "DVGT_E19.2",
+      "gia": 6000000,
+      "gio": 0
+    }
+  ]
+}

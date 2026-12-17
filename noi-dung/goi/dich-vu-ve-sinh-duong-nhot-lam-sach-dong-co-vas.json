@@ -1,0 +1,15 @@
+{
+  "thuTu": 35,
+  "nhom": "bao-duong",
+  "ten": "Dịch vụ vệ sinh đường nhớt làm sạch động cơ - VAS",
+  "dvt": "Lần",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGTB_VSDN-5",
+      "gia": 1796400,
+      "gio": 1.0
+    }
+  ]
+}

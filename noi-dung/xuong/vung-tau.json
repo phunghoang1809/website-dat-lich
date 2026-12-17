@@ -1,0 +1,18 @@
+{
+  "thuTu": 45,
+  "ten": "Vũng Tàu",
+  "diaChi": "203 Nam Kỳ Khởi Nghĩa, P. Vũng Tàu, TP. Hồ Chí Minh",
+  "chiNhanh": "Hồ Chí Minh",
+  "hotline": "0933 800 170",
+  "soCuuHo": "0833 255 739",
+  "banDo": "https://maps.app.goo.gl/GUyETr4wGAHw5TBE6",
+  "gioLamViec": "T2 đến T7: 8h00-12h00, 13h00-17h00",
+  "khungGioThuong": [
+    "08:00-12:00",
+    "13:00-17:00"
+  ],
+  "khungGioThuBay": [
+    "08:00-12:00",
+    "13:00-17:00"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "thuTu": 60,
+  "nhom": "phu-kien",
+  "ten": "Camera hành trình Vietmap TS2K Life",
+  "dvt": "Bộ",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGT_E9.1",
+      "gia": 2625000,
+      "gio": 0.5
+    }
+  ]
+}

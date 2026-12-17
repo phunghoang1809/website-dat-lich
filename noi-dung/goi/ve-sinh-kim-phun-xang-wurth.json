@@ -1,0 +1,15 @@
+{
+  "thuTu": 38,
+  "nhom": "bao-duong",
+  "ten": "Vệ sinh Kim phun Xăng - WURTH",
+  "dvt": "Lần",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGTB_VSKPX-3.2",
+      "gia": 864000,
+      "gio": 1.0
+    }
+  ]
+}

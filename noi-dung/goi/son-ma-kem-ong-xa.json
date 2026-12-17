@@ -1,0 +1,21 @@
+{
+  "thuTu": 22,
+  "nhom": "lam-dep",
+  "ten": "Sơn mạ kẽm ống xả",
+  "dvt": "Lần",
+  "het": false,
+  "loai": [
+    {
+      "ten": "5 chỗ",
+      "ma": "DVGTA_TBS-11.1",
+      "gia": 1215000,
+      "gio": 2.0
+    },
+    {
+      "ten": "7 chỗ",
+      "ma": "DVGTA_TBS-11.2",
+      "gia": 1458000,
+      "gio": 2.0
+    }
+  ]
+}

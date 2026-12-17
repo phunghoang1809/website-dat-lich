@@ -1,0 +1,17 @@
+{
+  "thuTu": 16,
+  "ten": "Hải Dương",
+  "diaChi": "Km3 + 500, Đường Nguyễn Lương Bằng, P. Lê Thanh Nghị, Hải Phòng",
+  "chiNhanh": "Hà Nội",
+  "hotline": "0855 111 679",
+  "soCuuHo": "0855 111 679",
+  "banDo": "https://maps.app.goo.gl/qcP74xhzAfk9dtvF7",
+  "gioLamViec": "T2 đến T6: 8h00-12h00, 13h30-17h30\nT7: 8h00-12h00",
+  "khungGioThuong": [
+    "08:00-12:00",
+    "13:30-17:30"
+  ],
+  "khungGioThuBay": [
+    "08:00-12:00"
+  ]
+}

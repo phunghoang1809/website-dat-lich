@@ -1,0 +1,27 @@
+{
+  "thuTu": 48,
+  "nhom": "phu-kien",
+  "ten": "Phim cách nhiệt Riken – ECO",
+  "dvt": "Bộ",
+  "het": false,
+  "loai": [
+    {
+      "ten": "5 chỗ",
+      "ma": "DVGT_E2.10",
+      "gia": 6300000,
+      "gio": 0
+    },
+    {
+      "ten": "7 chỗ",
+      "ma": "DVGT_E2.11",
+      "gia": 7200000,
+      "gio": 0
+    },
+    {
+      "ten": "Fullsize",
+      "ma": "DVGT_E2.12",
+      "gia": 7650000,
+      "gio": 0
+    }
+  ]
+}

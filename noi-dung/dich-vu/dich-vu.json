@@ -1,0 +1,40 @@
+{
+  "dichVu": [
+    {
+      "ma": "bd",
+      "ten": "Bảo dưỡng định kỳ",
+      "icon": "img/dv-bd.svg",
+      "moTa": "Thay dầu động cơ, dầu hộp số, lọc nhớt, lọc nhiên liệu, lọc gió điều hòa, dây curoa."
+    },
+    {
+      "ma": "sc",
+      "ten": "Sửa chữa",
+      "icon": "img/dv-sc.svg",
+      "moTa": "Khung gầm, hệ thống điện, điều hòa, hộp số tự động, động cơ, phục hồi xe tai nạn."
+    },
+    {
+      "ma": "ds",
+      "ten": "Đồng sơn",
+      "icon": "img/dv-ds.svg",
+      "moTa": "Sơn dặm, sơn vá, sơn đổi màu, sơn la-zăng và cùm phanh."
+    },
+    {
+      "ma": "cs",
+      "ten": "Chăm sóc và làm đẹp",
+      "icon": "img/dv-cs.svg",
+      "moTa": "Phủ ceramic, dán PPF, phim cách nhiệt, vệ sinh nội thất, ghế da, sơn phủ gầm."
+    },
+    {
+      "ma": "pk",
+      "ten": "Phụ kiện",
+      "icon": "img/dv-pk.svg",
+      "moTa": "Màn hình, loa, đèn, camera hành trình, Android box."
+    },
+    {
+      "ma": "bh",
+      "ten": "Bảo hiểm",
+      "icon": "img/dv-bh.svg",
+      "moTa": "Tư vấn bảo hiểm ô tô tại xưởng."
+    }
+  ]
+}

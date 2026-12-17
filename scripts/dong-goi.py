@@ -8,7 +8,7 @@ Chạy từ thư mục gốc của repo:
                                          (cần SHEET_URL và CHE_DO_THU = false)
 Kết quả: dist/index.html (thư mục dist/ không được lưu vào git).
 """
-import base64
+import base64, subprocess
 import json
 import pathlib
 import re
@@ -36,8 +36,9 @@ if BAN_THAT:
     assert "const CHE_DO_THU = false;" in cau_hinh, "Bản thật cần CHE_DO_THU = false trong js/config.js"
 else:
     cau_hinh = 'const SHEET_URL = "";\nconst CHE_DO_THU = true; // bản đóng gói: không gửi dữ liệu đi đâu\n'
-# Nhúng nội dung noi-dung/*.json (ảnh dịch vụ "img/..." hoặc "/img/..." đổi thành dữ liệu nhúng)
-noi_dung = {ten: json.loads(doc(f"noi-dung/{ten}.json")) for ten in ["cai-dat", "trang", "dich-vu", "xuong", "goi"]}
+# Nhúng nội dung (gộp các file noi-dung/ bằng scripts/gop-noi-dung.js) (ảnh dịch vụ "img/..." hoặc "/img/..." đổi thành dữ liệu nhúng)
+subprocess.run(["node", str(GOC / "scripts" / "gop-noi-dung.js")], check=True)
+noi_dung = json.loads(doc("noi-dung/tat-ca.json"))
 for dv in noi_dung["dich-vu"]["dichVu"]:
     if re.fullmatch(r"/?img/[\w.-]+", dv.get("icon") or ""):
         dv["icon"] = nhung_anh(dv["icon"].lstrip("/"))

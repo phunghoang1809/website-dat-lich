@@ -8,8 +8,13 @@
 - Thích: xem thử (demo) trước khi áp dụng thay đổi giao diện lớn; trả lời ngắn gọn, có bước rõ ràng.
 
 ## Dự án
-- Web đặt lịch dịch vụ ô tô: HTML/CSS/JS thuần, không build. Xem README.md để biết cấu trúc.
-- Nội dung sửa được ở `noi-dung/*.json`, qua trang quản trị `/admin` (Sveltia CMS).
+- Web đặt lịch dịch vụ ô tô: HTML/CSS/JS thuần. Xem README.md để biết cấu trúc.
+- Nội dung ở `noi-dung/`, chia nhỏ: trang/, dich-vu/, xuong/ (mỗi xưởng 1 file), goi/ (mỗi gói 1 file),
+  khu-vuc.json, nhom-goi.json, cai-dat.json. Thứ tự xưởng/gói theo ô `thuTu`.
+  `scripts/gop-noi-dung.js` gộp thành `noi-dung/tat-ca.json` (gitignore) cho web đọc; Vercel chạy nó qua
+  buildCommand trong vercel.json. Chạy thử ở máy: chạy script này trước.
+- Sửa nội dung qua trang quản trị `/admin` (Sveltia CMS, admin/config.yml): menu 5 mục, Gói và Xưởng dạng bảng
+  có Lọc/Nhóm/Sắp xếp, tắt khung xem trước. Người dùng muốn trang quản trị gọn, dễ nhìn.
   Đăng nhập `/admin` bằng tên + mật khẩu: `api/` (hàm Vercel) giữ GITHUB_TOKEN, tài khoản trong biến
   ADMIN_TAI_KHOAN trên Vercel.
 - Cài được thành app (PWA): manifest.webmanifest, sw.js (lấy mạng trước, mất mạng mới dùng bản lưu), js/cai-app.js.

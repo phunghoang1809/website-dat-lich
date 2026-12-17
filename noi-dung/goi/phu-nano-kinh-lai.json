@@ -1,0 +1,15 @@
+{
+  "thuTu": 18,
+  "nhom": "lam-dep",
+  "ten": "Phủ Nano kính lái",
+  "dvt": "Lần",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGTA_TBS-7.3",
+      "gia": 405000,
+      "gio": 0.5
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "thuTu": 58,
+  "nhom": "phu-kien",
+  "ten": "Camera hành trình CAP DASHCAM 01",
+  "dvt": "Bộ",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGT_E7.1",
+      "gia": 1575000,
+      "gio": 0.5
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "thuTu": 19,
+  "ten": "Vĩnh Phúc",
+  "diaChi": "Đ. Nguyễn Tất Thành, P. Vĩnh Phúc, Phú Thọ",
+  "chiNhanh": "Tây Bắc Bộ",
+  "hotline": "0325 932 111",
+  "soCuuHo": "0325 932 111",
+  "banDo": "https://maps.app.goo.gl/tmefTKcjL84GdZDk9",
+  "gioLamViec": "T2 đến T6: 8h00-12h00, 13h30-17h30\nT7: 8h00-12h00",
+  "khungGioThuong": [
+    "08:00-12:00",
+    "13:30-17:30"
+  ],
+  "khungGioThuBay": [
+    "08:00-12:00"
+  ]
+}

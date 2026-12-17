@@ -1,0 +1,27 @@
+{
+  "thuTu": 49,
+  "nhom": "phu-kien",
+  "ten": "Phim cách nhiệt Avery Dennison",
+  "dvt": "Bộ",
+  "het": false,
+  "loai": [
+    {
+      "ten": "5 chỗ",
+      "ma": "DVGT_E3.1",
+      "gia": 6372000,
+      "gio": 0
+    },
+    {
+      "ten": "7 chỗ",
+      "ma": "DVGT_E3.2",
+      "gia": 7875000,
+      "gio": 0
+    },
+    {
+      "ten": "Fullsize",
+      "ma": "DVGT_E3.3",
+      "gia": 8550000,
+      "gio": 0
+    }
+  ]
+}

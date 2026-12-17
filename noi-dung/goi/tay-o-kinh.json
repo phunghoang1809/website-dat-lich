@@ -1,0 +1,21 @@
+{
+  "thuTu": 17,
+  "nhom": "lam-dep",
+  "ten": "Tẩy ố kính",
+  "dvt": "Lần",
+  "het": false,
+  "loai": [
+    {
+      "ten": "5 chỗ",
+      "ma": "DVGTA_TBS-7.1",
+      "gia": 468000,
+      "gio": 1.17
+    },
+    {
+      "ten": "7 chỗ",
+      "ma": "DVGTA_TBS-7.2",
+      "gia": 576000,
+      "gio": 1.5
+    }
+  ]
+}

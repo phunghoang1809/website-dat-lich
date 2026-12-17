@@ -1,0 +1,21 @@
+{
+  "thuTu": 23,
+  "nhom": "lam-dep",
+  "ten": "Phủ gầm xe Tiêu chuẩn",
+  "dvt": "Lần",
+  "het": false,
+  "loai": [
+    {
+      "ten": "5 chỗ",
+      "ma": "DVGTA_TBS-12.1",
+      "gia": 2100000,
+      "gio": 4.0
+    },
+    {
+      "ten": "7 chỗ",
+      "ma": "DVGTA_TBS-12.3",
+      "gia": 2450000,
+      "gio": 4.5
+    }
+  ]
+}

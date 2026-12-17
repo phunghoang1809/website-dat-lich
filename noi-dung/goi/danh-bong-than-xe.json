@@ -1,0 +1,21 @@
+{
+  "thuTu": 20,
+  "nhom": "lam-dep",
+  "ten": "Đánh bóng thân xe",
+  "dvt": "Lần",
+  "het": false,
+  "loai": [
+    {
+      "ten": "5 chỗ",
+      "ma": "DVGTA_TBS-9.1",
+      "gia": 1215000,
+      "gio": 3.0
+    },
+    {
+      "ten": "7 chỗ",
+      "ma": "DVGTA_TBS-9.2",
+      "gia": 1620000,
+      "gio": 4.0
+    }
+  ]
+}

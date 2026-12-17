@@ -1,4 +1,5 @@
 {
+  "buildCommand": "node scripts/gop-noi-dung.js",
   "trailingSlash": false,
   "rewrites": [
     {

@@ -1,0 +1,15 @@
+{
+  "thuTu": 31,
+  "nhom": "lam-dep",
+  "ten": "SKATO-SET (phủ kính SKATO360 - bao gồm 1 kính lái + 2 kính 2 bên phía trước)",
+  "dvt": "Lần",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGT_A30.2",
+      "gia": 1360000,
+      "gio": 1.0
+    }
+  ]
+}

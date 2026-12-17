@@ -1,0 +1,17 @@
+{
+  "thuTu": 1,
+  "ten": "Thái Nguyên",
+  "diaChi": "Tổ 2, Đường Cách Mạng Tháng Tám, P. Gia Sàng, Thái Nguyên",
+  "chiNhanh": "Đông Bắc Bộ",
+  "hotline": "0961 283 123",
+  "soCuuHo": "0961 283 123",
+  "banDo": "https://maps.app.goo.gl/PRcdCcg3W7fJsEaV9",
+  "gioLamViec": "T2 đến T6: 8h00-12h00, 13h30-17h30\nT7: 8h00-12h00",
+  "khungGioThuong": [
+    "08:00-12:00",
+    "13:30-17:30"
+  ],
+  "khungGioThuBay": [
+    "08:00-12:00"
+  ]
+}

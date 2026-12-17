@@ -1,0 +1,79 @@
+{
+  "thuTu": 2,
+  "nhom": "combo",
+  "ten": "Combo chăm xe toàn diện",
+  "gom": [
+    "Hút bụi vệ sinh nội thất cơ bản + dưỡng nội thất",
+    "Tẩy ố kính",
+    "Xông khử mùi nội thất",
+    "Phủ Nano kính lái",
+    "Vệ sinh các chi tiết bên ngoài: lốp, mâm, ron, nẹp,...",
+    "Đánh bóng thân xe"
+  ],
+  "dvt": "Gói",
+  "het": false,
+  "chiTiet": [
+    {
+      "ten": "Hút bụi vệ sinh nội thất cơ bản + dưỡng nội thất",
+      "loiIch": [
+        "Giúp làm giảm và hạn chế sự phát triển của nấm mốc, vi khuẩn, mùi hôi. Lấy lại môi trường trong lành cho không gian nội thất.",
+        "Tạo cảm giác dễ chịu và an toàn cho người sử dụng xe.",
+        "Duy trì tính thẩm mỹ và giá trị xe sau thời gian sử dụng."
+      ]
+    },
+    {
+      "ten": "Tẩy ố kính",
+      "loiIch": [
+        "Cải thiện tầm nhìn",
+        "Bảo vệ bề mặt kính"
+      ]
+    },
+    {
+      "ten": "Xông khử mùi nội thất",
+      "loiIch": [
+        "Cảm thiện bộ lọc không khí điều hòa",
+        "Loại bỏ mùi khó chịu trên xe."
+      ]
+    },
+    {
+      "ten": "Phủ Nano kính lái",
+      "loiIch": [
+        "Tạo màng chống bám nước trên bề mặt kính, tạo cảm giác dễ chịu và tầm nhìn an toàn khi đi trời mưa"
+      ]
+    },
+    {
+      "ten": "Vệ sinh các chi tiết bên ngoài: lốp, mâm, ron, nẹp,...",
+      "loiIch": [
+        "Lốp: Tăng độ bám đường.",
+        "Mâm: Tẩy sạch bụi phanh.",
+        "Ron cao su: Giữ độ đàn hồi ngăn cao su.",
+        "Nẹp: Làm sạch cặn bẩn."
+      ]
+    },
+    {
+      "ten": "Đánh bóng thân xe",
+      "loiIch": [
+        "Khôi phục độ bóng sáng thân xe.",
+        "Bảo vệ và duy trì giá trị xe: Hạn chế tình trạng xuống cấp lan rộng của lớp sơn, giúp xe giữ giá trị tốt hơn.",
+        "Xóa vết xước và khuyết tật: Loại bỏ các vết trầy xước nhẹ, vết xước xoáy (vết lông mèo) và các lỗi bề mặt trên lớp sơn bóng."
+      ]
+    }
+  ],
+  "loai": [
+    {
+      "ten": "5 chỗ",
+      "ma": "DVGTD_COMBO_B",
+      "gia": 1790000,
+      "giaLe": 3210000,
+      "gio": 6.33
+    },
+    {
+      "ten": "7 chỗ",
+      "ma": "DVGTD_COMBO_B.7",
+      "gia": 2150000,
+      "giaLe": 4050000,
+      "gio": 6.33
+    }
+  ],
+  "noiBat": true
+}

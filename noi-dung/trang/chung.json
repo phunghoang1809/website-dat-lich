@@ -1,0 +1,21 @@
+{
+  "menu": {
+    "trangChu": "Trang chủ",
+    "dichVu": "Dịch vụ",
+    "goiDichVu": "Gói chăm xe",
+    "heThongXuong": "Hệ thống xưởng",
+    "cuuHo": "Cứu hộ 24/7",
+    "datLich": "Đặt lịch"
+  },
+  "menuDuoi": {
+    "trangChu": "Trang chủ",
+    "dichVu": "Dịch vụ",
+    "goiDichVu": "Gói",
+    "heThongXuong": "Xưởng",
+    "datLich": "Đặt lịch"
+  },
+  "chanTrang": {
+    "khauHieu": "HỆ THỐNG XƯỞNG DỊCH VỤ Ô TÔ TOÀN QUỐC",
+    "nhanTongDai": "Tổng đài và cứu hộ 24/7"
+  }
+}

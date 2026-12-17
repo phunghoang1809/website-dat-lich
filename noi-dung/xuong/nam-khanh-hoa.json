@@ -1,0 +1,18 @@
+{
+  "thuTu": 33,
+  "ten": "Nam Khánh Hòa",
+  "diaChi": "QL 1A Thôn Long Bình 2, Xã Phước Dinh, Khánh Hoà",
+  "chiNhanh": "Đà Nẵng",
+  "hotline": "0971 239 960",
+  "soCuuHo": "0971 239 960",
+  "banDo": "https://maps.app.goo.gl/usj8twgLg3yhd15d8",
+  "gioLamViec": "T2 đến T7: 7h30-11h30, 13h30-17h00",
+  "khungGioThuong": [
+    "07:30-11:30",
+    "13:30-17:00"
+  ],
+  "khungGioThuBay": [
+    "07:30-11:30",
+    "13:30-17:00"
+  ]
+}

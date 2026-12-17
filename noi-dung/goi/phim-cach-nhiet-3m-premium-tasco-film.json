@@ -1,0 +1,21 @@
+{
+  "thuTu": 86,
+  "nhom": "phu-kien",
+  "ten": "Phim cách nhiệt 3M – PREMIUM (Tasco Film)",
+  "dvt": "Bộ",
+  "het": false,
+  "loai": [
+    {
+      "ten": "5 chỗ",
+      "ma": "DVGT_E19.3",
+      "gia": 11600000,
+      "gio": 0
+    },
+    {
+      "ten": "7 chỗ",
+      "ma": "DVGT_E19.4",
+      "gia": 13400000,
+      "gio": 0
+    }
+  ]
+}

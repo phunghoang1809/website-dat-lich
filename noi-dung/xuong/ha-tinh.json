@@ -1,0 +1,18 @@
+{
+  "thuTu": 30,
+  "ten": "Hà Tĩnh",
+  "diaChi": "808 Hà Huy Tập, Xã Cẩm Bình, Hà Tĩnh",
+  "chiNhanh": "Nghệ An",
+  "hotline": "0945 657 286",
+  "soCuuHo": "0945 657 286",
+  "banDo": "https://maps.app.goo.gl/gemExEGgqgba3NuF6",
+  "gioLamViec": "T2 đến T7: 7h30-11h30, 13h00-17h00",
+  "khungGioThuong": [
+    "07:30-11:30",
+    "13:00-17:00"
+  ],
+  "khungGioThuBay": [
+    "07:30-11:30",
+    "13:00-17:00"
+  ]
+}

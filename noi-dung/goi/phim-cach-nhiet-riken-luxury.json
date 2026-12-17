@@ -1,0 +1,27 @@
+{
+  "thuTu": 45,
+  "nhom": "phu-kien",
+  "ten": "Phim cách nhiệt Riken – LUXURY",
+  "dvt": "Bộ",
+  "het": false,
+  "loai": [
+    {
+      "ten": "5 chỗ",
+      "ma": "DVGT_E2.1",
+      "gia": 13500000,
+      "gio": 0
+    },
+    {
+      "ten": "7 chỗ",
+      "ma": "DVGT_E2.2",
+      "gia": 15750000,
+      "gio": 0
+    },
+    {
+      "ten": "Fullsize",
+      "ma": "DVGT_E2.3",
+      "gia": 16200000,
+      "gio": 0
+    }
+  ]
+}

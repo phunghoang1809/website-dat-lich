@@ -1,0 +1,17 @@
+{
+  "thuTu": 12,
+  "ten": "Giải Phóng",
+  "diaChi": "807 Đường Giải Phóng, P. Hoàng Mai, Hà Nội",
+  "chiNhanh": "Hà Nội",
+  "hotline": "0964 120 893",
+  "soCuuHo": "0964 120 893",
+  "banDo": "https://maps.app.goo.gl/4zvEvg13eisj9xTG6?g_st=afm",
+  "gioLamViec": "T2 đến T6: 8h00-12h00, 13h30-17h30\nT7: 8h00-12h00",
+  "khungGioThuong": [
+    "08:00-12:00",
+    "13:30-17:30"
+  ],
+  "khungGioThuBay": [
+    "08:00-12:00"
+  ]
+}

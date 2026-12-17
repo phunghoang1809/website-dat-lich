@@ -1,0 +1,17 @@
+{
+  "thuTu": 23,
+  "ten": "Phú Thọ",
+  "diaChi": "Khu 3 Đường Nguyễn Tất Thành, P. Vân Phú, Phú Thọ",
+  "chiNhanh": "Tây Bắc Bộ",
+  "hotline": "0985 357 164",
+  "soCuuHo": "0985 357 164",
+  "banDo": "https://maps.app.goo.gl/icMM41K8NtFT5otH7",
+  "gioLamViec": "T2 đến T6: 8h00-12h00, 13h30-17h30\nT7: 8h00-12h00",
+  "khungGioThuong": [
+    "08:00-12:00",
+    "13:30-17:30"
+  ],
+  "khungGioThuBay": [
+    "08:00-12:00"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "nhom": [
+    {
+      "ma": "combo",
+      "ten": "Combo chăm xe",
+      "moTa": "6 combo gộp nhiều dịch vụ, rẻ hơn mua lẻ từng món."
+    },
+    {
+      "ma": "rua-xe",
+      "ten": "Gói rửa xe",
+      "moTa": "5, 10 hoặc 20 lượt rửa, kèm kiểm tra xe miễn phí."
+    },
+    {
+      "ma": "lam-dep",
+      "ten": "Làm đẹp xe",
+      "moTa": "Vệ sinh nội thất, đánh bóng, phủ gầm, phủ kính."
+    },
+    {
+      "ma": "bao-duong",
+      "ten": "Bảo dưỡng phòng ngừa",
+      "moTa": "Vệ sinh giàn lạnh, buồng đốt, kim phun, đường nhớt."
+    },
+    {
+      "ma": "phu-kien",
+      "ten": "Phụ kiện",
+      "moTa": "Phim cách nhiệt, dán PPF, camera hành trình, thảm sàn."
+    },
+    {
+      "ma": "hanh-trinh",
+      "ten": "Bảo vệ hành trình",
+      "moTa": "Gói GOFA và gói cứu hộ nâng cao."
+    }
+  ]
+}

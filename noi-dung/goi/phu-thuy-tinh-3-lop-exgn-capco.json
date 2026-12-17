@@ -1,0 +1,15 @@
+{
+  "thuTu": 30,
+  "nhom": "lam-dep",
+  "ten": "Phủ thủy tinh 3 lớp EXGN (CAPCO)",
+  "dvt": "Lần",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGT_A30.1",
+      "gia": 24000000,
+      "gio": 3.0
+    }
+  ]
+}

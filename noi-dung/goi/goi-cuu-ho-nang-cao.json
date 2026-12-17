@@ -1,0 +1,15 @@
+{
+  "thuTu": 90,
+  "nhom": "hanh-trinh",
+  "ten": "Gói cứu hộ nâng cao",
+  "dvt": "Gói",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGT_F2",
+      "gia": 299000,
+      "gio": 0
+    }
+  ]
+}

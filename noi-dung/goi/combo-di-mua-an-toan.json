@@ -1,0 +1,49 @@
+{
+  "thuTu": 6,
+  "nhom": "combo",
+  "ten": "Combo đi mưa an toàn",
+  "gom": [
+    "Tẩy ố kính",
+    "Phủ Nano kính lái",
+    "Châm nước rửa kính"
+  ],
+  "dvt": "Gói",
+  "het": false,
+  "chiTiet": [
+    {
+      "ten": "Tẩy ố kính",
+      "loiIch": [
+        "Cải thiện tầm nhìn",
+        "Bảo vệ bề mặt kính"
+      ]
+    },
+    {
+      "ten": "Phủ Nano kính lái",
+      "loiIch": [
+        "Tạo màng chống bám nước trên bề mặt kính, tạo cảm giác dễ chịu và tầm nhìn an toàn khi đi trời mưa"
+      ]
+    },
+    {
+      "ten": "Châm nước rửa kính",
+      "loiIch": [
+        "Làm sạch bề mặt kính chắn gió và kính chiếu hậu, đảm bảo tầm nhìn rõ ràng và an toàn khi lái xe."
+      ]
+    }
+  ],
+  "loai": [
+    {
+      "ten": "5 chỗ",
+      "ma": "DVGTD_COMBO_F",
+      "gia": 790000,
+      "giaLe": 1078000,
+      "gio": 1.67
+    },
+    {
+      "ten": "7 chỗ",
+      "ma": "DVGTD_COMBO_F.7",
+      "gia": 950000,
+      "giaLe": 1303000,
+      "gio": 1.67
+    }
+  ]
+}

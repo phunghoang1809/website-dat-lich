@@ -1,0 +1,24 @@
+{
+  "thuTu": 7,
+  "nhom": "rua-xe",
+  "ten": "Gói rửa xe 5 lượt",
+  "gom": [
+    "5 lượt rửa xe",
+    "1 kiểm tra xe miễn phí"
+  ],
+  "dvt": "Gói",
+  "het": false,
+  "loiIch": [
+    "Tiết kiệm chi phí; vệ sinh - chăm sóc toàn diện giúp xe luôn sạch đẹp, thông thoáng.",
+    "Phát hiện, kiểm soát rủi ro giúp khách hàng an tâm khi lái xe.",
+    "Tái tạo và làm tươi mới không khí, loại bỏ mùi khó chịu trong xe."
+  ],
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGTC_GOIRUAXE_A",
+      "gia": 240000,
+      "gio": 0
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "thuTu": 54,
+  "ten": "Bình Phước",
+  "diaChi": "522 Phú Riềng Đỏ, Khu Phố Tân Trà, P. Bình Phước, Đồng Nai",
+  "chiNhanh": "Hồ Chí Minh",
+  "hotline": "0961 099 552",
+  "soCuuHo": "0941 437 067",
+  "banDo": "https://maps.app.goo.gl/xtcQbqWcQmp6ZBTD7",
+  "gioLamViec": "T2 đến T7: 8h00-12h00, 13h00-17h00",
+  "khungGioThuong": [
+    "08:00-12:00",
+    "13:00-17:00"
+  ],
+  "khungGioThuBay": [
+    "08:00-12:00",
+    "13:00-17:00"
+  ]
+}

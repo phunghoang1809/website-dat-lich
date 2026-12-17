@@ -1,0 +1,17 @@
+{
+  "thuTu": 10,
+  "ten": "Thái Bình",
+  "diaChi": "Vòng Xuyến Đại Lộ Kỳ Đồng, P. Trần Hưng Đạo, Hưng Yên",
+  "chiNhanh": "Đông Bắc Bộ",
+  "hotline": "0916 548 586",
+  "soCuuHo": "0916 548 586",
+  "banDo": "https://maps.app.goo.gl/f5Qx5ZL9sxs5ewmw8",
+  "gioLamViec": "T2 đến T6: 8h00-12h00, 13h30-17h30\nT7: 8h00-12h00",
+  "khungGioThuong": [
+    "08:00-12:00",
+    "13:30-17:30"
+  ],
+  "khungGioThuBay": [
+    "08:00-12:00"
+  ]
+}

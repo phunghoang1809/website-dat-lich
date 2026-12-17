@@ -1,0 +1,60 @@
+{
+  "thuTu": 3,
+  "nhom": "combo",
+  "ten": "Combo chăm xe bền bỉ",
+  "gom": [
+    "Vệ sinh khoang động cơ",
+    "Dịch vụ làm sạch vệ sinh giàn lạnh, dung tích 220CC (330 gr)",
+    "Dịch vụ vệ sinh buồng đốt động cơ",
+    "Dịch vụ vệ sinh đường nhớt làm sạch động cơ"
+  ],
+  "dvt": "Gói",
+  "het": false,
+  "chiTiet": [
+    {
+      "ten": "Vệ sinh khoang động cơ",
+      "loiIch": [
+        "Làm sạch bụi bẩn lâu ngày",
+        "Hạn chế lão hóa ron, cao su, đường ống",
+        "Tạo sự thông thoáng cho động cơ giải nhiệt tốt"
+      ]
+    },
+    {
+      "ten": "Dịch vụ làm sạch vệ sinh giàn lạnh, dung tích 220CC (330 gr)",
+      "loiIch": [
+        "Làm sạch bụi bẩn lâu ngày bám vào giàn lạnh và hệ thống đường ống điều hòa."
+      ]
+    },
+    {
+      "ten": "Dịch vụ vệ sinh buồng đốt động cơ",
+      "loiIch": [
+        "Tiết kiệm nhiên liệu: Giúp nhiên liệu cháy triệt để hơn, giảm lượng xăng hoặc dầu tiêu hao từ 2% - 5%.",
+        "Cải thiện hiệu suất.",
+        "Kéo dài tuổi thọ động cơ."
+      ]
+    },
+    {
+      "ten": "Dịch vụ vệ sinh đường nhớt làm sạch động cơ",
+      "loiIch": [
+        "Giúp loại bỏ bùn dầu, cặn carbon và mạt kim loại tích tụ lâu ngày trong hệ thống bôi trơn để bảo vệ chi tiết máy."
+      ]
+    }
+  ],
+  "loai": [
+    {
+      "ten": "5 chỗ",
+      "ma": "DVGTD_COMBO_C",
+      "gia": 3790000,
+      "giaLe": 4696000,
+      "gio": 3.25
+    },
+    {
+      "ten": "7 chỗ",
+      "ma": "DVGTD_COMBO_C.7",
+      "gia": 4550000,
+      "giaLe": 5640000,
+      "gio": 3.25
+    }
+  ],
+  "noiBat": true
+}

@@ -1,0 +1,27 @@
+{
+  "thuTu": 47,
+  "nhom": "phu-kien",
+  "ten": "Phim cách nhiệt Riken – OPTIMIZED",
+  "dvt": "Bộ",
+  "het": false,
+  "loai": [
+    {
+      "ten": "5 chỗ",
+      "ma": "DVGT_E2.7",
+      "gia": 9000000,
+      "gio": 0
+    },
+    {
+      "ten": "7 chỗ",
+      "ma": "DVGT_E2.8",
+      "gia": 10350000,
+      "gio": 0
+    },
+    {
+      "ten": "Fullsize",
+      "ma": "DVGT_E2.9",
+      "gia": 10800000,
+      "gio": 0
+    }
+  ]
+}

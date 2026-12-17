@@ -1,0 +1,15 @@
+{
+  "thuTu": 89,
+  "nhom": "hanh-trinh",
+  "ten": "GOFA gói 1 năm (tặng 06 tháng)",
+  "dvt": "Gói",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGT_F1",
+      "gia": 315000,
+      "gio": 0
+    }
+  ]
+}

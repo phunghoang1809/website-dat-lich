@@ -1,0 +1,15 @@
+{
+  "thuTu": 10,
+  "nhom": "lam-dep",
+  "ten": "Vệ sinh khoang động cơ",
+  "dvt": "Lần",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGTA_TBS-1",
+      "gia": 360000,
+      "gio": 0.75
+    }
+  ]
+}

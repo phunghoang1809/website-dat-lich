@@ -1,0 +1,17 @@
+{
+  "thuTu": 2,
+  "ten": "Hải Phòng",
+  "diaChi": "Số 1 Lô 15A Lê Hồng Phong, P. Hải An, Hải Phòng",
+  "chiNhanh": "Đông Bắc Bộ",
+  "hotline": "0985 480 283",
+  "soCuuHo": "0985 480 283",
+  "banDo": "https://maps.app.goo.gl/9Kom8revWj2RV9W16",
+  "gioLamViec": "T2 đến T6: 8h00-12h00, 13h30-17h30\nT7: 8h00-12h00",
+  "khungGioThuong": [
+    "08:00-12:00",
+    "13:30-17:30"
+  ],
+  "khungGioThuBay": [
+    "08:00-12:00"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "thuTu": 11,
+  "nhom": "lam-dep",
+  "ten": "Vệ sinh nội thất + khử mùi nhẹ",
+  "dvt": "Lần",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGTA_TBS-2.1",
+      "gia": 972000,
+      "gio": 2.0
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "thuTu": 46,
+  "nhom": "phu-kien",
+  "ten": "Phim cách nhiệt Riken – SPORT",
+  "dvt": "Bộ",
+  "het": false,
+  "loai": [
+    {
+      "ten": "5 chỗ",
+      "ma": "DVGT_E2.4",
+      "gia": 10350000,
+      "gio": 0
+    },
+    {
+      "ten": "7 chỗ",
+      "ma": "DVGT_E2.5",
+      "gia": 11700000,
+      "gio": 0
+    },
+    {
+      "ten": "Fullsize",
+      "ma": "DVGT_E2.6",
+      "gia": 12150000,
+      "gio": 0
+    }
+  ]
+}

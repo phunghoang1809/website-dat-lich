@@ -1,0 +1,15 @@
+{
+  "thuTu": 28,
+  "nhom": "lam-dep",
+  "ten": "Rửa xe cao cấp chi tiết",
+  "dvt": "Lần",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGTA_RXCC",
+      "gia": 200000,
+      "gio": 0.5
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "thuTu": 16,
+  "nhom": "lam-dep",
+  "ten": "Giặt nỉ sàn xe",
+  "dvt": "Lần",
+  "het": false,
+  "loai": [
+    {
+      "ten": "5 chỗ",
+      "ma": "DVGTA_TBS-6.1",
+      "gia": 1215000,
+      "gio": 4.0
+    },
+    {
+      "ten": "7 chỗ",
+      "ma": "DVGTA_TBS-6.2",
+      "gia": 1620000,
+      "gio": 4.0
+    }
+  ]
+}

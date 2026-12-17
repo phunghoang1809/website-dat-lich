@@ -1,0 +1,15 @@
+{
+  "thuTu": 34,
+  "nhom": "bao-duong",
+  "ten": "Dịch vụ vệ sinh buồng đốt động cơ >= 2.0 (6 xi-lanh) - VAS",
+  "dvt": "Lần",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGTB_VSBD-2.2",
+      "gia": 1242000,
+      "gio": 1.0
+    }
+  ]
+}

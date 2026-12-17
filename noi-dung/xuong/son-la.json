@@ -1,0 +1,17 @@
+{
+  "thuTu": 26,
+  "ten": "Sơn La",
+  "diaChi": "Tổ 1, Phường Tô Hiệu, Sơn La",
+  "chiNhanh": "Tây Bắc Bộ",
+  "hotline": "0988 075 450",
+  "soCuuHo": "0368 058 000",
+  "banDo": "https://maps.app.goo.gl/T6V9eG7cjdeNJwqJA",
+  "gioLamViec": "T2 đến T6: 8h00-12h00, 13h30-17h30\nT7: 8h00-12h00",
+  "khungGioThuong": [
+    "08:00-12:00",
+    "13:30-17:30"
+  ],
+  "khungGioThuBay": [
+    "08:00-12:00"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "thuTu": 9,
+  "ten": "Bắc Ninh",
+  "diaChi": "Số 15, Đường Tạ Quang Bửu, P. Kinh Bắc, Bắc Ninh",
+  "chiNhanh": "Đông Bắc Bộ",
+  "hotline": "0339 394 288",
+  "soCuuHo": "0339 394 288",
+  "banDo": "https://maps.app.goo.gl/j9Vt3tkJvZsaN2267",
+  "gioLamViec": "T2 đến T6: 8h00-12h00, 13h30-17h30\nT7: 8h00-12h00",
+  "khungGioThuong": [
+    "08:00-12:00",
+    "13:30-17:30"
+  ],
+  "khungGioThuBay": [
+    "08:00-12:00"
+  ]
+}

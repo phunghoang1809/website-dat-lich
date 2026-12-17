@@ -1,0 +1,15 @@
+{
+  "thuTu": 56,
+  "nhom": "phu-kien",
+  "ten": "Phủ Ceramic 3M",
+  "dvt": "Lần",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGT_E6.1",
+      "gia": 4500000,
+      "gio": 6.0
+    }
+  ]
+}

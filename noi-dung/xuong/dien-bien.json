@@ -1,0 +1,17 @@
+{
+  "thuTu": 25,
+  "ten": "Điện Biên",
+  "diaChi": "Đội 5 Khu đô thị Bomla, P. Mường Thanh, Điện Biên",
+  "chiNhanh": "Tây Bắc Bộ",
+  "hotline": "0868 167 779",
+  "soCuuHo": "0868 167 779",
+  "banDo": "https://maps.app.goo.gl/Z4mWHuMQ3kArUHtk9",
+  "gioLamViec": "T2 đến T6: 8h00-12h00, 13h30-17h30\nT7: 8h00-12h00",
+  "khungGioThuong": [
+    "08:00-12:00",
+    "13:30-17:30"
+  ],
+  "khungGioThuBay": [
+    "08:00-12:00"
+  ]
+}

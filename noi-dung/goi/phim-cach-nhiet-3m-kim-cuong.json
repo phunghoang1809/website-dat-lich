@@ -1,0 +1,21 @@
+{
+  "thuTu": 43,
+  "nhom": "phu-kien",
+  "ten": "Phim cách nhiệt 3M – Kim Cương",
+  "dvt": "Bộ",
+  "het": false,
+  "loai": [
+    {
+      "ten": "5 chỗ",
+      "ma": "DVGT_E1.7",
+      "gia": 9500000,
+      "gio": 0
+    },
+    {
+      "ten": "7 chỗ",
+      "ma": "DVGT_E1.8",
+      "gia": 10750000,
+      "gio": 0
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "thuTu": 84,
+  "nhom": "phu-kien",
+  "ten": "Tấm bảo vệ PIN EX2, EX5 EM-i",
+  "dvt": "Tấm",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGT_E18.1",
+      "gia": 4248000,
+      "gio": 1.0
+    }
+  ]
+}

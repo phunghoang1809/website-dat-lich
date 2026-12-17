@@ -1,0 +1,15 @@
+{
+  "thuTu": 27,
+  "nhom": "lam-dep",
+  "ten": "Đánh bóng kính",
+  "dvt": "Lần",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGTA_DBK",
+      "gia": 768000,
+      "gio": 1.0
+    }
+  ]
+}

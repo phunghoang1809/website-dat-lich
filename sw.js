@@ -2,7 +2,7 @@
 // Luôn lấy bản mới nhất từ mạng trước (nội dung sửa ở /admin hiện ngay),
 // chỉ dùng bản đã lưu trên máy khi không có mạng.
 // Thêm file mới cần có khi mất mạng: thêm vào LUU_SAN và tăng số phiên bản BO_NHO.
-const BO_NHO = "carpla-v1";
+const BO_NHO = "carpla-v2";
 const LUU_SAN = [
   "/",
   "/css/style.css",
@@ -10,11 +10,7 @@ const LUU_SAN = [
   "/js/app.js",
   "/js/tai-noi-dung.js",
   "/js/cai-app.js",
-  "/noi-dung/cai-dat.json",
-  "/noi-dung/trang.json",
-  "/noi-dung/dich-vu.json",
-  "/noi-dung/xuong.json",
-  "/noi-dung/goi.json",
+  "/noi-dung/tat-ca.json",
   "/img/logo.svg",
   "/img/logo-footer.svg",
   "/img/favicon.svg",

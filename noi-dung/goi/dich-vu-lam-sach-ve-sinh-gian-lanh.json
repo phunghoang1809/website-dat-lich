@@ -1,0 +1,15 @@
+{
+  "thuTu": 32,
+  "nhom": "bao-duong",
+  "ten": "Dịch vụ làm sạch vệ sinh giàn lạnh",
+  "dvt": "Lần",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGTB_VSDL-1",
+      "gia": 960000,
+      "gio": 0.5
+    }
+  ]
+}

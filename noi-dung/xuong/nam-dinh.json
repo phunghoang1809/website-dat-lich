@@ -1,0 +1,17 @@
+{
+  "thuTu": 4,
+  "ten": "Nam Định",
+  "diaChi": "Km6, Đại Lộ Thiên Trường, P. Mỹ Lộc, Ninh Bình",
+  "chiNhanh": "Đông Bắc Bộ",
+  "hotline": "0912 007 682",
+  "soCuuHo": "0912 007 682",
+  "banDo": "https://maps.app.goo.gl/aX6wkaArTng8432H6",
+  "gioLamViec": "T2 đến T6: 8h00-12h00, 13h30-17h30\nT7: 8h00-12h00",
+  "khungGioThuong": [
+    "08:00-12:00",
+    "13:30-17:30"
+  ],
+  "khungGioThuBay": [
+    "08:00-12:00"
+  ]
+}

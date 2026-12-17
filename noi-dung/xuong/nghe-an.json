@@ -1,0 +1,18 @@
+{
+  "thuTu": 29,
+  "ten": "Nghệ An",
+  "diaChi": "Đường 3/2, Khối 7, P. Vinh Phú, Nghệ An",
+  "chiNhanh": "Nghệ An",
+  "hotline": "0866 182 223",
+  "soCuuHo": "0866 182 223",
+  "banDo": "https://maps.app.goo.gl/sLWbyY4tuPG71aCi7",
+  "gioLamViec": "T2 đến T7: 7h30-11h30, 13h00-17h00",
+  "khungGioThuong": [
+    "07:30-11:30",
+    "13:00-17:00"
+  ],
+  "khungGioThuBay": [
+    "07:30-11:30",
+    "13:00-17:00"
+  ]
+}

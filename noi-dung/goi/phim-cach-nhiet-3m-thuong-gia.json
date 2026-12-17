@@ -1,0 +1,21 @@
+{
+  "thuTu": 44,
+  "nhom": "phu-kien",
+  "ten": "Phim cách nhiệt 3M – Thương gia",
+  "dvt": "Bộ",
+  "het": false,
+  "loai": [
+    {
+      "ten": "5 chỗ",
+      "ma": "DVGT_E1.9",
+      "gia": 12333334,
+      "gio": 0
+    },
+    {
+      "ten": "7 chỗ",
+      "ma": "DVGT_E1.10",
+      "gia": 14666666,
+      "gio": 0
+    }
+  ]
+}

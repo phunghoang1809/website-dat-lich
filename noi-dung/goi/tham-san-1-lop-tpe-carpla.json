@@ -1,0 +1,15 @@
+{
+  "thuTu": 70,
+  "nhom": "phu-kien",
+  "ten": "Thảm sàn 1 lớp TPE/Carpla",
+  "dvt": "Bộ",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGT_E12.2",
+      "gia": 1800000,
+      "gio": 0
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "thuTu": 34,
+  "ten": "Quảng Ngãi",
+  "diaChi": "01 Võ Nguyên Giáp, P. Trương Quang Trọng, Quảng Ngãi",
+  "chiNhanh": "Đà Nẵng",
+  "hotline": "0373 879 799",
+  "soCuuHo": "0373 879 799",
+  "banDo": "https://maps.app.goo.gl/USE1BS9mbLLpTDZ89",
+  "gioLamViec": "T2 đến T7: 7h30-11h30, 13h30-17h00",
+  "khungGioThuong": [
+    "07:30-11:30",
+    "13:30-17:00"
+  ],
+  "khungGioThuBay": [
+    "07:30-11:30",
+    "13:30-17:00"
+  ]
+}

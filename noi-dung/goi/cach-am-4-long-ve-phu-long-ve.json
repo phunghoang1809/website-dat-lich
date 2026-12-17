@@ -1,0 +1,21 @@
+{
+  "thuTu": 26,
+  "nhom": "lam-dep",
+  "ten": "Cách âm 4 lồng vè + phủ lồng vè",
+  "dvt": "Lần",
+  "het": false,
+  "loai": [
+    {
+      "ten": "5 chỗ",
+      "ma": "DVGTA_CALV_4",
+      "gia": 3776000,
+      "gio": 5.0
+    },
+    {
+      "ten": "7 chỗ",
+      "ma": "DVGTA_CALV_7",
+      "gia": 3776000,
+      "gio": 5.0
+    }
+  ]
+}

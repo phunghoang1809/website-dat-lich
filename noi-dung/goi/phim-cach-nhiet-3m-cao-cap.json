@@ -1,0 +1,21 @@
+{
+  "thuTu": 42,
+  "nhom": "phu-kien",
+  "ten": "Phim cách nhiệt 3M – Cao cấp",
+  "dvt": "Bộ",
+  "het": false,
+  "loai": [
+    {
+      "ten": "5 chỗ",
+      "ma": "DVGT_E1.5",
+      "gia": 8500000,
+      "gio": 0
+    },
+    {
+      "ten": "7 chỗ",
+      "ma": "DVGT_E1.6",
+      "gia": 9666667,
+      "gio": 0
+    }
+  ]
+}

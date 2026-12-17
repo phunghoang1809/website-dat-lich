@@ -1,0 +1,21 @@
+{
+  "thuTu": 25,
+  "nhom": "lam-dep",
+  "ten": "Phục hồi nhựa đen xe",
+  "dvt": "Lần",
+  "het": false,
+  "loai": [
+    {
+      "ten": "5 chỗ",
+      "ma": "DVGTA_PHND_4",
+      "gia": 448000,
+      "gio": 0.33
+    },
+    {
+      "ten": "7 chỗ",
+      "ma": "DVGTA_PHND_7",
+      "gia": 576000,
+      "gio": 0.33
+    }
+  ]
+}

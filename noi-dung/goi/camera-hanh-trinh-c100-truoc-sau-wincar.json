@@ -1,0 +1,15 @@
+{
+  "thuTu": 63,
+  "nhom": "phu-kien",
+  "ten": "Camera Hành Trình C100 trước sau (Wincar)",
+  "dvt": "Bộ",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGT_E10",
+      "gia": 2520000,
+      "gio": 0.75
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-TẠO LẠI noi-dung/goi.json TỪ FILE EXCEL "THÔNG TIN CÁC GÓI DỊCH VỤ GIA TĂNG"
+TẠO LẠI noi-dung/goi/ VÀ noi-dung/nhom-goi.json TỪ FILE EXCEL "THÔNG TIN CÁC GÓI DỊCH VỤ GIA TĂNG"
 
 Cách dùng (cần: pip install openpyxl):
     python3 scripts/tao-goi-dvgt.py "duong-dan/file.xlsx"
@@ -28,6 +28,18 @@ NHOM_DAU = [
     ("combo", "Combo chăm xe", "6 combo gộp nhiều dịch vụ, rẻ hơn mua lẻ từng món."),
     ("rua-xe", "Gói rửa xe", "5, 10 hoặc 20 lượt rửa, kèm kiểm tra xe miễn phí."),
 ]
+
+
+def ten_file_tu(ten, da_co):
+    """Tên file không dấu, ví dụ "Combo chăm xe tươi mới" → combo-cham-xe-tuoi-moi (trùng thì thêm -2)."""
+    import unicodedata
+    s = unicodedata.normalize("NFKD", ten.replace("đ", "d").replace("Đ", "D")).encode("ascii", "ignore").decode().lower()
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    x, i = s, 2
+    while x in da_co:
+        x, i = f"{s}-{i}", i + 1
+    da_co.add(x)
+    return x
 
 
 def goi_le(wb):
@@ -115,14 +127,25 @@ if __name__ == "__main__":
     wb = openpyxl.load_workbook(sys.argv[1], data_only=True)
     nhom = [dict(ma=m, ten=t, moTa=d) for m, t, d in NHOM_DAU + list(NHOM.values())]
     ds = goi_combo(wb) + goi_le(wb)
-    duong = GOC / "noi-dung" / "goi.json"
+    thu_muc = GOC / "noi-dung" / "goi"
+    thu_muc.mkdir(exist_ok=True)
     # Giữ lựa chọn "Gói nổi bật" (đặt ở /admin) theo tên gói
-    try:
-        noi_bat = {g["ten"] for g in json.loads(duong.read_text(encoding="utf-8"))["goi"] if g.get("noiBat")}
-    except (OSError, ValueError, KeyError):
-        noi_bat = set()
-    for g in ds:
+    noi_bat = set()
+    for f in thu_muc.glob("*.json"):
+        try:
+            g = json.loads(f.read_text(encoding="utf-8"))
+            if g.get("noiBat"):
+                noi_bat.add(g["ten"])
+        except (OSError, ValueError, KeyError):
+            pass
+        f.unlink()
+    da_co = set()
+    for i, g in enumerate(ds):
         if g["ten"] in noi_bat:
             g["noiBat"] = True
-    duong.write_text(json.dumps({"nhom": nhom, "goi": ds}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Đã tạo noi-dung/goi.json: {len(ds)} gói. Mở trang /admin hoặc web để kiểm tra lại.")
+        ten_file = ten_file_tu(g["ten"], da_co)
+        (thu_muc / f"{ten_file}.json").write_text(
+            json.dumps({"thuTu": i + 1, **g}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (GOC / "noi-dung" / "nhom-goi.json").write_text(
+        json.dumps({"nhom": nhom}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Đã tạo noi-dung/goi/ ({len(ds)} gói) và noi-dung/nhom-goi.json. Mở trang /admin hoặc web để kiểm tra lại.")

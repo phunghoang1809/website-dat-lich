@@ -1,0 +1,17 @@
+{
+  "thuTu": 3,
+  "ten": "Quảng Ninh",
+  "diaChi": "Ô Số 2, KĐT mới, Đầu Đường Tuần Châu, Quảng Ninh",
+  "chiNhanh": "Đông Bắc Bộ",
+  "hotline": "0936 661 414",
+  "soCuuHo": "0936 661 414",
+  "banDo": "https://maps.app.goo.gl/Uox5LGqN4jBdgER88",
+  "gioLamViec": "T2 đến T6: 8h00-12h00, 13h30-17h30\nT7: 8h00-12h00",
+  "khungGioThuong": [
+    "08:00-12:00",
+    "13:30-17:30"
+  ],
+  "khungGioThuBay": [
+    "08:00-12:00"
+  ]
+}

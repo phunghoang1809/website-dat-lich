@@ -1,0 +1,27 @@
+{
+  "thuTu": 50,
+  "nhom": "phu-kien",
+  "ten": "Phim cách nhiệt Konix",
+  "dvt": "Bộ",
+  "het": false,
+  "loai": [
+    {
+      "ten": "5 chỗ",
+      "ma": "DVGT_E4.1",
+      "gia": 4275000,
+      "gio": 0
+    },
+    {
+      "ten": "7 chỗ",
+      "ma": "DVGT_E4.2",
+      "gia": 4680000,
+      "gio": 0
+    },
+    {
+      "ten": "Fullsize",
+      "ma": "DVGT_E4.3",
+      "gia": 5040000,
+      "gio": 0
+    }
+  ]
+}

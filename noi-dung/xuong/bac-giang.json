@@ -1,0 +1,17 @@
+{
+  "thuTu": 5,
+  "ten": "Bắc Giang",
+  "diaChi": "Đường Nguyễn Trãi 2, TDP Giáp Sau, P. Bắc Giang, Bắc Ninh",
+  "chiNhanh": "Đông Bắc Bộ",
+  "hotline": "0936 840 942",
+  "soCuuHo": "0936 840 942",
+  "banDo": "https://maps.app.goo.gl/tJKUC63EAhFa6fqA6",
+  "gioLamViec": "T2 đến T6: 8h00-12h00, 13h30-17h30\nT7: 8h00-12h00",
+  "khungGioThuong": [
+    "08:00-12:00",
+    "13:30-17:30"
+  ],
+  "khungGioThuBay": [
+    "08:00-12:00"
+  ]
+}

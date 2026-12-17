@@ -1,0 +1,18 @@
+{
+  "thuTu": 41,
+  "ten": "Đắk Nông",
+  "diaChi": "1509 Nguyễn Tất Thành, P. Nam Gia Nghĩa, Lâm Đồng",
+  "chiNhanh": "Hồ Chí Minh",
+  "hotline": "0766 557 979",
+  "soCuuHo": "0766 557 979",
+  "banDo": "https://maps.app.goo.gl/ffjJAj4QSD5E9wsR7",
+  "gioLamViec": "T2 đến T7: 8h00-12h00, 13h00-17h00",
+  "khungGioThuong": [
+    "08:00-12:00",
+    "13:00-17:00"
+  ],
+  "khungGioThuBay": [
+    "08:00-12:00",
+    "13:00-17:00"
+  ]
+}

@@ -7,18 +7,22 @@ Không cần cài đặt hay build: mở `index.html` bằng trình duyệt là 
 ## Cấu trúc
 
 ```
-index.html      Khung 6 trang. Chữ trên trang lấy từ noi-dung/trang.json (thuộc tính data-nd)
+index.html      Khung 6 trang. Chữ trên trang lấy từ noi-dung/trang/ (thuộc tính data-nd)
 css/style.css   Giao diện. Màu và kích thước chung nằm ở phần :root đầu file
-noi-dung/       Nội dung sửa được ở trang quản trị /admin:
+noi-dung/       Nội dung sửa được ở trang quản trị /admin (nhiều file nhỏ, mỗi mục một file):
   cai-dat.json  Tổng đài, email, tiêu đề tab, số ngày đặt trước, link chân trang
-  trang.json    Chữ trên các trang: menu, tiêu đề, mô tả, nút, lưu ý
-  dich-vu.json  Dịch vụ, triệu chứng, loại sự cố
-  xuong.json    Khu vực và danh sách xưởng
-  goi.json      Gói dịch vụ gia tăng: combo, gói rửa xe, gói lẻ và giá
+  trang/        Chữ trên web, mỗi trang một file (chung.json = menu, thanh dưới, chân trang)
+  dich-vu/      dich-vu.json, trieu-chung.json, su-co.json
+  khu-vuc.json  Danh sách khu vực (chi nhánh)
+  nhom-goi.json Nhóm gói (combo, rửa xe, gói lẻ...)
+  xuong/        Mỗi xưởng một file
+  goi/          Mỗi gói dịch vụ gia tăng một file
+  tat-ca.json   KHÔNG sửa tay, không có trong repo: scripts/gop-noi-dung.js gộp các file trên thành
+                một file cho web đọc. Vercel tự chạy khi đưa lên (buildCommand trong vercel.json)
 admin/          Trang quản trị (Sveltia CMS): index.html (màn đăng nhập) và config.yml
 manifest.webmanifest, sw.js, js/cai-app.js  Cài web thành app trên điện thoại (xem mục "Cài thành app")
 api/            Mã chạy trên máy chủ Vercel: đăng nhập trang quản trị, chuyển yêu cầu tới GitHub
-js/tai-noi-dung.js  Đọc noi-dung/*.json, điền chữ vào trang rồi khởi động app
+js/tai-noi-dung.js  Đọc noi-dung/tat-ca.json, điền chữ vào trang rồi khởi động app
 js/config.js    Địa chỉ nhận yêu cầu (Google Apps Script) và chế độ chạy thử
 js/app.js       Logic: chuyển trang, tìm xưởng, giỏ gói, đặt lịch 4 bước, chọn giờ, gửi yêu cầu
 apps-script/    Mã Google Apps Script nhận yêu cầu, ghi vào Google Sheet
@@ -49,11 +53,12 @@ rồi thêm link `<a href="/ten-trang" data-trang="ten-trang">` vào menu.
 
 | Muốn sửa | Sửa ở đâu |
 |---|---|
-| Thêm/bớt xưởng, đổi hotline, địa chỉ, link bản đồ, giờ làm việc | /admin → "Hệ thống xưởng" (`noi-dung/xuong.json`) |
-| Mô tả dịch vụ, lời khuyên theo triệu chứng | /admin → "Dịch vụ" (`noi-dung/dich-vu.json`) |
+| Thêm/bớt xưởng, đổi hotline, địa chỉ, link bản đồ, giờ làm việc | /admin → "Xưởng" (`noi-dung/xuong/`) |
+| Mô tả dịch vụ, triệu chứng, loại sự cố, khu vực, nhóm gói | /admin → "Danh mục" (`noi-dung/dich-vu/`, `khu-vuc.json`, `nhom-goi.json`) |
 | Tổng đài, email, số ngày được đặt trước, độ dài mỗi khung giờ | /admin → "Cài đặt chung" (`noi-dung/cai-dat.json`) |
-| Giá, tên gói DVGT, combo, gói tạm hết hàng | /admin → "Gói dịch vụ (giá)" (`noi-dung/goi.json`), hoặc sửa file Excel rồi chạy `scripts/tao-goi-dvgt.py` |
-| Tiêu đề, câu chữ trên trang | /admin → "Chữ trên các trang" (`noi-dung/trang.json`) |
+| Giá, tên gói DVGT, combo, gói tạm hết hàng | /admin → "Gói dịch vụ" (`noi-dung/goi/`), hoặc sửa file Excel rồi chạy `scripts/tao-goi-dvgt.py` |
+| Tiêu đề, câu chữ trên trang, menu | /admin → "Chữ trên web" (`noi-dung/trang/`) |
+| Thứ tự xưởng, gói | Ô "Thứ tự" trong từng xưởng / gói: số nhỏ hiện trước |
 | Màu thương hiệu | `css/style.css`, `--xanh` và `--vang` |
 
 Chủ nhật luôn nghỉ. Với ngày hôm nay, chỉ hiện các giờ còn cách hiện tại hơn 60 phút.
@@ -62,12 +67,16 @@ Chủ nhật luôn nghỉ. Với ngày hôm nay, chỉ hiện các giờ còn c�
 
 Sửa chữ, link, xưởng, dịch vụ, gói ngay trên trình duyệt, không cần sửa mã.
 
+Menu bên trái có 5 mục: Cài đặt chung · Gói dịch vụ · Xưởng · Chữ trên web · Danh mục.
+Gói và Xưởng hiện dạng bảng, mỗi dòng một mục; nút **Lọc** (theo nhóm gói / khu vực, gói nổi bật, tạm hết hàng),
+**Nhóm** (gom theo nhóm / khu vực), **Sắp xếp**, và ô tìm kiếm. Bấm một dòng để sửa, form một cột, không có khung xem trước.
+
 Đăng nhập bằng **tên + mật khẩu**. Mã GitHub nằm trên máy chủ Vercel, người quản trị không cần tài khoản GitHub.
 
 Cài một lần:
 
 1. Vercel phải nối với repo GitHub này (Add New → Project → chọn repo, Framework "Other", Root Directory để trống,
-   không cần lệnh build). Mỗi lần lưu ở trang quản trị là một commit lên nhánh `main`, Vercel tự đưa lên web sau khoảng 1 phút.
+   lệnh build lấy từ `vercel.json`). Mỗi lần lưu ở trang quản trị là một commit lên nhánh `main`, Vercel tự đưa lên web sau khoảng 1 phút.
 2. Tạo mã GitHub cho máy chủ: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens
    → Generate new token. Repository access: chỉ chọn repo này. Permissions: "Contents: Read and write".
 3. Vercel → project → Settings → Environment Variables, thêm 2 biến (chọn cả Production và Preview), rồi Redeploy:
@@ -92,7 +101,7 @@ của trang quản trị tới GitHub (chỉ tới repo này) sau khi kiểm tra
 
 Màn hẹp (≤ 720px) có giao diện riêng, máy tính giữ nguyên:
 
-- Thanh điều hướng 5 mục dưới cùng (chữ sửa ở /admin → "Thanh dưới cùng"); đầu trang chỉ còn logo và Cứu hộ.
+- Thanh điều hướng 5 mục dưới cùng (chữ sửa ở /admin → Chữ trên web → "Menu và chân trang"); đầu trang chỉ còn logo và Cứu hộ.
 - Mọi danh sách hiện đủ (dịch vụ, gói, xưởng), không thu gọn.
 
 ## Cài thành app (PWA)
@@ -178,7 +187,7 @@ Thư mục `dist/` không được lưu vào git.
 
 ## Gói dịch vụ gia tăng (DVGT)
 
-- Dữ liệu ở `noi-dung/goi.json`, tạo từ file Excel "Thông tin các gói dịch vụ gia tăng":
+- Dữ liệu ở `noi-dung/goi/` (mỗi gói một file) và `noi-dung/nhom-goi.json`, tạo từ file Excel "Thông tin các gói dịch vụ gia tăng":
   sheet "Tổng hợp DM" (gói lẻ) và sheet "DVGT_Nhóm Combo" (combo, gói rửa xe).
 - Giá trên web là cột "Giá bán tối thiểu", chưa gồm VAT.
 - Gói nổi bật: bật ô "Gói nổi bật" ở /admin → Gói dịch vụ. Gói nổi bật lên đầu danh sách, có nhãn "★ Nổi bật".

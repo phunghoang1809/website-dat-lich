@@ -1,0 +1,18 @@
+{
+  "thuTu": 28,
+  "ten": "Thanh Hóa",
+  "diaChi": "Số 10 Đường Trịnh Kiểm, P. Đông Quang, Thanh Hóa",
+  "chiNhanh": "Nghệ An",
+  "hotline": "0946 682 628",
+  "soCuuHo": "0946 261 136",
+  "banDo": "https://maps.app.goo.gl/VP8EWoryn58CLomp6",
+  "gioLamViec": "T2 đến T7: 7h30-11h30, 13h00-17h00",
+  "khungGioThuong": [
+    "07:30-11:30",
+    "13:00-17:00"
+  ],
+  "khungGioThuBay": [
+    "07:30-11:30",
+    "13:00-17:00"
+  ]
+}

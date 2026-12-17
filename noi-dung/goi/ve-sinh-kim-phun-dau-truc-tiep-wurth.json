@@ -1,0 +1,15 @@
+{
+  "thuTu": 39,
+  "nhom": "bao-duong",
+  "ten": "Vệ Sinh Kim Phun Dầu Trực Tiếp - WURTH",
+  "dvt": "Lần",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGTB_VSKPD-3.1",
+      "gia": 1080000,
+      "gio": 1.0
+    }
+  ]
+}

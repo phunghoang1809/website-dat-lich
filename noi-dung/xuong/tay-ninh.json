@@ -1,0 +1,18 @@
+{
+  "thuTu": 48,
+  "ten": "Tây Ninh",
+  "diaChi": "Quốc Lộ 22B, Khu Phố Hiệp Hòa, P. Thanh Điền, Tây Ninh",
+  "chiNhanh": "Hồ Chí Minh",
+  "hotline": "0961 515 751",
+  "soCuuHo": "0961 515 751",
+  "banDo": "https://maps.app.goo.gl/DDzUkwwTsARye3Vt6",
+  "gioLamViec": "T2 đến T7: 8h00-12h00, 13h00-17h00",
+  "khungGioThuong": [
+    "08:00-12:00",
+    "13:00-17:00"
+  ],
+  "khungGioThuBay": [
+    "08:00-12:00",
+    "13:00-17:00"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "thuTu": 81,
+  "nhom": "phu-kien",
+  "ten": "Gập gương điện EX2",
+  "dvt": "Bộ",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGT_E16",
+      "gia": 4500000,
+      "gio": 2.33
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "thuTu": 37,
+  "nhom": "bao-duong",
+  "ten": "Dịch vụ Bắn trấu vệ sinh họng nạp hiệu suất cao động cơ dầu",
+  "dvt": "Lần",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGTB_BANTRAUDAU-6.2",
+      "gia": 4500000,
+      "gio": 8.0
+    }
+  ]
+}

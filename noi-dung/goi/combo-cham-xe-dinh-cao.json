@@ -1,0 +1,76 @@
+{
+  "thuTu": 4,
+  "nhom": "combo",
+  "ten": "Combo chăm xe đỉnh cao",
+  "gom": [
+    "Hút bụi vệ sinh nội thất cơ bản + dưỡng nội thất",
+    "Đánh bóng thân xe",
+    "Dịch vụ làm sạch vệ sinh giàn lạnh, dung tích 220CC (330 gr)",
+    "Dịch vụ vệ sinh buồng đốt động cơ",
+    "Dịch vụ vệ sinh đường nhớt làm sạch động cơ",
+    "Dịch vụ làm sạch kim phun xăng"
+  ],
+  "dvt": "Gói",
+  "het": false,
+  "chiTiet": [
+    {
+      "ten": "Hút bụi vệ sinh nội thất cơ bản + dưỡng nội thất",
+      "loiIch": [
+        "Giúp làm giảm và hạn chế sự phát triển của nấm mốc, vi khuẩn, mùi hôi. Lấy lại môi trường trong lành cho không gian nội thất.",
+        "Tạo cảm giác dễ chịu và an toàn cho người sử dụng xe.",
+        "Duy trì tính thẩm mỹ và giá trị xe sau thời gian sử dụng."
+      ]
+    },
+    {
+      "ten": "Đánh bóng thân xe",
+      "loiIch": [
+        "Khôi phục độ bóng sáng thân xe.",
+        "Bảo vệ và duy trì giá trị xe: Hạn chế tình trạng xuống cấp lan rộng của lớp sơn, giúp xe giữ giá trị tốt hơn.",
+        "Xóa vết xước và khuyết tật: Loại bỏ các vết trầy xước nhẹ, vết xước xoáy (vết lông mèo) và các lỗi bề mặt trên lớp sơn bóng."
+      ]
+    },
+    {
+      "ten": "Dịch vụ làm sạch vệ sinh giàn lạnh, dung tích 220CC (330 gr)",
+      "loiIch": [
+        "Làm sạch bụi bẩn lâu ngày bám vào giàn lạnh và hệ thống đường ống điều hòa."
+      ]
+    },
+    {
+      "ten": "Dịch vụ vệ sinh buồng đốt động cơ",
+      "loiIch": [
+        "Tiết kiệm nhiên liệu: Giúp nhiên liệu cháy triệt để hơn, giảm lượng xăng hoặc dầu tiêu hao từ 2% - 5%.",
+        "Cải thiện hiệu suất.",
+        "Kéo dài tuổi thọ động cơ."
+      ]
+    },
+    {
+      "ten": "Dịch vụ vệ sinh đường nhớt làm sạch động cơ",
+      "loiIch": [
+        "Giúp loại bỏ bùn dầu, cặn carbon và mạt kim loại tích tụ lâu ngày trong hệ thống bôi trơn để bảo vệ chi tiết máy."
+      ]
+    },
+    {
+      "ten": "Dịch vụ làm sạch kim phun xăng",
+      "loiIch": [
+        "Giúp xe vận hành êm ái, tiết kiệm nhiên liệu và kéo dài tuổi thọ động cơ"
+      ]
+    }
+  ],
+  "loai": [
+    {
+      "ten": "5 chỗ",
+      "ma": "DVGTD_COMBO_D",
+      "gia": 5790000,
+      "giaLe": 6826000,
+      "gio": 6.83
+    },
+    {
+      "ten": "7 chỗ",
+      "ma": "DVGTD_COMBO_D.7",
+      "gia": 6950000,
+      "giaLe": 8380000,
+      "gio": 6.83
+    }
+  ],
+  "noiBat": true
+}

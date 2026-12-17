@@ -1,0 +1,15 @@
+{
+  "thuTu": 79,
+  "nhom": "phu-kien",
+  "ten": "Ghế trẻ em GTX-01",
+  "dvt": "Bộ",
+  "het": false,
+  "loai": [
+    {
+      "ten": "",
+      "ma": "DVGT_E15.5",
+      "gia": 3420000,
+      "gio": 0
+    }
+  ]
+}

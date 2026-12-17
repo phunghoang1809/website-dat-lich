@@ -1,417 +1,747 @@
-# CẤU HÌNH TRANG QUẢN TRỊ (/admin)
-# Trang quản trị dùng Sveltia CMS: sửa các file trong thư mục noi-dung/ rồi lưu thẳng vào GitHub.
-# Mỗi lần bấm Lưu là một commit trên nhánh main, Vercel tự đưa bản mới lên web sau khoảng 1 phút.
+# CẤU HÌNH TRANG QUẢN TRỊ (/admin) — Sveltia CMS
+# Mỗi phần nội dung là một file nhỏ trong noi-dung/ (mỗi gói, mỗi xưởng một file).
+# Bấm Lưu là một commit lên nhánh main; Vercel chạy scripts/gop-noi-dung.js gộp tất cả thành
+# noi-dung/tat-ca.json cho website đọc, rồi đưa bản mới lên sau khoảng 1 phút.
+#
+# Đăng nhập bằng tên + mật khẩu ở admin/index.html; mọi yêu cầu tới GitHub đi qua /api/gh
+# (máy chủ Vercel gắn GITHUB_TOKEN). Xem README, mục "Trang quản trị".
 #
 # Thêm ô sửa mới: thêm field ở đây VÀ thêm chỗ dùng trên web (index.html có data-nd, hoặc js/).
 # Mọi khóa (name) trong file JSON phải có field tương ứng ở đây, nếu không sẽ bị xóa khi lưu.
 
 app_title: Quản trị Carpla Service
 logo_url: /img/favicon.svg
-
 backend:
   name: github
   repo: phunghoang1809/website-dat-lich
   branch: main
-  # Đăng nhập bằng tên + mật khẩu ở admin/index.html; mọi yêu cầu tới GitHub đi qua /api/gh
-  # (máy chủ Vercel gắn GITHUB_TOKEN). Xem README, mục "Trang quản trị".
-  auth_methods: [token]
+  auth_methods:
+  - token
   commit_messages:
-    create: "Quản trị ({{author-login}}): thêm {{slug}}"
-    update: "Quản trị ({{author-login}}): sửa {{slug}}"
-    delete: "Quản trị ({{author-login}}): xóa {{slug}}"
-    uploadMedia: "Quản trị ({{author-login}}): tải ảnh {{path}}"
-    deleteMedia: "Quản trị ({{author-login}}): xóa ảnh {{path}}"
-
+    create: 'Quản trị ({{author-login}}): thêm {{collection}} / {{slug}}'
+    update: 'Quản trị ({{author-login}}): sửa {{collection}} / {{slug}}'
+    delete: 'Quản trị ({{author-login}}): xóa {{collection}} / {{slug}}'
+    uploadMedia: 'Quản trị ({{author-login}}): tải ảnh {{path}}'
+    deleteMedia: 'Quản trị ({{author-login}}): xóa ảnh {{path}}'
+editor:
+  preview: false
+slug:
+  encoding: ascii
+  clean_accents: true
 media_folder: img
 public_folder: /img
+collections:
 
-singletons:
-  # ------------------------------------------------------------------
+- name: cai-dat
+  label: Cài đặt chung
+  icon: settings
+  description: Tổng đài, email, tiêu đề trên Google, số ngày được đặt trước, link chân trang
+  files:
   - name: cai-dat
     label: Cài đặt chung
-    icon: settings
     file: noi-dung/cai-dat.json
     fields:
-      - { name: tongDai, label: Tổng đài, hint: "Hiện ở chân trang, trang cứu hộ, thông báo lỗi. Ví dụ: 1900 99 88 65" }
-      - { name: email, label: Email hỗ trợ }
-      - { name: tieuDeTab, label: Tiêu đề trên tab trình duyệt }
-      - { name: moTaTab, label: Mô tả trang (Google hiển thị dưới tiêu đề), widget: text }
-      - name: soNgayDatTruoc
-        label: Khách được đặt trước tối đa bao nhiêu ngày
-        hint: Tính cả hôm nay
-        widget: number
-        value_type: int
-        min: 1
-        max: 60
-      - name: phutMoiLuot
-        label: Độ dài mỗi khung giờ đặt lịch (phút)
-        widget: number
-        value_type: int
-        min: 15
-        max: 240
-      - name: lienKetChanTrang
-        label: Liên kết ở chân trang
-        label_singular: liên kết
-        hint: "Ví dụ Facebook, Zalo, website chính. Đường dẫn phải bắt đầu bằng https://"
-        widget: list
-        required: false
-        summary: "{{fields.ten}}"
-        fields:
-          - { name: ten, label: Chữ hiển thị }
-          - name: url
-            label: Đường dẫn
-            pattern: ["^(https?://|mailto:|tel:|#|/[^/])", "Đường dẫn phải bắt đầu bằng https://, mailto:, tel:, # hoặc / (trang trong web, ví dụ /dat-lich)"]
+    - name: tongDai
+      label: Tổng đài
+      hint: 'Hiện ở chân trang, trang cứu hộ, thông báo lỗi. Ví dụ: 1900 99 88 65'
+    - name: email
+      label: Email hỗ trợ
+    - name: tieuDeTab
+      label: Tiêu đề trên tab trình duyệt
+    - name: moTaTab
+      label: Mô tả trang (Google hiển thị dưới tiêu đề)
+      widget: text
+    - name: soNgayDatTruoc
+      label: Khách được đặt trước tối đa bao nhiêu ngày
+      hint: Tính cả hôm nay
+      widget: number
+      value_type: int
+      min: 1
+      max: 60
+    - name: phutMoiLuot
+      label: Độ dài mỗi khung giờ đặt lịch (phút)
+      widget: number
+      value_type: int
+      min: 15
+      max: 240
+    - name: lienKetChanTrang
+      label: Liên kết ở chân trang
+      label_singular: liên kết
+      hint: Ví dụ Facebook, Zalo, website chính. Đường dẫn phải bắt đầu bằng https://
+      widget: list
+      required: false
+      summary: '{{fields.ten}}'
+      fields:
+      - name: ten
+        label: Chữ hiển thị
+      - name: url
+        label: Đường dẫn
+        pattern:
+        - ^(https?://|mailto:|tel:|#|/[^/])
+        - 'Đường dẫn phải bắt đầu bằng https://, mailto:, tel:, # hoặc / (trang trong web, ví dụ /dat-lich)'
 
-  # ------------------------------------------------------------------
-  - name: trang
-    label: Chữ trên các trang
-    icon: article
-    file: noi-dung/trang.json
+- divider: true
+
+- name: goi
+  label: Gói dịch vụ
+  label_singular: gói
+  icon: sell
+  description: Mỗi gói một dòng. Bấm vào gói để sửa tên, giá, nổi bật, hết hàng. Nút Lọc để xem theo nhóm.
+  folder: noi-dung/goi
+  format: json
+  extension: json
+  create: true
+  delete: true
+  identifier_field: ten
+  slug: '{{ten}}'
+  summary: '{{ten}}'
+  thumbnail: false
+  table_columns:
+  - field: ten
+    label: Tên gói
+  - field: nhom
+    label: Nhóm
+  - field: noiBat
+    label: Nổi bật
+  - field: het
+    label: Hết hàng
+  - field: thuTu
+    label: Thứ tự
+  sortable_fields:
     fields:
-      - name: menu
-        label: Thanh menu
-        widget: object
-        fields:
-          - { name: trangChu, label: Trang chủ }
-          - { name: dichVu, label: Dịch vụ }
-          - { name: goiDichVu, label: Gói dịch vụ }
-          - { name: heThongXuong, label: Hệ thống xưởng }
-          - { name: cuuHo, label: Nút Cứu hộ }
-          - { name: datLich, label: Nút Đặt lịch }
+    - thuTu
+    - ten
+    - nhom
+    default:
+      field: thuTu
+      direction: ascending
+  view_filters:
+    filters:
+    - name: combo
+      label: Combo chăm xe
+      field: nhom
+      pattern: ^combo$
+    - name: rua-xe
+      label: Gói rửa xe
+      field: nhom
+      pattern: ^rua-xe$
+    - name: lam-dep
+      label: Làm đẹp xe
+      field: nhom
+      pattern: ^lam-dep$
+    - name: bao-duong
+      label: Bảo dưỡng phòng ngừa
+      field: nhom
+      pattern: ^bao-duong$
+    - name: phu-kien
+      label: Phụ kiện
+      field: nhom
+      pattern: ^phu-kien$
+    - name: hanh-trinh
+      label: Bảo vệ hành trình
+      field: nhom
+      pattern: ^hanh-trinh$
+    - name: noi-bat
+      label: ★ Gói nổi bật
+      field: noiBat
+      pattern: true
+    - name: het-hang
+      label: Tạm hết hàng
+      field: het
+      pattern: true
+  view_groups:
+    groups:
+    - name: theo-nhom
+      label: Nhóm
+      field: nhom
+  fields:
+  - name: ten
+    label: Tên gói
+  - name: nhom
+    label: Nhóm
+    widget: select
+    options:
+    - label: Combo chăm xe
+      value: combo
+    - label: Gói rửa xe
+      value: rua-xe
+    - label: Làm đẹp xe
+      value: lam-dep
+    - label: Bảo dưỡng phòng ngừa
+      value: bao-duong
+    - label: Phụ kiện
+      value: phu-kien
+    - label: Bảo vệ hành trình
+      value: hanh-trinh
+  - name: loai
+    label: Loại xe và giá
+    label_singular: loại
+    hint: Gói chỉ có một giá thì để trống ô Loại xe.
+    widget: list
+    min: 1
+    summary: '{{fields.ten}} {{fields.gia}} đ'
+    fields:
+    - name: ten
+      label: Loại xe
+      required: false
+      hint: 'Ví dụ: 5 chỗ, 7 chỗ, Sedan'
+    - name: ma
+      label: Mã DMS
+    - name: gia
+      label: Giá bán (chưa VAT)
+      widget: number
+      value_type: int
+      min: 0
+    - name: giaLe
+      label: Giá mua lẻ để gạch đi (chỉ dùng cho combo)
+      hint: Để trống nếu không muốn hiện giá gạch và dòng Tiết kiệm
+      widget: number
+      value_type: int
+      min: 0
+      required: false
+    - name: gio
+      label: Thời gian làm (giờ)
+      hint: Ví dụ 0.5 là 30 phút. Để 0 thì không hiện.
+      widget: number
+      value_type: float
+      min: 0
+      step: 0.25
+      required: false
+  - name: noiBat
+    label: Gói nổi bật
+    widget: boolean
+    default: false
+    required: false
+    hint: Hiện đầu danh sách, có nhãn Nổi bật. Nên chọn khoảng 4 gói.
+  - name: het
+    label: Tạm hết hàng
+    widget: boolean
+    default: false
+  - name: dvt
+    label: Đơn vị tính
+    hint: 'Ví dụ: Lần, Bộ, Gói'
+  - name: gom
+    label: Các món trong gói (combo, gói rửa xe)
+    label_singular: món
+    widget: list
+    required: false
+    field:
+      name: mon
+      label: Món
+  - name: loiIch
+    label: Lợi ích chung của gói
+    label_singular: lợi ích
+    widget: list
+    required: false
+    field:
+      name: loiIch
+      label: Lợi ích
+      widget: text
+  - name: chiTiet
+    label: Lợi ích từng món (combo)
+    label_singular: món
+    widget: list
+    required: false
+    summary: '{{fields.ten}}'
+    fields:
+    - name: ten
+      label: Tên món
+    - name: loiIch
+      label: Lợi ích
+      label_singular: lợi ích
+      widget: list
+      required: false
+      field:
+        name: loiIch
+        label: Lợi ích
+        widget: text
+    collapsed: true
+  - name: thuTu
+    label: Thứ tự hiển thị
+    hint: Số nhỏ hiện trước. Để trống thì xếp cuối.
+    widget: number
+    value_type: int
+    min: 1
+    required: false
 
-      - name: menuDuoi
-        label: Thanh dưới cùng (điện thoại)
-        hint: Chữ ngắn dưới các biểu tượng, nên 1-2 từ
-        widget: object
-        fields:
-          - { name: trangChu, label: Trang chủ }
-          - { name: dichVu, label: Dịch vụ }
-          - { name: goiDichVu, label: Gói dịch vụ }
-          - { name: heThongXuong, label: Hệ thống xưởng }
-          - { name: datLich, label: Đặt lịch }
+- name: xuong
+  label: Xưởng
+  label_singular: xưởng
+  icon: garage
+  description: Mỗi xưởng một dòng. Nút Lọc để xem theo khu vực, hoặc gõ tên vào ô tìm kiếm.
+  folder: noi-dung/xuong
+  format: json
+  extension: json
+  create: true
+  delete: true
+  identifier_field: ten
+  slug: '{{ten}}'
+  summary: '{{ten}} ({{chiNhanh}})'
+  thumbnail: false
+  table_columns:
+  - field: ten
+    label: Tên xưởng
+  - field: chiNhanh
+    label: Khu vực
+  - field: hotline
+    label: Hotline
+  - field: thuTu
+    label: Thứ tự
+  sortable_fields:
+    fields:
+    - thuTu
+    - ten
+    - chiNhanh
+    default:
+      field: thuTu
+      direction: ascending
+  view_filters:
+    filters:
+    - name: kv0
+      label: Đông Bắc Bộ
+      field: chiNhanh
+      pattern: ^Đông Bắc Bộ$
+    - name: kv1
+      label: Hà Nội
+      field: chiNhanh
+      pattern: ^Hà Nội$
+    - name: kv2
+      label: Tây Bắc Bộ
+      field: chiNhanh
+      pattern: ^Tây Bắc Bộ$
+    - name: kv3
+      label: Nghệ An
+      field: chiNhanh
+      pattern: ^Nghệ An$
+    - name: kv4
+      label: Đà Nẵng
+      field: chiNhanh
+      pattern: ^Đà Nẵng$
+    - name: kv5
+      label: Hồ Chí Minh
+      field: chiNhanh
+      pattern: ^Hồ Chí Minh$
+    - name: kv6
+      label: Cần Thơ
+      field: chiNhanh
+      pattern: ^Cần Thơ$
+  view_groups:
+    groups:
+    - name: theo-khu-vuc
+      label: Khu vực
+      field: chiNhanh
+  fields:
+  - name: ten
+    label: Tên xưởng
+    hint: Web tự thêm "Carpla Service" phía trước
+  - name: chiNhanh
+    label: Khu vực
+    widget: select
+    options:
+    - Đông Bắc Bộ
+    - Hà Nội
+    - Tây Bắc Bộ
+    - Nghệ An
+    - Đà Nẵng
+    - Hồ Chí Minh
+    - Cần Thơ
+  - name: diaChi
+    label: Địa chỉ
+  - name: hotline
+    label: Hotline đặt lịch
+  - name: soCuuHo
+    label: Số gọi cứu hộ
+  - name: banDo
+    label: Link Google Maps
+    pattern:
+    - ^https://
+    - Link phải bắt đầu bằng https://
+  - name: gioLamViec
+    label: Giờ làm việc (chữ hiện cho khách)
+    widget: text
+  - name: khungGioThuong
+    label: Khung giờ nhận khách thứ 2 đến thứ 6
+    hint: Mỗi dòng một khung, dạng 08:00-12:00. Web chia thành các giờ cho khách chọn.
+    widget: list
+    field:
+      name: khung
+      label: Khung giờ
+      pattern:
+      - ^[0-2][0-9]:[0-5][0-9]-[0-2][0-9]:[0-5][0-9]$
+      - Dạng 08:00-12:00
+  - name: khungGioThuBay
+    label: Khung giờ nhận khách thứ 7
+    hint: Để trống nếu thứ 7 nghỉ. Chủ nhật luôn nghỉ.
+    widget: list
+    required: false
+    field:
+      name: khung
+      label: Khung giờ
+      pattern:
+      - ^[0-2][0-9]:[0-5][0-9]-[0-2][0-9]:[0-5][0-9]$
+      - Dạng 08:00-12:00
+  - name: thuTu
+    label: Thứ tự hiển thị
+    hint: Số nhỏ hiện trước. Để trống thì xếp cuối.
+    widget: number
+    value_type: int
+    min: 1
+    required: false
 
+- divider: true
+
+- name: trang
+  label: Chữ trên web
+  icon: article
+  description: Tiêu đề, mô tả, chữ trên nút của từng trang. Mỗi trang một mục.
+  files:
+  - name: chung
+    label: Menu và chân trang
+    file: noi-dung/trang/chung.json
+    fields:
+    - name: menu
+      label: Thanh menu (máy tính)
+      widget: object
+      fields:
       - name: trangChu
         label: Trang chủ
-        widget: object
-        fields:
-          - name: hero
-            label: Phần đầu trang
-            widget: object
-            fields:
-              - { name: tieuDe, label: Tiêu đề lớn }
-              - { name: moTa, label: Đoạn giới thiệu, widget: text }
-          - name: datNhanh
-            label: Khung "Đặt lịch nhanh"
-            widget: object
-            fields:
-              - { name: tieuDe, label: Tiêu đề khung }
-              - { name: nut, label: Chữ trên nút }
-              - { name: goiY, label: Câu gợi ý dưới nút }
-              - { name: goiYLink, label: Chữ của link tìm xưởng }
-          - name: dichVu
-            label: Khối dịch vụ
-            widget: object
-            fields:
-              - { name: tieuDe, label: Tiêu đề }
-              - { name: moTa, label: Mô tả, widget: text }
-              - { name: link, label: Chữ của link "Tất cả dịch vụ" }
-          - name: lyDo
-            label: Khối "Vì sao chọn"
-            widget: object
-            fields:
-              - { name: tieuDe, label: Tiêu đề }
-              - name: muc
-                label: Các lý do
-                label_singular: lý do
-                widget: list
-                summary: "{{fields.tieuDe}}"
-                fields:
-                  - { name: tieuDe, label: Tiêu đề }
-                  - { name: moTa, label: Mô tả, widget: text }
-          - name: quyTrinh
-            label: Khối quy trình
-            widget: object
-            fields:
-              - { name: tieuDe, label: Tiêu đề }
-              - name: buoc
-                label: Các bước
-                label_singular: bước
-                widget: list
-                summary: "{{fields.tieuDe}}"
-                fields:
-                  - { name: tieuDe, label: Tên bước }
-                  - { name: moTa, label: Mô tả, widget: text }
-          - name: khuVuc
-            label: Khối khu vực
-            widget: object
-            fields:
-              - { name: tieuDe, label: Tiêu đề }
-              - { name: moTa, label: Mô tả, widget: text }
-              - { name: nut, label: Chữ trên nút }
-          - name: goi
-            label: Khối gói dịch vụ
-            widget: object
-            fields:
-              - { name: tieuDe, label: Tiêu đề }
-              - { name: moTa, label: Mô tả, widget: text }
-              - { name: link, label: Chữ của link "Xem tất cả gói" }
-          - name: keuGoi
-            label: Dải vàng cuối trang
-            widget: object
-            fields:
-              - { name: tieuDe, label: Tiêu đề }
-              - { name: moTa, label: Câu mô tả, hint: "Số tổng đài tự thêm vào cuối câu", widget: text }
-              - { name: nutDatLich, label: Nút đặt lịch }
-              - { name: nutCuuHo, label: Nút cứu hộ }
-
       - name: dichVu
-        label: Trang Dịch vụ
-        widget: object
-        fields:
-          - { name: tieuDe, label: Tiêu đề trang }
-          - { name: moTa, label: Mô tả, widget: text }
-          - name: cuuHo
-            label: Thẻ cứu hộ
-            widget: object
-            fields:
-              - { name: tieuDe, label: Tiêu đề }
-              - { name: moTa, label: Mô tả, widget: text }
-              - { name: link, label: Chữ của link }
-          - name: trieuChung
-            label: Khối "Chưa biết xe cần làm gì?"
-            widget: object
-            fields:
-              - { name: tieuDe, label: Tiêu đề }
-              - { name: moTa, label: Mô tả, widget: text }
-
-      - name: heThongXuong
-        label: Trang Hệ thống xưởng
-        widget: object
-        fields:
-          - { name: tieuDe, label: Tiêu đề trang }
-          - { name: moTa, label: Mô tả, widget: text }
-
+        label: Dịch vụ
       - name: goiDichVu
-        label: Trang Gói dịch vụ
-        widget: object
-        fields:
-          - { name: tieuDe, label: Tiêu đề trang }
-          - { name: moTa, label: Mô tả, widget: text }
-          - { name: ghiChu, label: Ghi chú dưới danh sách gói, widget: text }
-          - { name: nutDatLich, label: Nút trên thanh giỏ }
-
-      - name: datLich
-        label: Trang Đặt lịch
-        widget: object
-        fields:
-          - { name: tieuDe, label: Tiêu đề trang }
-          - { name: nutGui, label: Nút gửi }
-          - { name: daGuiTieuDe, label: Tiêu đề khi đã gửi }
-
+        label: Gói dịch vụ
+      - name: heThongXuong
+        label: Hệ thống xưởng
       - name: cuuHo
-        label: Trang Cứu hộ
-        widget: object
-        fields:
-          - { name: tieuDe, label: Tiêu đề trang }
-          - { name: moTa, label: Mô tả, widget: text }
-          - { name: nutTongDai, label: Chữ trên nút gọi tổng đài }
-          - { name: goiXuongTieuDe, label: Tiêu đề khung gọi xưởng }
-          - { name: formTieuDe, label: Tiêu đề form để lại vị trí }
-          - { name: nutGui, label: Nút gửi }
-          - { name: luuYTieuDe, label: Tiêu đề phần lưu ý }
-          - name: luuY
-            label: Các lưu ý khi chờ cứu hộ
-            label_singular: lưu ý
-            widget: list
-            field: { name: chu, label: Lưu ý, widget: text }
-
-      - name: chanTrang
-        label: Chân trang
-        widget: object
-        fields:
-          - { name: khauHieu, label: Dòng chữ in đậm }
-          - { name: nhanTongDai, label: Chữ phía trên số tổng đài }
-
-  # ------------------------------------------------------------------
-  - name: dich-vu
-    label: Dịch vụ
-    icon: build
-    file: noi-dung/dich-vu.json
-    fields:
+        label: Nút Cứu hộ
+      - name: datLich
+        label: Nút Đặt lịch
+    - name: menuDuoi
+      label: Thanh dưới cùng (điện thoại)
+      hint: Chữ ngắn dưới các biểu tượng, nên 1-2 từ
+      widget: object
+      fields:
+      - name: trangChu
+        label: Trang chủ
       - name: dichVu
-        label: Dịch vụ tại xưởng
-        label_singular: dịch vụ
-        widget: list
-        summary: "{{fields.ten}}"
-        fields:
-          - name: ma
-            label: Mã dịch vụ
-            hint: "Mã ngắn, không dấu, không trùng. Đừng đổi mã của dịch vụ đang có."
-            pattern: ["^[a-z0-9-]+$", "Chỉ dùng chữ thường không dấu, số và dấu gạch ngang"]
-          - { name: ten, label: Tên dịch vụ }
-          - { name: icon, label: Biểu tượng, widget: image }
-          - { name: moTa, label: Mô tả, widget: text }
-      - name: trieuChung
-        label: Gợi ý theo tình trạng xe
-        label_singular: tình trạng
-        widget: list
-        summary: "{{fields.ten}}"
-        fields:
-          - { name: ten, label: Tình trạng xe }
-          - name: dichVu
-            label: Gợi ý dịch vụ
-            widget: select
-            options:
-              - { label: Bảo dưỡng định kỳ, value: bd }
-              - { label: Sửa chữa, value: sc }
-              - { label: Đồng sơn, value: ds }
-              - { label: Chăm sóc và làm đẹp, value: cs }
-              - { label: Phụ kiện, value: pk }
-              - { label: Bảo hiểm, value: bh }
-              - { label: Chuyển sang trang Cứu hộ, value: cuuho }
-          - { name: loiKhuyen, label: Lời khuyên, widget: text }
-      - name: suCo
-        label: Loại sự cố (form cứu hộ)
-        label_singular: sự cố
-        widget: list
-        field: { name: ten, label: Sự cố }
-
-  # ------------------------------------------------------------------
-  - name: xuong
-    label: Hệ thống xưởng
-    icon: garage
-    file: noi-dung/xuong.json
+        label: Dịch vụ
+      - name: goiDichVu
+        label: Gói dịch vụ
+      - name: heThongXuong
+        label: Hệ thống xưởng
+      - name: datLich
+        label: Đặt lịch
+    - name: chanTrang
+      label: Chân trang
+      widget: object
+      fields:
+      - name: khauHieu
+        label: Dòng chữ in đậm
+      - name: nhanTongDai
+        label: Chữ phía trên số tổng đài
+  - name: trang-chu
+    label: Trang chủ
+    file: noi-dung/trang/trang-chu.json
     fields:
-      - name: chiNhanh
-        label: Khu vực (theo thứ tự hiển thị)
-        label_singular: khu vực
-        hint: "Thêm khu vực mới thì báo người phụ trách kỹ thuật thêm vào ô chọn Khu vực của xưởng."
+    - name: hero
+      label: Phần đầu trang
+      widget: object
+      fields:
+      - name: tieuDe
+        label: Tiêu đề lớn
+      - name: moTa
+        label: Đoạn giới thiệu
+        widget: text
+      collapsed: true
+    - name: datNhanh
+      label: Khung "Đặt lịch nhanh"
+      widget: object
+      fields:
+      - name: tieuDe
+        label: Tiêu đề khung
+      - name: nut
+        label: Chữ trên nút
+      - name: goiY
+        label: Câu gợi ý dưới nút
+      - name: goiYLink
+        label: Chữ của link tìm xưởng
+      collapsed: true
+    - name: dichVu
+      label: Khối dịch vụ
+      widget: object
+      fields:
+      - name: tieuDe
+        label: Tiêu đề
+      - name: moTa
+        label: Mô tả
+        widget: text
+      - name: link
+        label: Chữ của link "Tất cả dịch vụ"
+      collapsed: true
+    - name: lyDo
+      label: Khối "Vì sao chọn"
+      widget: object
+      fields:
+      - name: tieuDe
+        label: Tiêu đề
+      - name: muc
+        label: Các lý do
+        label_singular: lý do
         widget: list
-        field: { name: ten, label: Khu vực }
-      - name: xuong
-        label: Danh sách xưởng
-        label_singular: xưởng
-        widget: list
-        collapsed: true
-        summary: "{{fields.ten}} ({{fields.chiNhanh}})"
+        summary: '{{fields.tieuDe}}'
         fields:
-          - { name: ten, label: Tên xưởng, hint: "Web tự thêm \"Carpla Service\" phía trước" }
-          - { name: diaChi, label: Địa chỉ }
-          - name: chiNhanh
-            label: Khu vực
-            widget: select
-            options: [Đông Bắc Bộ, Hà Nội, Tây Bắc Bộ, Nghệ An, Đà Nẵng, Hồ Chí Minh, Cần Thơ]
-          - { name: hotline, label: Hotline đặt lịch }
-          - { name: soCuuHo, label: Số gọi cứu hộ }
-          - name: banDo
-            label: Link Google Maps
-            pattern: ["^https://", "Link phải bắt đầu bằng https://"]
-          - name: gioLamViec
-            label: Giờ làm việc (chữ hiện cho khách)
-            widget: text
-          - name: khungGioThuong
-            label: Khung giờ nhận khách thứ 2 đến thứ 6
-            hint: "Mỗi dòng một khung, dạng 08:00-12:00. Web chia thành các giờ cho khách chọn."
-            widget: list
-            field:
-              name: khung
-              label: Khung giờ
-              pattern: ["^[0-2][0-9]:[0-5][0-9]-[0-2][0-9]:[0-5][0-9]$", "Dạng 08:00-12:00"]
-          - name: khungGioThuBay
-            label: Khung giờ nhận khách thứ 7
-            hint: "Để trống nếu thứ 7 nghỉ. Chủ nhật luôn nghỉ."
-            widget: list
-            required: false
-            field:
-              name: khung
-              label: Khung giờ
-              pattern: ["^[0-2][0-9]:[0-5][0-9]-[0-2][0-9]:[0-5][0-9]$", "Dạng 08:00-12:00"]
-
-  # ------------------------------------------------------------------
-  - name: goi
-    label: Gói dịch vụ (giá)
-    icon: sell
-    file: noi-dung/goi.json
+        - name: tieuDe
+          label: Tiêu đề
+        - name: moTa
+          label: Mô tả
+          widget: text
+      collapsed: true
+    - name: quyTrinh
+      label: Khối quy trình
+      widget: object
+      fields:
+      - name: tieuDe
+        label: Tiêu đề
+      - name: buoc
+        label: Các bước
+        label_singular: bước
+        widget: list
+        summary: '{{fields.tieuDe}}'
+        fields:
+        - name: tieuDe
+          label: Tên bước
+        - name: moTa
+          label: Mô tả
+          widget: text
+      collapsed: true
+    - name: khuVuc
+      label: Khối khu vực
+      widget: object
+      fields:
+      - name: tieuDe
+        label: Tiêu đề
+      - name: moTa
+        label: Mô tả
+        widget: text
+      - name: nut
+        label: Chữ trên nút
+      collapsed: true
+    - name: goi
+      label: Khối gói dịch vụ
+      widget: object
+      fields:
+      - name: tieuDe
+        label: Tiêu đề
+      - name: moTa
+        label: Mô tả
+        widget: text
+      - name: link
+        label: Chữ của link "Xem tất cả gói"
+      collapsed: true
+    - name: keuGoi
+      label: Dải vàng cuối trang
+      widget: object
+      fields:
+      - name: tieuDe
+        label: Tiêu đề
+      - name: moTa
+        label: Câu mô tả
+        hint: Số tổng đài tự thêm vào cuối câu
+        widget: text
+      - name: nutDatLich
+        label: Nút đặt lịch
+      - name: nutCuuHo
+        label: Nút cứu hộ
+      collapsed: true
+  - name: dich-vu
+    label: Trang Dịch vụ
+    file: noi-dung/trang/dich-vu.json
     fields:
-      - name: nhom
-        label: Nhóm gói (các tab trên trang Gói dịch vụ)
-        label_singular: nhóm
-        widget: list
-        summary: "{{fields.ten}}"
-        fields:
-          - { name: ma, label: Mã nhóm, hint: "Đừng đổi mã của nhóm đang có" }
-          - { name: ten, label: Tên nhóm }
-          - { name: moTa, label: Mô tả ở trang chủ, widget: text }
-      - name: goi
-        label: Danh sách gói
-        label_singular: gói
-        widget: list
-        collapsed: true
-        summary: "{{fields.ten}}"
-        fields:
-          - { name: ten, label: Tên gói }
-          - name: nhom
-            label: Nhóm
-            widget: select
-            options:
-              - { label: Combo chăm xe, value: combo }
-              - { label: Gói rửa xe, value: rua-xe }
-              - { label: Làm đẹp xe, value: lam-dep }
-              - { label: Bảo dưỡng phòng ngừa, value: bao-duong }
-              - { label: Phụ kiện, value: phu-kien }
-              - { label: Bảo vệ hành trình, value: hanh-trinh }
-          - { name: dvt, label: Đơn vị tính, hint: "Ví dụ: Lần, Bộ, Gói" }
-          - { name: het, label: Tạm hết hàng, widget: boolean, default: false }
-          - { name: noiBat, label: Gói nổi bật, widget: boolean, default: false, required: false, hint: "Hiện đầu danh sách, có nhãn Nổi bật. Nên chọn khoảng 4 gói." }
-          - name: loai
-            label: Loại xe và giá
-            label_singular: loại
-            hint: "Gói chỉ có một giá thì để trống ô Loại xe."
-            widget: list
-            min: 1
-            summary: "{{fields.ten}} {{fields.gia}} đ"
-            fields:
-              - { name: ten, label: Loại xe, required: false, hint: "Ví dụ: 5 chỗ, 7 chỗ, Sedan" }
-              - { name: ma, label: Mã DMS }
-              - { name: gia, label: Giá bán (chưa VAT), widget: number, value_type: int, min: 0 }
-              - name: giaLe
-                label: Giá mua lẻ để gạch đi (chỉ dùng cho combo)
-                hint: "Để trống nếu không muốn hiện giá gạch và dòng Tiết kiệm"
-                widget: number
-                value_type: int
-                min: 0
-                required: false
-              - name: gio
-                label: Thời gian làm (giờ)
-                hint: "Ví dụ 0.5 là 30 phút. Để 0 thì không hiện."
-                widget: number
-                value_type: float
-                min: 0
-                step: 0.25
-                required: false
-          - name: gom
-            label: Các món trong gói (combo, gói rửa xe)
-            label_singular: món
-            widget: list
-            required: false
-            field: { name: mon, label: Món }
-          - name: loiIch
-            label: Lợi ích chung của gói
-            label_singular: lợi ích
-            widget: list
-            required: false
-            field: { name: loiIch, label: Lợi ích, widget: text }
-          - name: chiTiet
-            label: Lợi ích từng món (combo)
-            label_singular: món
-            widget: list
-            required: false
-            summary: "{{fields.ten}}"
-            fields:
-              - { name: ten, label: Tên món }
-              - name: loiIch
-                label: Lợi ích
-                label_singular: lợi ích
-                widget: list
-                required: false
-                field: { name: loiIch, label: Lợi ích, widget: text }
+    - name: tieuDe
+      label: Tiêu đề trang
+    - name: moTa
+      label: Mô tả
+      widget: text
+    - name: cuuHo
+      label: Thẻ cứu hộ
+      widget: object
+      fields:
+      - name: tieuDe
+        label: Tiêu đề
+      - name: moTa
+        label: Mô tả
+        widget: text
+      - name: link
+        label: Chữ của link
+    - name: trieuChung
+      label: Khối "Chưa biết xe cần làm gì?"
+      widget: object
+      fields:
+      - name: tieuDe
+        label: Tiêu đề
+      - name: moTa
+        label: Mô tả
+        widget: text
+  - name: goi-dich-vu
+    label: Trang Gói dịch vụ
+    file: noi-dung/trang/goi-dich-vu.json
+    fields:
+    - name: tieuDe
+      label: Tiêu đề trang
+    - name: moTa
+      label: Mô tả
+      widget: text
+    - name: ghiChu
+      label: Ghi chú dưới danh sách gói
+      widget: text
+    - name: nutDatLich
+      label: Nút trên thanh giỏ
+  - name: he-thong-xuong
+    label: Trang Hệ thống xưởng
+    file: noi-dung/trang/he-thong-xuong.json
+    fields:
+    - name: tieuDe
+      label: Tiêu đề trang
+    - name: moTa
+      label: Mô tả
+      widget: text
+  - name: dat-lich
+    label: Trang Đặt lịch
+    file: noi-dung/trang/dat-lich.json
+    fields:
+    - name: tieuDe
+      label: Tiêu đề trang
+    - name: nutGui
+      label: Nút gửi
+    - name: daGuiTieuDe
+      label: Tiêu đề khi đã gửi
+  - name: cuu-ho
+    label: Trang Cứu hộ
+    file: noi-dung/trang/cuu-ho.json
+    fields:
+    - name: tieuDe
+      label: Tiêu đề trang
+    - name: moTa
+      label: Mô tả
+      widget: text
+    - name: nutTongDai
+      label: Chữ trên nút gọi tổng đài
+    - name: goiXuongTieuDe
+      label: Tiêu đề khung gọi xưởng
+    - name: formTieuDe
+      label: Tiêu đề form để lại vị trí
+    - name: nutGui
+      label: Nút gửi
+    - name: luuYTieuDe
+      label: Tiêu đề phần lưu ý
+    - name: luuY
+      label: Các lưu ý khi chờ cứu hộ
+      label_singular: lưu ý
+      widget: list
+      field:
+        name: chu
+        label: Lưu ý
+        widget: text
+
+- name: danh-muc
+  label: Danh mục
+  icon: build
+  description: 6 nhóm dịch vụ, gợi ý theo tình trạng xe, loại sự cố, nhóm gói, khu vực
+  files:
+  - name: dich-vu
+    label: Dịch vụ tại xưởng
+    file: noi-dung/dich-vu/dich-vu.json
+    fields:
+    - name: dichVu
+      label: Dịch vụ tại xưởng
+      label_singular: dịch vụ
+      widget: list
+      summary: '{{fields.ten}}'
+      fields:
+      - name: ma
+        label: Mã dịch vụ
+        hint: Mã ngắn, không dấu, không trùng. Đừng đổi mã của dịch vụ đang có.
+        pattern:
+        - ^[a-z0-9-]+$
+        - Chỉ dùng chữ thường không dấu, số và dấu gạch ngang
+      - name: ten
+        label: Tên dịch vụ
+      - name: icon
+        label: Biểu tượng
+        widget: image
+      - name: moTa
+        label: Mô tả
+        widget: text
+  - name: trieu-chung
+    label: Gợi ý theo tình trạng xe
+    file: noi-dung/dich-vu/trieu-chung.json
+    fields:
+    - name: trieuChung
+      label: Gợi ý theo tình trạng xe
+      label_singular: tình trạng
+      widget: list
+      summary: '{{fields.ten}}'
+      fields:
+      - name: ten
+        label: Tình trạng xe
+      - name: dichVu
+        label: Gợi ý dịch vụ
+        widget: select
+        options:
+        - label: Bảo dưỡng định kỳ
+          value: bd
+        - label: Sửa chữa
+          value: sc
+        - label: Đồng sơn
+          value: ds
+        - label: Chăm sóc và làm đẹp
+          value: cs
+        - label: Phụ kiện
+          value: pk
+        - label: Bảo hiểm
+          value: bh
+        - label: Chuyển sang trang Cứu hộ
+          value: cuuho
+      - name: loiKhuyen
+        label: Lời khuyên
+        widget: text
+  - name: su-co
+    label: Loại sự cố (form cứu hộ)
+    file: noi-dung/dich-vu/su-co.json
+    fields:
+    - name: suCo
+      label: Loại sự cố (form cứu hộ)
+      label_singular: sự cố
+      widget: list
+      field:
+        name: ten
+        label: Sự cố
+  - name: nhom-goi
+    label: Nhóm gói
+    file: noi-dung/nhom-goi.json
+    fields:
+    - name: nhom
+      label: Nhóm gói (các tab trên trang Gói dịch vụ)
+      label_singular: nhóm
+      widget: list
+      summary: '{{fields.ten}}'
+      fields:
+      - name: ma
+        label: Mã nhóm
+        hint: Đừng đổi mã của nhóm đang có
+      - name: ten
+        label: Tên nhóm
+      - name: moTa
+        label: Mô tả ở trang chủ
+        widget: text
+  - name: khu-vuc
+    label: Khu vực
+    file: noi-dung/khu-vuc.json
+    fields:
+    - name: chiNhanh
+      label: Khu vực (theo thứ tự hiển thị)
+      label_singular: khu vực
+      hint: Thêm khu vực mới thì báo người phụ trách kỹ thuật thêm vào ô chọn Khu vực của xưởng.
+      widget: list
+      field:
+        name: ten
+        label: Khu vực

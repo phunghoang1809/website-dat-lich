@@ -1,0 +1,17 @@
+{
+  "thuTu": 18,
+  "ten": "Ninh Bình",
+  "diaChi": "Số 08 Ngõ 500 Đường 30/6, P. Hoa Lư, Ninh Bình",
+  "chiNhanh": "Hà Nội",
+  "hotline": "0967 711 955",
+  "soCuuHo": "0967 711 955",
+  "banDo": "https://maps.app.goo.gl/eYoDG6iVR5K1GfYP6",
+  "gioLamViec": "T2 đến T6: 8h00-12h00, 13h30-17h30\nT7: 8h00-12h00",
+  "khungGioThuong": [
+    "08:00-12:00",
+    "13:30-17:30"
+  ],
+  "khungGioThuBay": [
+    "08:00-12:00"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "thuTu": 21,
+  "nhom": "lam-dep",
+  "ten": "Tẩy nhựa đường/bụi sơn + đánh bóng thân xe",
+  "dvt": "Lần",
+  "het": false,
+  "loai": [
+    {
+      "ten": "5 chỗ",
+      "ma": "DVGTA_TBS-10.1",
+      "gia": 1620000,
+      "gio": 4.0
+    },
+    {
+      "ten": "7 chỗ",
+      "ma": "DVGTA_TBS-10.2",
+      "gia": 2025000,
+      "gio": 5.0
+    }
+  ]
+}

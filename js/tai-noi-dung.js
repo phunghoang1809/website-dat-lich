@@ -4,18 +4,14 @@
  * Toàn bộ chữ, xưởng, dịch vụ và gói nằm ở thư mục noi-dung/ (các file .json).
  * Người quản trị sửa các file này qua trang /admin, không cần đụng vào mã.
  *
- *   noi-dung/cai-dat.json  tổng đài, email, tiêu đề tab, số ngày đặt trước, liên kết chân trang
- *   noi-dung/trang.json    chữ trên các trang (khớp với thuộc tính data-nd trong index.html)
- *   noi-dung/dich-vu.json  dịch vụ, triệu chứng gợi ý, loại sự cố cứu hộ
- *   noi-dung/xuong.json    khu vực và danh sách xưởng
- *   noi-dung/goi.json      nhóm gói và các gói DVGT
+ * Các file nhỏ (xem scripts/gop-noi-dung.js) được gộp thành noi-dung/tat-ca.json khi đưa web lên.
+ * Khóa trong tat-ca.json: "cai-dat", trang (khớp với data-nd trong index.html), "dich-vu", xuong, goi.
  *
  * Bản đóng gói một file (scripts/dong-goi.py) nhúng sẵn nội dung vào window.NOI_DUNG_NHUNG.
  */
 (function () {
   "use strict";
 
-  const CAC_FILE = ["cai-dat", "trang", "dich-vu", "xuong", "goi"];
 
   const anToan = (s) =>
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -24,16 +20,13 @@
   const layTheoDuongDan = (doiTuong, duongDan) =>
     duongDan.split(".").reduce((o, k) => (o == null ? undefined : o[k]), doiTuong);
 
+  // Nội dung gộp sẵn trong một file (scripts/gop-noi-dung.js tạo ra khi đưa web lên)
   function taiNoiDung() {
     if (window.NOI_DUNG_NHUNG) return Promise.resolve(window.NOI_DUNG_NHUNG);
-    return Promise.all(
-      CAC_FILE.map((ten) =>
-        fetch("noi-dung/" + ten + ".json", { cache: "no-cache" }).then((r) => {
-          if (!r.ok) throw new Error("Không tải được noi-dung/" + ten + ".json");
-          return r.json();
-        })
-      )
-    ).then((ds) => Object.fromEntries(CAC_FILE.map((ten, i) => [ten, ds[i]])));
+    return fetch("/noi-dung/tat-ca.json", { cache: "no-cache" }).then((r) => {
+      if (!r.ok) throw new Error("Không tải được noi-dung/tat-ca.json");
+      return r.json();
+    });
   }
 
   const coPhanTu = (ds) => Array.isArray(ds) && ds.length > 0;

@@ -1,0 +1,17 @@
+{
+  "thuTu": 15,
+  "ten": "Hà Đông",
+  "diaChi": "Số 946 Đường Quang Trung, P. Yên Nghĩa, Hà Nội",
+  "chiNhanh": "Hà Nội",
+  "hotline": "0396 121 790",
+  "soCuuHo": "0396 121 790",
+  "banDo": "https://maps.app.goo.gl/GFUe62QC2cQeqHQt9",
+  "gioLamViec": "T2 đến T6: 8h00-12h00, 13h30-17h30\nT7: 8h00-12h00",
+  "khungGioThuong": [
+    "08:00-12:00",
+    "13:30-17:30"
+  ],
+  "khungGioThuBay": [
+    "08:00-12:00"
+  ]
+}
