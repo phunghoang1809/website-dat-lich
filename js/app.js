@@ -438,6 +438,8 @@ function khoiDongApp() {
     const ds = GOI_DVGT.map((goi, g) => ({ goi, g })).filter(({ goi, g }) =>
       dangTim ? chuoiTimGoi[g].includes(tuKhoa) : t.goiNhom === "all" || goi.nhom === t.goiNhom
     );
+    // Gói nổi bật (đánh dấu ở /admin) lên đầu danh sách
+    if (!dangTim) ds.sort((a, b) => !!b.goi.noiBat - !!a.goi.noiBat);
     $("goi-ket-qua").textContent = ds.length ? "Có " + ds.length + " gói." : "Chưa thấy gói nào khớp. Bạn thử từ khóa khác.";
 
     // Giữ mục "Xem lợi ích" đang mở sau khi vẽ lại
@@ -474,8 +476,11 @@ function khoiDongApp() {
         loai.giaLe > loai.gia
           ? `<p class="the-goi__tiet-kiem"><s>${tien(loai.giaLe)}</s> Tiết kiệm ${Math.round((1 - loai.gia / loai.giaLe) * 100)}%</p>`
           : "";
-      return `<li class="the-goi${o >= 0 ? " the-goi--da-chon" : ""}${goi.gom ? " the-goi--combo" : ""}">
-          <span class="the-goi__nhom">${anToan(tenNhomGoi(goi.nhom))}</span>
+      return `<li class="the-goi${o >= 0 ? " the-goi--da-chon" : ""}${goi.gom ? " the-goi--combo" : ""}${goi.noiBat ? " the-goi--noi-bat" : ""}">
+          <div class="the-goi__nhan">
+            ${goi.noiBat ? `<span class="the-goi__noi-bat">★ Nổi bật</span>` : ""}
+            <span class="the-goi__nhom">${anToan(tenNhomGoi(goi.nhom))}</span>
+          </div>
           <h3>${anToan(goi.ten)}</h3>
           ${chonLoai}
           ${gom}

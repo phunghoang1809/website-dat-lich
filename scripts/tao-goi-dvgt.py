@@ -116,5 +116,13 @@ if __name__ == "__main__":
     nhom = [dict(ma=m, ten=t, moTa=d) for m, t, d in NHOM_DAU + list(NHOM.values())]
     ds = goi_combo(wb) + goi_le(wb)
     duong = GOC / "noi-dung" / "goi.json"
+    # Giữ lựa chọn "Gói nổi bật" (đặt ở /admin) theo tên gói
+    try:
+        noi_bat = {g["ten"] for g in json.loads(duong.read_text(encoding="utf-8"))["goi"] if g.get("noiBat")}
+    except (OSError, ValueError, KeyError):
+        noi_bat = set()
+    for g in ds:
+        if g["ten"] in noi_bat:
+            g["noiBat"] = True
     duong.write_text(json.dumps({"nhom": nhom, "goi": ds}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Đã tạo noi-dung/goi.json: {len(ds)} gói. Mở trang /admin hoặc web để kiểm tra lại.")

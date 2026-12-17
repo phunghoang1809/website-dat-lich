@@ -44,6 +44,7 @@
     ["gom", "loiIch", "chiTiet"].forEach((k) => {
       if (!coPhanTu(g[k])) delete g[k];
     });
+    g.noiBat = g.noiBat === true;
     if (g.chiTiet) g.chiTiet = g.chiTiet.map((m) => ({ ...m, loiIch: m.loiIch || [] }));
     g.loai = (g.loai || []).map((l) => {
       const loai = { ...l, ten: l.ten || "", gia: Number(l.gia) || 0, gio: Number(l.gio) || 0 };

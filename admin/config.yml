@@ -362,6 +362,7 @@ singletons:
               - { label: Bảo vệ hành trình, value: hanh-trinh }
           - { name: dvt, label: Đơn vị tính, hint: "Ví dụ: Lần, Bộ, Gói" }
           - { name: het, label: Tạm hết hàng, widget: boolean, default: false }
+          - { name: noiBat, label: Gói nổi bật, widget: boolean, default: false, required: false, hint: "Hiện đầu danh sách, có nhãn Nổi bật. Nên chọn khoảng 4 gói." }
           - name: loai
             label: Loại xe và giá
             label_singular: loại

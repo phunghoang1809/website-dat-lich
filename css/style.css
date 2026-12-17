@@ -619,6 +619,12 @@ select:focus-visible, textarea:focus-visible {
   .gio-goi__trong div { font-size: 16px; }
 }
 .the-goi--combo { border-top: 5px solid var(--vang); }
+/* Gói nổi bật (đánh dấu ở /admin): nền vàng nhạt, nhãn "★ Nổi bật" */
+.the-goi__nhan { display: flex; flex-wrap: wrap; gap: 6px; }
+.the-goi__nhan .the-goi__nhom { align-self: auto; }
+.the-goi--noi-bat { background: #FFFBE0; border-color: var(--vang); box-shadow: 0 8px 24px rgba(27, 44, 93, 0.10); }
+.the-goi--noi-bat .the-goi__nhom { background: #fff; }
+.the-goi__noi-bat { padding: 4px 12px; border-radius: 999px; background: var(--vang); font-size: 14px; font-weight: 700; color: var(--xanh); }
 .the-goi__gom { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.45; }
 .the-goi__gom li { position: relative; padding-left: 26px; }
 .the-goi__gom li::before { content: "✓"; position: absolute; left: 0; font-weight: 700; color: var(--xanh); }
