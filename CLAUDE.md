@@ -21,7 +21,7 @@
 - Đưa lên web: Vercel nối với repo này, tự deploy khi có commit trên `main` (Root Directory để trống).
 - Bản một file: `python3 scripts/dong-goi.py --that` (nhận đơn thật) → `dist/`, lưu bản đang chạy ở `ban-trien-khai/`.
 - Giá gói DVGT lấy cột "Giá bán tối thiểu" trong file Excel; giá gạch của combo = tổng giá lẻ.
-  Tạo lại bằng `scripts/tao-goi-dvgt.py`.
+  Tạo lại bằng `scripts/tao-goi-dvgt.py`. Gói nổi bật (noiBat): 4 combo Tươi mới, Toàn diện, Bền bỉ, Đỉnh cao.
 
 ## Quy tắc
 - Repo công khai: không commit file Excel, cột lãi/thưởng, link Google Drive, token, mật khẩu, .env.

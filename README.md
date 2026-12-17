@@ -181,6 +181,8 @@ Thư mục `dist/` không được lưu vào git.
 - Dữ liệu ở `noi-dung/goi.json`, tạo từ file Excel "Thông tin các gói dịch vụ gia tăng":
   sheet "Tổng hợp DM" (gói lẻ) và sheet "DVGT_Nhóm Combo" (combo, gói rửa xe).
 - Giá trên web là cột "Giá bán tối thiểu", chưa gồm VAT.
+- Gói nổi bật: bật ô "Gói nổi bật" ở /admin → Gói dịch vụ. Gói nổi bật lên đầu danh sách, có nhãn "★ Nổi bật".
+  Chạy lại `scripts/tao-goi-dvgt.py` vẫn giữ các gói đang nổi bật (so theo tên gói).
 - Không đưa lên web: lãi gộp, thưởng, link Google Drive. **Không lưu file Excel vào repo** vì repo công khai.
 - Cập nhật giá hàng loạt:
 
