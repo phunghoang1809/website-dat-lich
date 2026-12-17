@@ -21,7 +21,7 @@ Mỗi trang mở từ thanh menu (ghim ở đầu trang) và có địa chỉ ri
 
 | Trang | Địa chỉ | Nội dung |
 |---|---|---|
-| Trang chủ | `index.html` | Khung đặt lịch nhanh và giới thiệu Carpla Service: con số nổi bật, dịch vụ, lý do chọn, quy trình, mạng lưới khu vực |
+| Trang chủ | `index.html` | Khung đặt lịch nhanh và giới thiệu Carpla Service: dịch vụ, lý do chọn, quy trình, mạng lưới khu vực |
 | Dịch vụ | `#dich-vu` | 6 nhóm dịch vụ và cứu hộ, gợi ý dịch vụ theo tình trạng xe |
 | Hệ thống xưởng | `#he-thong-xuong` | Tìm xưởng theo địa chỉ, lọc theo khu vực |
 | Đặt lịch | `#dat-lich` | Đặt lịch 4 bước |

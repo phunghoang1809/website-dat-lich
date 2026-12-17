@@ -285,19 +285,6 @@ select:focus-visible, textarea:focus-visible {
 .dat-nhanh__goi-y { font-size: 15px; line-height: 1.55; }
 .dat-nhanh__goi-y a { color: var(--vang); font-weight: 700; }
 
-/* ---------- Con số nổi bật ---------- */
-.so-lieu { background: var(--xanh); padding-block: clamp(32px, 4vw, 48px); }
-.so-lieu__luoi {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(150px, 40%), 1fr));
-  gap: 24px 32px;
-  padding: 0;
-  list-style: none;
-}
-.so-lieu__luoi li { display: flex; flex-direction: column; gap: 4px; }
-.so-lieu__luoi strong { font-size: clamp(40px, 4.4vw, 60px); line-height: 1.1; letter-spacing: -0.03em; color: var(--vang); }
-.so-lieu__luoi span { font-size: 17px; line-height: 1.5; color: #fff; }
-
 /* ---------- Khối giới thiệu trang chủ ---------- */
 .dau-khoi { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px; }
 .luoi-gioi-thieu {
@@ -311,7 +298,7 @@ select:focus-visible, textarea:focus-visible {
   gap: 10px;
   padding: 28px;
   border-radius: 24px;
-  background: var(--nen-xam);
+  background: #fff;
   color: var(--chu);
   text-decoration: none;
   transition: transform 0.15s, box-shadow 0.15s;
@@ -334,7 +321,7 @@ select:focus-visible, textarea:focus-visible {
   padding: 28px;
   border-top: 5px solid var(--vang);
   border-radius: 20px;
-  background: #fff;
+  background: var(--nen-xam);
 }
 .ly-do h3 { font-size: 21px; line-height: 1.35; letter-spacing: -0.02em; }
 .ly-do p { font-size: 16px; line-height: 1.6; }
@@ -383,7 +370,7 @@ select:focus-visible, textarea:focus-visible {
   gap: 12px;
   padding: 18px 22px;
   border-radius: 16px;
-  background: #fff;
+  background: var(--nen-xam);
   color: var(--xanh);
   font-weight: 700;
   font-size: 17px;
