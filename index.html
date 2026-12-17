@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đặt lịch dịch vụ ô tô | Carpla Service</title>
+  <meta name="description" content="Đặt lịch bảo dưỡng, sửa chữa, đồng sơn tại 66 xưởng Carpla Service. Cứu hộ 24/7, gọi 1900 99 88 65.">
+  <meta name="theme-color" content="#FFDD00">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ ĐẦU TRANG ============ -->
+<header class="dau-trang band">
+  <div class="wrap dau-trang__hang">
+    <a href="#" class="dau-trang__logo" aria-label="Carpla Service, về trang chủ">
+      <img src="img/logo.svg" alt="Carpla Service, a member of Tasco Auto" width="252" height="58">
+    </a>
+    <!-- Menu chỉ hiện ở trang chủ -->
+    <nav class="dau-trang__menu" aria-label="Chính" data-chi-trang-chu>
+      <a href="#dich-vu">Dịch vụ</a>
+      <a href="#tim-xuong">Tìm xưởng</a>
+      <a href="#sau-khi-dat">Sau khi đặt lịch</a>
+    </nav>
+    <div class="dau-trang__nut">
+      <a href="#cuu-ho" class="btn btn--vien btn--nho">Cứu hộ 24/7</a>
+      <a href="#dat-lich" class="btn btn--xanh btn--nho" data-hanh-dong="dat-lich">Đặt lịch</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================================================================
+       MÀN HÌNH 1: TRANG CHỦ
+       ================================================================ -->
+  <div id="man-trang-chu" class="man-hinh">
+
+    <!-- Hero + đặt lịch nhanh -->
+    <section class="hero band">
+      <img src="img/hero-c.svg" alt="" class="hero__nen" aria-hidden="true">
+      <div class="wrap hero__hang">
+        <div class="hero__chu">
+          <h1>Đặt lịch làm xe ở xưởng gần bạn</h1>
+          <p>Chọn dịch vụ, chọn một trong 66 xưởng Carpla Service và giờ bạn rảnh. Cố vấn dịch vụ sẽ gọi lại để xác nhận.</p>
+        </div>
+        <form class="dat-nhanh" id="form-dat-nhanh">
+          <h2>Đặt lịch nhanh</h2>
+          <div class="o-nhap">
+            <label for="nhanh-dich-vu">Dịch vụ</label>
+            <select id="nhanh-dich-vu" class="input"></select>
+          </div>
+          <div class="o-nhap">
+            <label for="nhanh-xuong">Xưởng</label>
+            <select id="nhanh-xuong" class="input"></select>
+          </div>
+          <button type="submit" class="btn btn--vang">
+            Chọn ngày giờ
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M3 10 H17 M11 4 L17 10 L11 16"/></svg>
+          </button>
+          <p class="dat-nhanh__goi-y">Chưa biết xưởng nào gần bạn? <a href="#tim-xuong">Tìm theo địa chỉ</a></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Dải cứu hộ -->
+    <section class="dai-cuu-ho band">
+      <div class="wrap dai-cuu-ho__hang">
+        <div class="dai-cuu-ho__chu">
+          <img src="img/cuu-ho.svg" alt="" width="72" height="72">
+          <p><strong>Xe hỏng giữa đường?</strong> Cứu hộ trực 24/7, gọi <a href="tel:1900998865">1900 99 88 65</a></p>
+        </div>
+        <a href="#cuu-ho" class="btn btn--vang">Tìm số cứu hộ gần tôi</a>
+      </div>
+    </section>
+
+    <!-- Xe đang gặp chuyện gì? -->
+    <section class="khoi khoi--xam band">
+      <div class="wrap cot cot--36">
+        <div class="cot cot--14">
+          <h2 class="tieu-de-lon">Xe đang gặp chuyện gì?</h2>
+          <p class="chu-18">Không rõ cần dịch vụ nào thì chọn điều bạn đang thấy.</p>
+        </div>
+        <div class="nhom-pill" role="group" aria-label="Tình trạng xe" id="ds-trieu-chung"></div>
+        <div class="goi-y" aria-live="polite">
+          <div class="goi-y__chu">
+            <strong id="goi-y-tieu-de"></strong>
+            <span id="goi-y-mo-ta"></span>
+          </div>
+          <button type="button" class="btn btn--vang" id="goi-y-nut"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dịch vụ tại xưởng -->
+    <section id="dich-vu" class="khoi band">
+      <div class="wrap cot cot--44">
+        <h2 class="tieu-de-lon">Dịch vụ tại xưởng</h2>
+        <div class="luoi-dich-vu" id="ds-dich-vu"></div>
+        <article class="dich-vu">
+          <img src="img/cuu-ho.svg" alt="" width="76" height="76">
+          <div class="dich-vu__chu">
+            <h3>Cứu hộ giao thông</h3>
+            <p>Kéo xe, kích bình, thay lốp, sửa tại chỗ hoặc chở xe về xưởng gần nhất. Trực 24/7.</p>
+            <a href="#cuu-ho" class="nut-chu">Gọi cứu hộ</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Tìm xưởng -->
+    <section id="tim-xuong" class="khoi khoi--xam band">
+      <div class="wrap cot cot--36">
+        <h2 class="tieu-de-lon">Tìm xưởng gần bạn</h2>
+        <div class="bo-loc">
+          <div class="o-nhap bo-loc__tim">
+            <label for="tc-tim">Tỉnh, phường hoặc tên đường</label>
+            <input id="tc-tim" type="search" class="input">
+          </div>
+          <div class="o-nhap bo-loc__chi-nhanh">
+            <label for="tc-chi-nhanh">Chi nhánh</label>
+            <select id="tc-chi-nhanh" class="input" data-chon-chi-nhanh></select>
+          </div>
+        </div>
+        <p class="chu-16" aria-live="polite" id="tc-ket-qua"></p>
+        <div class="luoi-xuong" id="tc-ds-xuong"></div>
+        <div><button type="button" class="btn btn--vien" id="tc-xem-them">Xem thêm xưởng</button></div>
+      </div>
+    </section>
+
+    <!-- Sau khi đặt lịch -->
+    <section id="sau-khi-dat" class="khoi band">
+      <div class="wrap sau-khi-dat">
+        <div class="sau-khi-dat__anh">
+          <img src="img/ky-thuat-vien.jpg" alt="Kỹ thuật viên Carpla Service kiểm tra áp suất lốp khi xe đang trên cầu nâng" loading="lazy">
+        </div>
+        <div class="cot cot--24 sau-khi-dat__chu">
+          <h2 class="tieu-de-lon">Sau khi đặt lịch</h2>
+          <ol class="cac-buoc">
+            <li>
+              <h3>Xưởng gọi xác nhận</h3>
+              <p>Cố vấn dịch vụ hỏi thêm tình trạng xe và chốt giờ với bạn.</p>
+            </li>
+            <li>
+              <h3>Kiểm tra rồi báo giá</h3>
+              <p>Xe được kiểm tra khi đến xưởng. Bạn đồng ý giá thì xưởng mới bắt đầu làm.</p>
+            </li>
+            <li>
+              <h3>Nhận xe</h3>
+              <p>Xưởng gọi khi xe xong và giải thích những việc đã làm.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================================================================
+       MÀN HÌNH 2: ĐẶT LỊCH (4 bước)
+       ================================================================ -->
+  <div id="man-dat-lich" class="man-hinh" hidden>
+    <section class="khoi-dat band">
+      <div class="wrap cot cot--28">
+
+        <!-- 2a. Đang điền -->
+        <div id="dat-dang-dien" class="cot cot--28">
+          <h1 class="tieu-de-trang">Đặt lịch dịch vụ</h1>
+          <div class="dat-bo-cuc">
+            <div class="dat-cac-buoc">
+
+              <!-- Bước 1 -->
+              <section class="the-buoc" data-buoc="1">
+                <div class="the-buoc__dau">
+                  <div><h2>1. Xe cần làm gì?</h2><p class="the-buoc__da-chon"></p></div>
+                  <button type="button" class="nut-chu" data-sua-buoc="1">Đổi</button>
+                </div>
+                <div class="the-buoc__than">
+                  <p class="chu-16">Có thể chọn nhiều dịch vụ.</p>
+                  <div class="nhom-pill" role="group" aria-label="Dịch vụ" id="dat-ds-dich-vu"></div>
+                  <div><button type="button" class="btn btn--vang" id="dat-tiep-tuc">
+                    Tiếp tục
+                    <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M3 10 H17 M11 4 L17 10 L11 16"/></svg>
+                  </button></div>
+                </div>
+              </section>
+
+              <!-- Bước 2 -->
+              <section class="the-buoc" data-buoc="2">
+                <div class="the-buoc__dau">
+                  <div><h2>2. Chọn xưởng</h2><p class="the-buoc__da-chon"></p></div>
+                  <button type="button" class="nut-chu" data-sua-buoc="2">Đổi</button>
+                </div>
+                <div class="the-buoc__than">
+                  <div class="bo-loc">
+                    <div class="o-nhap bo-loc__tim">
+                      <label for="dat-tim">Tỉnh, phường hoặc tên đường</label>
+                      <input id="dat-tim" type="search" class="input">
+                    </div>
+                    <div class="o-nhap bo-loc__chi-nhanh">
+                      <label for="dat-chi-nhanh">Chi nhánh</label>
+                      <select id="dat-chi-nhanh" class="input" data-chon-chi-nhanh></select>
+                    </div>
+                  </div>
+                  <p class="chu-16" aria-live="polite" id="dat-ket-qua"></p>
+                  <ul class="ds-dong" id="dat-ds-xuong"></ul>
+                </div>
+              </section>
+
+              <!-- Bước 3 -->
+              <section class="the-buoc" data-buoc="3">
+                <div class="the-buoc__dau">
+                  <div><h2>3. Chọn ngày và giờ</h2><p class="the-buoc__da-chon"></p></div>
+                  <button type="button" class="nut-chu" data-sua-buoc="3">Đổi</button>
+                </div>
+                <div class="the-buoc__than">
+                  <div class="luoi-ngay" role="group" aria-label="Ngày" id="dat-ds-ngay"></div>
+                  <div class="cot cot--10" id="dat-khoi-gio" hidden>
+                    <strong class="nhan">Giờ xe đến xưởng</strong>
+                    <div class="nhom-pill nhom-pill--gio" role="group" aria-label="Giờ" id="dat-ds-gio"></div>
+                  </div>
+                  <p class="chu-16">Giờ làm việc của xưởng: <span id="dat-gio-xuong"></span>. Xưởng sẽ gọi lại nếu cần đổi giờ.</p>
+                </div>
+              </section>
+
+              <!-- Bước 4 -->
+              <section class="the-buoc" data-buoc="4">
+                <div class="the-buoc__dau">
+                  <div><h2>4. Thông tin liên hệ</h2></div>
+                </div>
+                <div class="the-buoc__than">
+                  <form id="form-dat-lich" class="cot cot--20">
+                    <div class="hang-o">
+                      <div class="o-nhap">
+                        <label for="dat-ten">Họ tên</label>
+                        <input id="dat-ten" name="ten" class="input" required autocomplete="name">
+                      </div>
+                      <div class="o-nhap">
+                        <label for="dat-sdt">Số điện thoại</label>
+                        <input id="dat-sdt" name="sdt" class="input" required type="tel" inputmode="tel"
+                               pattern="[0-9+ .]{9,16}" title="Nhập số điện thoại, ví dụ 0912 345 678" autocomplete="tel">
+                      </div>
+                    </div>
+                    <div class="hang-o">
+                      <div class="o-nhap">
+                        <label for="dat-xe">Hãng và dòng xe</label>
+                        <input id="dat-xe" name="xe" class="input" required>
+                      </div>
+                      <div class="o-nhap">
+                        <label for="dat-bien">Biển số (không bắt buộc)</label>
+                        <input id="dat-bien" name="bien" class="input">
+                      </div>
+                    </div>
+                    <div class="o-nhap">
+                      <label for="dat-ghi">Tình trạng xe (không bắt buộc)</label>
+                      <textarea id="dat-ghi" name="ghi" class="input input--dai"></textarea>
+                    </div>
+                    <!-- Ô bẫy spam: người thật không nhìn thấy nên luôn để trống -->
+                    <div class="o-bay" aria-hidden="true">
+                      <label for="dat-trang-web">Bỏ trống ô này</label>
+                      <input id="dat-trang-web" name="trang-web" tabindex="-1" autocomplete="off">
+                    </div>
+                    <p class="bao-loi" role="alert" hidden></p>
+                    <div><button type="submit" class="btn btn--vang" data-nut-gui="Gửi yêu cầu đặt lịch">Gửi yêu cầu đặt lịch</button></div>
+                  </form>
+                </div>
+              </section>
+            </div>
+
+            <!-- Tóm tắt bên phải -->
+            <aside class="tom-tat" aria-label="Lịch hẹn của bạn">
+              <h2>Lịch hẹn của bạn</h2>
+              <dl class="ds-thong-tin">
+                <div><dt>Dịch vụ</dt><dd id="tt-dich-vu"></dd></div>
+                <div><dt>Xưởng</dt><dd id="tt-xuong"></dd></div>
+                <div><dt>Thời gian</dt><dd id="tt-thoi-gian"></dd></div>
+              </dl>
+              <p class="tom-tat__ho-tro">Cần hỗ trợ ngay, gọi <a href="tel:1900998865">1900 99 88 65</a></p>
+            </aside>
+          </div>
+        </div>
+
+        <!-- 2b. Đã gửi -->
+        <div id="dat-da-gui" class="da-gui" role="status" hidden>
+          <h1 class="tieu-de-trang">Đã gửi yêu cầu đặt lịch</h1>
+          <p class="chu-19">Xưởng <span id="dg-xuong"></span> sẽ gọi số <span id="dg-sdt"></span> để xác nhận. Lịch chỉ chắc chắn sau cuộc gọi này.</p>
+          <dl class="ds-thong-tin ds-thong-tin--the">
+            <div><dt>Mã lịch hẹn</dt><dd id="dg-ma"></dd></div>
+            <div><dt>Dịch vụ</dt><dd id="dg-dich-vu"></dd></div>
+            <div><dt>Xưởng</dt><dd id="dg-dia-chi"></dd></div>
+            <div><dt>Thời gian</dt><dd id="dg-thoi-gian"></dd></div>
+            <div><dt>Xe</dt><dd id="dg-xe"></dd></div>
+          </dl>
+          <div class="hang-nut">
+            <a class="btn btn--vang" id="dg-goi-xuong" href="#"></a>
+            <a class="btn btn--vien" id="dg-chi-duong" href="#" target="_blank" rel="noopener">Chỉ đường</a>
+          </div>
+          <div><button type="button" class="nut-chu" id="dg-dat-khac">Đặt lịch khác</button></div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- ================================================================
+       MÀN HÌNH 3: CỨU HỘ 24/7
+       ================================================================ -->
+  <div id="man-cuu-ho" class="man-hinh" hidden>
+    <section class="hero-cuu-ho band">
+      <div class="wrap hero-cuu-ho__hang">
+        <div class="hero-cuu-ho__chu">
+          <img src="img/cuu-ho.svg" alt="" width="96" height="96">
+          <h1>Cứu hộ 24/7</h1>
+          <p>Kéo xe, kích bình, thay lốp, sửa tại chỗ hoặc chở xe về xưởng gần nhất.</p>
+        </div>
+        <a href="tel:1900998865" class="nut-tong-dai">
+          <span>Gọi tổng đài cứu hộ</span>
+          <strong>1900 99 88 65</strong>
+        </a>
+      </div>
+    </section>
+
+    <section class="khoi-dat band">
+      <div class="wrap cuu-ho-bo-cuc">
+        <!-- Gọi thẳng xưởng -->
+        <div class="the cot cot--20 cuu-ho-bo-cuc__trai">
+          <h2 class="tieu-de-the">Gọi thẳng xưởng gần bạn</h2>
+          <div class="o-nhap">
+            <label for="ch-tim">Bạn đang ở tỉnh, phường nào?</label>
+            <input id="ch-tim" type="search" class="input">
+          </div>
+          <p class="chu-16" aria-live="polite" id="ch-ket-qua"></p>
+          <ul class="ds-dong" id="ch-ds-xuong"></ul>
+        </div>
+
+        <div class="cot cot--36 cuu-ho-bo-cuc__phai">
+          <!-- Để lại vị trí -->
+          <div class="the">
+            <form id="form-cuu-ho" class="cot cot--20">
+              <h2 class="tieu-de-the">Không tiện gọi? Để lại vị trí</h2>
+              <div class="nhom-pill nhom-pill--nho" role="group" aria-label="Sự cố" id="ch-ds-su-co"></div>
+              <div class="o-nhap">
+                <label for="ch-vi-tri">Vị trí xe (đường, cây số, mốc gần nhất)</label>
+                <input id="ch-vi-tri" name="vitri" class="input" required>
+              </div>
+              <div class="o-nhap">
+                <label for="ch-sdt">Số điện thoại</label>
+                <input id="ch-sdt" name="sdt" class="input" required type="tel" inputmode="tel"
+                       pattern="[0-9+ .]{9,16}" title="Nhập số điện thoại, ví dụ 0912 345 678" autocomplete="tel">
+              </div>
+              <div class="o-bay" aria-hidden="true">
+                <label for="ch-trang-web">Bỏ trống ô này</label>
+                <input id="ch-trang-web" name="trang-web" tabindex="-1" autocomplete="off">
+              </div>
+              <p class="bao-loi" role="alert" hidden></p>
+              <button type="submit" class="btn btn--vang btn--rong" data-nut-gui="Yêu cầu gọi lại">Yêu cầu gọi lại</button>
+            </form>
+            <div id="ch-da-gui" class="cot cot--20" role="status" hidden>
+              <h2 class="tieu-de-the">Đã gửi vị trí</h2>
+              <p class="chu-17">Đội cứu hộ sẽ gọi số <span id="ch-dg-sdt"></span>. Vị trí: <span id="ch-dg-vi-tri"></span>. Nếu đang gấp, hãy gọi luôn tổng đài.</p>
+              <a href="tel:1900998865" class="btn btn--vang">Gọi 1900 99 88 65</a>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="tieu-de-the tieu-de-the--nho">Trong lúc chờ</h2>
+            <ul class="ds-luu-y">
+              <li>Bật đèn khẩn cấp, đưa xe sát lề nếu còn lăn bánh được.</li>
+              <li>Đặt tam giác cảnh báo phía sau xe, cách xa đủ để xe khác kịp thấy.</li>
+              <li>Mọi người ra khỏi xe, đứng bên ngoài hộ lan hoặc xa làn đường.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ============ CHÂN TRANG ============ -->
+<footer class="chan-trang band">
+  <div class="wrap chan-trang__hang">
+    <img src="img/logo-footer.svg" alt="Carpla Service, a member of Tasco Auto" width="280" height="64">
+    <div>
+      <strong>HỆ THỐNG XƯỞNG DỊCH VỤ Ô TÔ TOÀN QUỐC</strong><br>
+      Email <a href="mailto:hotro@carpla.vn">hotro@carpla.vn</a>
+    </div>
+    <div>
+      Tổng đài và cứu hộ 24/7<br>
+      <a href="tel:1900998865" class="chan-trang__so">1900 99 88 65</a>
+    </div>
+  </div>
+</footer>
+
+<noscript><p style="padding:24px;font:18px Arial">Để đặt lịch hoặc gọi cứu hộ, vui lòng gọi 1900 99 88 65.</p></noscript>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
